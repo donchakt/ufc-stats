@@ -1,5 +1,5 @@
 {
-"asof": "Nov 29, 2026 11:54 AM CST",
+"asof": "Nov 29, 2026 1:32 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -185,9 +185,9 @@
 "f1": {
 "name": "Islam Dulatov",
 "slug": "islam-dulatov-14955",
-"med": -178,
+"med": -177,
 "best": -170,
-"book": "Caesars",
+"book": "Polymarket",
 "nb": 7,
 "open": -265
 },
@@ -195,7 +195,7 @@
 "name": "Levan Chokheli",
 "slug": "levan-chokheli-11372",
 "med": 148,
-"best": 170,
+"best": 163,
 "book": "Polymarket",
 "nb": 7,
 "open": 220
@@ -211,7 +211,7 @@
 "name": "Gabriel Santos",
 "slug": "gabriel-santos-14703",
 "med": 116,
-"best": 117,
+"best": 122,
 "book": "Polymarket",
 "nb": 7,
 "open": 157
@@ -231,11 +231,11 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 6,
-"p1": 0.4421,
+"p1": 0.4468,
 "f1": {
 "name": "Elves Brener",
 "slug": "elves-brener-16626",
-"med": 115,
+"med": 112,
 "best": 122,
 "book": "Polymarket",
 "nb": 6,
@@ -360,7 +360,7 @@
 "f1": {
 "name": "Ivan Gnizditskiy",
 "slug": "ivan-gnizditskiy-23273",
-"med": 106,
+"med": 107,
 "best": 127,
 "book": "Polymarket",
 "nb": 6,
@@ -381,12 +381,12 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.3892,
+"p1": 0.3894,
 "f1": {
 "name": "Junyong Park",
 "slug": "junyong-park-20122",
 "med": 140,
-"best": 163,
+"best": 156,
 "book": "Polymarket",
 "nb": 7,
 "open": 157
@@ -394,7 +394,7 @@
 "f2": {
 "name": "Marco Tulio",
 "slug": "marco-tulio-18271",
-"med": -180,
+"med": -176,
 "best": -170,
 "book": "Polymarket",
 "nb": 7,
