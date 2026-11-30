@@ -1,5 +1,5 @@
 {
-"asof": "Nov 29, 2026 6:16 PM CST",
+"asof": "Nov 29, 2026 6:25 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -306,13 +306,13 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.447,
+"p1": 0.4424,
 "f1": {
 "name": "Bruno Silva",
 "slug": "bruno-silva-7121",
-"med": 114,
+"med": 118,
 "best": 118,
-"book": "FanDuel",
+"book": "Kalshi",
 "nb": 7,
 "open": 128
 },
