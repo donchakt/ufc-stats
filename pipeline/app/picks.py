@@ -16,7 +16,7 @@ import os,sys,json,re,math,datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,HERE+'/model')
 PF=HERE+'/picks.json'; CS=HERE+'/card_state.json'; AD=HERE+'/app-data.json'
 START='2026-12-05'; LOCK_H=24; MOVE_PTS=8.0
-BACKTEST='Backtest (held-out fights Jan 2024 - Nov 2026, n=971, not live): model picked 70.0% of winners; the betting favourite won 70.2%.'
+BACKTEST='Backtest (held-out fights Jan 2024 - Nov 2026, n=971, not live): model picked 70.2% of winners; the betting favourite won 70.2%.'
 NOW=dt.datetime.fromtimestamp(int(os.environ['PICKS_NOW'])).astimezone() if os.environ.get('PICKS_NOW') else dt.datetime.now().astimezone();   # PICKS_NOW: tests only
 NT=int(NOW.timestamp()); TODAY=NOW.date().isoformat()
 def load(p,d):
@@ -58,6 +58,14 @@ def flag_of(est_a,pm_a):
     if est_a is None or pm_a is None or pm_a==50: return None,None
     fav='a' if pm_a>50 else 'b'; g=(est_a-pm_a) if fav=='a' else (pm_a-est_a)
     return (fav if g>=FLAG_PTS else None),round(g,1)
+def five_of(e,b):
+    """1 for a scheduled 5-round bout (r9 d_five term): title bouts, and the headliner (bout whose surnames are in the event title;
+    falls back to the first listed bout). The feed has no rounds field, so non-headline title fights rely on 'Title' in the weight class."""
+    if 'title' in str(b.get('wc','')).lower(): return 1
+    t=e.get('title','').split(':')[-1].lower(); sur=lambda n:str(n).split()[-1].lower() if n else '#'
+    head=[x for x in e['bouts'] if sur(x.get('a')) in t and sur(x.get('b')) in t]
+    h=head[0] if head else (e['bouts'][0] if e['bouts'] else None)
+    return int(h is b)
 def shadow(pm_a,z,est_a,r):
     """Comparison shadows (never the pick of record): b70 = old blend70; rb = plain refit blend (no flag term); vb = flagb formula
     with the fixed study fit (model/flag_shadow.json). Pick of record = r['p_a'] (LIVE.json mode)."""
@@ -89,13 +97,13 @@ for e in D['events']:
         fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
         est_a=b.get('estx',b.get('est')); fl,gap=flag_of(est_a,pm)
         try:
-            r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d),est_a=est_a)
+            r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d),est_a=est_a,five=five_of(e,b))
         except Exception as ex:
             print('score failed',b['a'],b['b'],repr(ex)); continue
         if not r: continue
         v=dict(ev=e['title'],ev_iso=e['iso'],ev_ts=ts,a=b['a'],b=b['b'],sa=b.get('sa'),sb=b.get('sb'),side=r['side'],pick=b[r['side']],conf=r['conf'],
                p_a=r['p_a'],mkt_a=round(pm,1),guards=r['guards'],model=r['weights'],computed_at=NOW.isoformat(timespec='seconds'),result=None,
-               est_a=est_a,flag=fl,flag_gap=gap,z=r.get('z'),shadow=shadow(pm,r.get('z'),est_a,r))
+               est_a=est_a,flag=fl,flag_gap=gap,z=r.get('z'),five=five_of(e,b),shadow=shadow(pm,r.get('z'),est_a,r))
         if ts-NT<=LOCK_H*3600: v.update(frozen_at=v['computed_at'],frozen_how='24h'); nlocked+=1
         P[k]=v; nscored+=1
     for k in [k for k,v in P.items() if v.get('ev_ts')==ts and not v.get('frozen_at') and k not in keys and NT<ts]: P.pop(k)   # bout left the card before lock

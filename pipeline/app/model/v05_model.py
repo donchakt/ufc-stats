@@ -49,7 +49,11 @@ def flag_term(est_a,p_mkt_a):
     if est_a is None or p_mkt_a is None or p_mkt_a==0.5: return 0.0
     fa=p_mkt_a>0.5; g=(est_a/100-p_mkt_a) if fa else (p_mkt_a-est_a/100)
     return max(0.0,g)*(1 if fa else -1)
-def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None):
+def five_term(five,p_mkt_a):
+    """five*s (r9, Nov 30, 2026): s=+1 if a is the market favourite else -1; fitted d_five < 0 = favourites underperform the line in 5-rounders."""
+    if not five or p_mkt_a is None or p_mkt_a==0.5: return 0.0
+    return 1.0 if p_mkt_a>0.5 else -1.0
+def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None,five=0):
     """mirror_* = UFCStats names (None = debut); d = fight date; p_mkt_a = no-vig market P(a) or None.
     Returns dict(p_a, side, conf, guards, z) or None when there is nothing to score."""
     div=div_of(wc); P={}
@@ -61,7 +65,7 @@ def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None):
     if W.get('d_age') and P['a']['age'] and P['b']['age']: z+=W['d_age']*(P['a']['age']-P['b']['age'])
     if W.get('d_logn'): z+=W['d_logn']*(math.log1p(P['a']['n'])-math.log1p(P['b']['n']))
     m_=lg(p_mkt_a if p_mkt_a is not None else 0.5); p70=sig(B70['a_market']*m_+B70['b_ratings']*z)
-    pl=sig(BL['a_market']*m_+BL['b_ratings']*z+(BL['c_flag']*flag_term(est_a,p_mkt_a) if MODE=='flagb' else 0.0))
+    pl=sig(BL['a_market']*m_+BL['b_ratings']*z+(BL['c_flag']*flag_term(est_a,p_mkt_a)+BL.get('d_five',0.0)*five_term(five,p_mkt_a) if MODE=='flagb' else 0.0))
     fav=None if p_mkt_a is None or p_mkt_a==0.5 else ('a' if p_mkt_a>0.5 else 'b')
     side='a' if pl>0.5 else 'b' if pl<0.5 else (fav or 'a'); conf=int(round(100*max(pl,1-pl)))
     mp=lambda s:None if p_mkt_a is None else round(100*(p_mkt_a if s=='a' else 1-p_mkt_a),1)

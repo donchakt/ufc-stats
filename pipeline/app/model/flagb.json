@@ -1,55 +1,69 @@
 {
  "mode": "flagb",
- "formula": "P(a)=logistic(a_market*logit(no-vig P(a)) + b_ratings*z + c_flag*max(0,g)*s); g=(stats est P(fav)-no-vig P(fav)) as a fraction, s=+1 if a is the market favourite else -1. Stats estimate = odds-free gap+age model; it never sees odds, the term compares afterwards.",
- "a_market": 0.9982,
- "b_ratings": 0.2265,
- "c_flag": 1.4372,
- "fitted_on": "2019-01-01..2023-12-31 (n=1752, walk-forward stats est, out-of-fold ratings z)",
- "validated": "2024+ once (n=971): log loss 0.5823 vs blend70 0.5874 (diff -0.0050 [-0.0091,-0.0010]), vs refit blend -0.0012 [-0.0027,+0.0004]; acc 70.0% vs 69.7%. /workspace/ufc-exp/r8/flag_fm.json",
+ "formula": "P(a)=logistic(a_market*logit(no-vig P(a)) + b_ratings*z + c_flag*max(0,g)*s + d_five*five*s); g=(stats est P(fav)-no-vig P(fav)) as a fraction, s=+1 if a is the market favourite else -1, five=1 for a scheduled 5-round bout. Stats estimate = odds-free gap+age model; it never sees odds, the term compares afterwards.",
+ "a_market": 1.0546,
+ "b_ratings": 0.2208,
+ "c_flag": 1.7284,
+ "fitted_on": "2019-01-01..2023-12-31 (n=1752, model/flagb_hist.csv via fit_flagb.design)",
+ "validated": "r9 (/workspace/ufc-exp/r9): 2022-23 val log loss -0.0018 vs flagb refit; forward CV 2021-23 -0.0017; 2024+ once (n=971): 0.5811 vs live flagb 0.5823 (diff -0.0012 [-0.0044,+0.0021]), acc 70.2% vs 70.0%; market 0.5850/70.2%.",
  "stability": {
   "2019-2021": {
    "coef": [
-    0.844,
-    0.333,
-    1.822
-   ],
-   "d": null
+    0.896,
+    0.331,
+    1.987,
+    -0.286
+   ]
   },
   "2019-2022": {
    "coef": [
-    0.941,
-    0.235,
-    1.724
-   ],
-   "d": null
+    0.997,
+    0.233,
+    1.941,
+    -0.317
+   ]
   },
   "2019-2023": {
    "coef": [
-    0.998,
-    0.227,
-    1.437
-   ],
-   "d": null
+    1.055,
+    0.22,
+    1.738,
+    -0.328
+   ]
   },
   "2019-2024": {
    "coef": [
-    1.039,
-    0.137,
-    2.055
-   ],
-   "d": null
+    1.081,
+    0.132,
+    2.318,
+    -0.253
+   ]
   },
   "2019-2025": {
    "coef": [
-    1.027,
-    0.186,
-    1.914
-   ],
-   "d": null
+    1.072,
+    0.181,
+    2.218,
+    -0.285
+   ]
   }
  },
- "fitted": "2026-11-30T14:20:00-06:00",
- "version": "flagb-2026-11-30",
+ "fitted": "2026-11-30T15:10:00-06:00",
+ "version": "flagb5-2026-11-30",
  "flag_min_pts": 5,
- "history": []
+ "history": [
+  {
+   "at": "2026-11-30T15:10:00-06:00",
+   "why": "r9 (tdizzy pt337u): added fitted 5-round term d_five; 78 variants tried, chosen on 2022-23 validation + forward CV, 2024+ log loss 0.5811 vs 0.5823, acc 70.2% vs 70.0%",
+   "previous": {
+    "a_market": 0.9982,
+    "b_ratings": 0.2265,
+    "c_flag": 1.4372,
+    "version": "flagb-2026-11-30",
+    "fitted_on": "2019-01-01..2023-12-31 (n=1752, walk-forward stats est, out-of-fold ratings z)",
+    "validated": "2024+ once (n=971): log loss 0.5823 vs blend70 0.5874 (diff -0.0050 [-0.0091,-0.0010]), vs refit blend -0.0012 [-0.0027,+0.0004]; acc 70.0% vs 69.7%. /workspace/ufc-exp/r8/flag_fm.json"
+   }
+  }
+ ],
+ "d_five": -0.3276
 }
