@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # latest main, not the commit at trigger time (a queued run must build on the previous run's push)
 
       - uses: actions/setup-python@v5
         with:
@@ -81,8 +83,16 @@ jobs:
           git add -A index.html data.json manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png pipeline
           if git diff --cached --quiet; then echo "No changes to publish"; echo "pushed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "Data update ($(date '+%b %-d, %Y %-I:%M %p') CST, ${{ steps.mode.outputs.mode }})"
-          for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done
-          echo "pushed=1" >> "$GITHUB_OUTPUT"
+          for i in 1 2 3; do
+            if git pull --rebase --quiet; then
+              if git push; then echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            else
+              git rebase --abort || true   # someone else pushed generated files meanwhile; the next run rebuilds on top
+              echo "::error::push conflicted with a newer commit on main - nothing published this run"; exit 1
+            fi
+            sleep 5
+          done
+          echo "::error::push failed 3 times"; exit 1
 
       - name: Health check
         if: always()
