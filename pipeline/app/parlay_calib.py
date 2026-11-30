@@ -25,7 +25,7 @@ FIT=FO.fit(); k=FIT['k']
 comp=json.load(open(HERE+'/winprob_hist_components.json'))
 EST={}
 for r in comp:
-    x=FO.ov_hist(r['A'])-FO.ov_hist(r['B']); EST[(r['d'],frozenset((r['a'],r['b'])))]=(r['a'],1/(1+math.exp(-k*x)))
+    EST[(r['d'],frozenset((r['a'],r['b'])))]=(r['a'],FO.row_p(r,FIT))
 legs=[]; joined=0; RAW=[]
 for r in csv.DictReader(open(ROOT+'sources/parlay-hist.csv')):
     d=r['date'][:10]; key=frozenset((r['fav'],r['dog']))

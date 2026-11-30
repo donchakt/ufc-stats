@@ -1,5 +1,5 @@
 {
-"asof": "Nov 30, 2026 3:48 AM CST",
+"asof": "Nov 30, 2026 4:03 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -381,12 +381,12 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.3922,
+"p1": 0.3894,
 "f1": {
 "name": "Junyong Park",
 "slug": "junyong-park-20122",
 "med": 140,
-"best": 150,
+"best": 156,
 "book": "Polymarket",
 "nb": 7,
 "open": 157
@@ -395,7 +395,7 @@
 "name": "Marco Tulio",
 "slug": "marco-tulio-18271",
 "med": -176,
-"best": -163,
+"best": -170,
 "book": "Polymarket",
 "nb": 7,
 "open": -185

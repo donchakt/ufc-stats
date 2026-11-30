@@ -331,7 +331,7 @@ const BY={};F.forEach((f,i)=>{BY[f.slug]=i});
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const ft=i=>i?Math.floor(i/12)+"'"+Math.round(i%12)+'"':null;
-const WP=(k,d)=>D.fit.weights&&D.fit.weights[k]!=null?Math.round(D.fit.weights[k]*100):d;const K=D.fit.k,prob=(a,b)=>Math.round(100/(1+Math.exp(-K*(a-b))));
+const WP=(k,d)=>D.fit.weights&&D.fit.weights[k]!=null?Math.round(D.fit.weights[k]*100):d;const K=D.fit.k,prob=(a,b,ga)=>Math.round(100/(1+Math.exp(-K*(a-b)-(D.fit.b_age||0)*(ga||0))));
 const tier=v=>v==null?0:v>=8.5?5:v>=7.5?4:v>=6.5?3:v>=5.5?2:1;
 const TC=['#7a7a88','#ff8a6a','#f5c35b','#b6e36b','#5fe3a1','#ffd27a'];
 const rcol=v=>TC[tier(v)];
@@ -566,7 +566,7 @@ function fnav(ci,bi,pos){const bs=D.cards[ci][6],n=bs.length,nm=x=>esc(nameOf(x)
 function matchup(ci,bi){const b=D.cards[ci][6][bi];const A=typeof b[2]=='number'?F[b[2]]:null,B=typeof b[3]=='number'?F[b[3]]:null;
  let h=`<div class="view">${fnav(ci,bi,'t')}<div class="tot"><div class="wc">${bi==0?'Main event · ':''}${esc(b[1])}</div>${faceoff(b[2],b[3],b[4],b[5],0,bi==0?5:3)}${ringsRow(A,B)}</div><div class="card">${probs(b)}</div>${alerts(b)}`;
  if(A&&B)h+=`<div class="h2">Tale of the tape</div>${tape(A,B)}`;
- return h+`<div class="foot">Stats estimate = logistic on the gap in the overall ratings shown (higher overall is always the favourite; bigger gap = bigger edge), fit on ${D.fit.n} UFC fights since 2018 using each fighter's overall rating from before the fight; it called ${Math.round(D.fit.accuracy*100)}% of winners (the betting favourite wins about 72%), so treat it as rough. Betting market = median moneyline across books on BestFightOdds shown as decimal odds with the American line underneath; no-vig win % on the bar; ▲/▼ vs the opening line, odds as of ${OAS()||esc(D.asof)}. Not betting advice. Previous / Next fight follow the card order on the fight list (main event first); the back arrow always returns to the fight list.</div>${fnav(ci,bi,'b')}</div>`}
+ return h+`<div class="foot">Stats estimate = logistic on the gap in the overall ratings shown plus the age gap${D.fit.b_age?` (the younger fighter gets about ${Math.abs(Math.round(D.fit.b_age*25))} pts per year of age difference near 50/50)`:''}, fit on ${D.fit.n} UFC fights since 2018 using each fighter's overall rating from before the fight; it called ${Math.round(D.fit.accuracy*100)}% of winners (the betting favourite wins about 72%), so treat it as rough. Betting market = median moneyline across books on BestFightOdds shown as decimal odds with the American line underneath; no-vig win % on the bar; ▲/▼ vs the opening line, odds as of ${OAS()||esc(D.asof)}. Not betting advice. Previous / Next fight follow the card order on the fight list (main event first); the back arrow always returns to the fight list.</div>${fnav(ci,bi,'b')}</div>`}
 /* parlay builder: legs scored from the stats estimate + no-vig market (both must agree), risk penalties, style tie-break,
    historical win rates of similar legs (parlay_calib.py, UFC fights since 2022). Recomputed from each data refresh. */
 let PSEL={};

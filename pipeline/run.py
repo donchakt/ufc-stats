@@ -71,6 +71,7 @@ if MODE=='full':   # weekly refit of the rating weights on past fights (Mondays,
     if (dt.date.today().weekday()==0 and age>=1) or age>8:
         step('Refit Elo settings','fit_settings.py',fatal=False)   # K, new-fighter boost, decay, finish/split multipliers
         r=step('Refit weights','fit_weights.py','--rebuild',fatal=False)   # weights + rating scale settings (train <2022, test 2022+)
+        step('Refit parlay calibration','parlay_calib.py',fatal=False)   # leg blend/penalties on the refreshed stats estimate (incl. age term)
 step('Build data','build_app_data.py')
 step('Model picks','picks.py',fatal=False)   # score / lock / grade picks + late-news flags (no AI step)
 step('Build page','make_html.py')

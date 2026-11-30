@@ -369,7 +369,12 @@ for e in events:
         if o and o[2] and o[2]>=CUT:
             b['ours']=round(100*(o[1] if nk(o[0])==nk(b['a']) else 1-o[1]))
         if fa and fb and fa.get('rating') and fb.get('rating'):
-            b['est']=round(100*RT.winprob(fa['rating']['ov'],fb['rating']['ov'],FIT['k']))
+            def _ag(f):   # age on fight night (DOB) for the age term of the stats estimate
+                try: return (dt.date.fromisoformat(e['iso'])-dt.date.fromisoformat(f['dob'])).days/365.25
+                except Exception:
+                    try: return float(f.get('age'))
+                    except Exception: return None
+            b['est']=round(100*FO.winp(fa['rating']['ov'],fb['rating']['ov'],_ag(fa),_ag(fb),FIT))
         mk=market(b['a'],b['b'])
         if mk:
             b['mkt']=round(100*mk[0]); b['mkt_books']=mk[1]; b['mkt_src']=mk[2]['url']

@@ -1,9 +1,9 @@
 {
- "k": 0.62,
+ "k": 0.57,
  "n": 3569,
- "logloss": 0.6571,
- "brier": 0.2326,
- "accuracy": 0.612,
+ "logloss": 0.6403,
+ "brier": 0.2246,
+ "accuracy": 0.632,
  "ties": 175,
  "calibration": [
   [
@@ -37,7 +37,23 @@
    1
   ]
  ],
- "version": 4,
+ "b_age": -0.0734,
+ "age_holdout": {
+  "logloss": 0.6335,
+  "brier": 0.2217,
+  "accuracy": 0.637,
+  "n": 2062,
+  "k": 0.541,
+  "b_age": -0.0613,
+  "train": {
+   "logloss": 0.6509,
+   "brier": 0.2292,
+   "accuracy": 0.622,
+   "n": 1507
+  }
+ },
+ "age_accepted": true,
+ "version": 5,
  "skill_weights": {
   "STR": 0.373,
   "WRE": 0.151,
@@ -76,7 +92,7 @@
   "UCAP": 6.5,
   "SHRINK_D": 1.013
  },
- "note": "P(A) = 1/(1+exp(-k*(overall_A - overall_B))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)",
+ "note": "P(A) = 1/(1+exp(-(k*(overall_A - overall_B) + b_age*(age_A - age_B)))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)",
  "wfit": {
   "n_all": 3569,
   "n_test": 2062,
@@ -94,6 +110,6 @@
    "accuracy": 0.602,
    "ties": 101
   },
-  "fitted": "2026-11-30T03:35:44"
+  "fitted": "2026-11-30T03:40:00"
  }
 }
