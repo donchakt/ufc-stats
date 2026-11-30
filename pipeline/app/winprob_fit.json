@@ -1,53 +1,79 @@
 {
- "k": 0.43,
- "n": 3539,
- "logloss": 0.6697,
- "brier": 0.2387,
- "accuracy": 0.581,
- "ties": 156,
+ "k": 0.51,
+ "n": 3569,
+ "logloss": 0.6645,
+ "brier": 0.2362,
+ "accuracy": 0.591,
+ "ties": 172,
  "calibration": [
   [
    0.5,
-   0.551,
-   0.54,
-   2149
+   0.548,
+   0.538,
+   1837
   ],
   [
    0.6,
-   0.641,
-   0.616,
-   1003
+   0.639,
+   0.625,
+   1245
   ],
   [
    0.7,
-   0.733,
-   0.81,
-   221
+   0.739,
+   0.754,
+   293
   ],
   [
    0.8,
-   0.819,
-   0.8,
-   10
+   0.829,
+   0.955,
+   22
   ]
  ],
- "version": 3,
+ "version": 4,
+ "skill_weights": {
+  "STR": 0.388,
+  "WRE": 0.101,
+  "GRA": 0.193,
+  "DEF": 0.318,
+  "CDU": 0.0
+ },
  "coinflip_logloss": 0.6931,
- "range": "2018-01-01..2026-11-07",
+ "range": "2018-01-01..2026-11-21",
  "holdout": {
   "train": "2018-2021",
   "test": "2022+",
-  "k": 0.34,
-  "n": 2032,
-  "logloss": 0.6652,
-  "brier": 0.2364,
-  "accuracy": 0.587
+  "k": 0.42,
+  "n": 2062,
+  "logloss": 0.6596,
+  "brier": 0.2338,
+  "accuracy": 0.603
  },
  "weights": {
-  "RES": 0.4,
-  "SKILL": 0.3,
-  "RANK": 0.3
+  "RES": 0.208,
+  "SKILL": 0.636,
+  "RANK": 0.156
  },
  "shrink_d": 3,
- "note": "P(A) = 1/(1+exp(-k*(overall_A - overall_B))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)"
+ "note": "P(A) = 1/(1+exp(-k*(overall_A - overall_B))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)",
+ "wfit": {
+  "n_all": 3569,
+  "n_test": 2062,
+  "test": {
+   "n": 2062,
+   "logloss": 0.6602,
+   "brier": 0.2341,
+   "accuracy": 0.605,
+   "ties": 101
+  },
+  "prev_test": {
+   "n": 2062,
+   "logloss": 0.6657,
+   "brier": 0.2367,
+   "accuracy": 0.586,
+   "ties": 95
+  },
+  "fitted": "2026-11-29T18:15:26"
+ }
 }

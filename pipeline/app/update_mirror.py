@@ -7,6 +7,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(HERE+'/..'
 M=ROOT+'sources/featherweight/ufcstats-mirror/'; C=HERE+'/cache/'; os.makedirs(C,exist_ok=True)
 BASE='https://raw.githubusercontent.com/Greco1899/scrape_ufc_stats/main/'
 UA='Mozilla/5.0 (compatible; ufc-stats-fan-app/1.0; +https://github.com/donchakt/ufc-stats)'
+NAME_FIX={'Patricio Pitbull':'Patricio Freire'}   # UFCStats lists his 2026 fights under his nickname; merge with his record
 FILES=['ufc_event_details','ufc_fight_results','ufc_fight_stats','ufc_fighter_details','ufc_fighter_tott']
 def rows(t): return list(csv.reader(io.StringIO(t)))
 def newest(t):
@@ -20,7 +21,9 @@ for f in FILES:
     p=M+f+'.csv'
     r=subprocess.run(['curl','-s','-L','-m','60','-A',UA,BASE+f+'.csv'],capture_output=True)
     if r.returncode or len(r.stdout)<1000: rep[f]='download failed - kept current copy'; continue
-    new=r.stdout.decode('utf-8','replace'); old=open(p,encoding='utf-8',errors='replace').read() if os.path.exists(p) else ''
+    new=r.stdout.decode('utf-8','replace')
+    for a_,b_ in NAME_FIX.items(): new=new.replace(a_,b_)
+    old=open(p,encoding='utf-8',errors='replace').read() if os.path.exists(p) else ''
     nr,orr=rows(new),rows(old) if old else []
     if orr and nr[0]!=orr[0]: rep[f]='upstream header changed - kept current copy (scraper needs a look)'; continue
     if len(nr)<len(orr): rep[f]=f'upstream has fewer rows ({len(nr)} < {len(orr)}) - kept current copy'; continue

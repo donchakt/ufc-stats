@@ -29,13 +29,20 @@ next 10 days, card fighters (next 21 days) missing height/reach/age/record/ratin
 rankings lists. The issue closes itself when the list is empty.
 
 Sources are public pages only, fetched ~1 request every 0.5–2 s with an identifying user agent. Unofficial fan app.
+**Fighters (Nov 29, 2026).** The app holds every fighter on an upcoming card, every fighter in the official UFC.com rankings
+(champions, top 15, P4P), and the active roster = everyone with a UFC fight in the last 2 years (UFCStats data; `ROSTER_DAYS`).
+Roster athlete pages are found by name (`cache/roster.json` remembers the UFC.com slug, re-checked weekly; redirects that land on a
+different person are rejected) and refreshed every 7 days, at most `ROSTER_MAX_FETCH` (350) new pages per run. A fighter with no
+usable UFC.com page is still listed from UFCStats data alone (no photo/pro record). Rankings keep UFC.com's tied numbers (shown as T).
+**Weights.** Rating weights are fitted, not hand-set: `app/fit_weights.py` (skill composite + results/skill/ranking blend, fit on
+2018-2021 fights, checked on held-out 2022+, production = refit on all fights) runs in the first full run each Monday; the parlay
+leg weights are fitted in `app/parlay_calib.py` the same way. Results in `app/weights_fit.json` and `app/parlay_calib.json`.
 Ratings/model docs: `app/README.md`. Analyst technical scores in `fighters/` are score tables only.
 
 ## Parlay builder (event page → *Parlay builder*)
 Computed in the page from each data refresh, so it updates with every workflow run. A leg is eligible only when the stats
-estimate and the no-vig market pick the same winner. Leg % = 40% stats + 60% market, minus penalties: pick out 730+ days
-(−6), opponent out 730+ days (−2), pick with <2 UFC fights (−4), opponent <2 (−2), stats/market gap over 15 pts
-(−half the excess). Ranking = historical win rate of similar legs (shrunk toward the leg %), tie-break on leg % then style
+estimate and the no-vig market pick the same winner. Leg % = fitted blend of stats estimate and market minus fitted penalties for 730+ day layoffs, <2 UFC fights and
+big stats/market gaps (`parlay_calib.json` → `leg`; Nov 29 fit: 0% stats / 100% market, small thin-sample penalties). Ranking = historical win rate of similar legs (shrunk toward the leg %), tie-break on leg % then style
 (striking differential, takedowns vs opponent TDD, last-3 form). Combined % = product (correlation ignored); odds = product of
 median decimal lines. Historical rates: `app/parlay_calib.py` → `app/parlay_calib.json` (legs on UFC fights 2022+ joined
 with public closing odds from `sources/parlay-hist.csv`; buckets = band × agreement (within 10 pts or not) × risk flags,

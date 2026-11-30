@@ -27,7 +27,11 @@ def compact(page=True):
     for e in d['events']:
         bs=[[b['sec'],b['wc'],IX.get(b['sa'],b['a']),IX.get(b['sb'],b['b']),b['ra'],b['rb'],b.get('est'),b.get('mkt'),b.get('ours'),b.get('mkt_books'),b.get('mkt_src')]+([] if page else [b.get('odds')]) for b in e['bouts']]
         cards.append([e['title'],e['date'],e['venue'],e['times'].get('main-card'),e['times'].get('prelims-card'),e['times'].get('early-prelims'),bs,e.get('iso')])
-    rk=[[r['div'],IX.get(r['champ'],-1) if r['champ'] else -1,[IX[x] for x in r['list'] if x in IX]] for r in d['rankings']]
+    rk=[]
+    for r in d['rankings']:
+        nums=r.get('nums') or [str(i+1) for i in range(len(r['list']))]
+        keep=[(IX[x],nums[i] if i<len(nums) else str(i+1)) for i,x in enumerate(r['list']) if x in IX]
+        rk.append([r['div'],IX.get(r['champ'],-1) if r['champ'] else -1,[k for k,_ in keep],[int(n) if str(n).isdigit() else n for _,n in keep]])
     news=[[n['date'],n['h'],n['cat'],n['conf'],[IX.get(x,x) for x in n['f']],n['url'],n['src']] for n in d['news']]
     out=dict(asof=d['asof'],ts=d.get('ts'),**({} if page else {'oasof':d.get('odds_asof')}),mirror_end=d['mirror_end'],fit=d['fit'],ev=EVN,f=rows,cards=cards,rk=rk,news=news)
     return out

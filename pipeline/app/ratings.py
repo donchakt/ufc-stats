@@ -154,6 +154,12 @@ def rank10(rank_label):
     mm=re.match(r'#(\d+)',rank_label)
     return 9.3-(int(mm.group(1))-1)*1.8/14 if mm else 5.0
 W2=dict(RES=.40,SKILL=.30,RANK=.30)   # v5 2026-11-10: tuned on pre-2022 fights, better on 2022+ held-out (fit_overall.py)
+W_DEFAULT=dict(W); W2_DEFAULT=dict(W2)   # the old hand-set values, kept only as the baseline the fit is checked against
+try:   # fitted weights (fit_weights.py): used only if they beat the old weights on held-out 2022+ fights
+    _wf=json.load(open(HERE+'/weights_fit.json'))
+    if _wf.get('accepted'):
+        W.update(_wf['production']['skill']); W2.update(_wf['production']['blend'])
+except Exception: pass
 SHRINK_D=3   # perf shrink toward the prior = min(1,(n+1)/SHRINK_D); was 5
 def pro_prior(rec):
     """Light prior for thin UFC samples from the pro record 'W-L-D': 5.5 + 3*(win% - .70), +0.3 if unbeaten, clipped 4.5-6.8."""

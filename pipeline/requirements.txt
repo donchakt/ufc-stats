@@ -1,1 +1,4 @@
-# Standard library only (Python 3.10+); nothing to install. curl must be on PATH.
+# Pipeline: standard library (Python 3.10+) + curl on PATH.
+# The weekly weight refit (app/fit_weights.py) also needs:
+numpy
+scipy

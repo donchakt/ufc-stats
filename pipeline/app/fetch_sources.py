@@ -22,10 +22,24 @@ def get(url,path,force=False,minsize=5000,max_age_h=None):
     if os.path.exists(path+'.tmp'): os.remove(path+'.tmp')
     REP['failed'].append(url)
     return False   # keep any older cached copy
+def same_person_name(a,b):
+    """True if two spellings plausibly name the same fighter (subset of name tokens, or the tokens joined in another order)."""
+    import unicodedata as _u,re as _r
+    t=lambda s:[x for x in _r.sub(r'[^a-z ]','',_u.normalize('NFKD',s).encode('ascii','ignore').decode().lower().replace('-',' ')).split() if x not in ('jr','sr','ii','iii','iv')]
+    A,B=t(a),t(b)
+    if not A or not B: return False
+    if set(A)<=set(B) or set(B)<=set(A): return True
+    if ''.join(A)==''.join(B) or ''.join(A)==''.join(reversed(B)) or ''.join(sorted(A))==''.join(sorted(B)): return True
+    return False
+def rk_ok(t):
+    cuts=[m.start() for m in re.finditer('<div class="view-content"',t)]; t=t[:cuts[1]] if len(cuts)>1 else t
+    n=len(re.findall(r'views-field-title[^>]*>\s*<a href="(?:https://www\.ufc\.com)?/athlete/',t))
+    if n<150: print('rankings page parsed only',n,'ranked fighters (expected ~190) - keeping the last good copy')
+    return n>=150
 def crit(msg): REP['critical'].append(msg); print('CRITICAL',msg)
 # listing pages: validate before replacing the cached copy
 for url,name,check in (('https://www.ufc.com/events','events.html',lambda t:len(set(re.findall(r'href="/event/([^"#?]+)"',t)))>=3),
-                       ('https://www.ufc.com/rankings','rankings.html',lambda t:t.count('view-grouping-header')>=10)):
+                       ('https://www.ufc.com/rankings','rankings.html',lambda t:t.count('view-grouping-header')>=10 and rk_ok(t))):
     tmp=C+name+'.new'
     if get(url,tmp,True):
         if check(open(tmp).read()): os.replace(tmp,C+name)
@@ -40,11 +54,67 @@ for s in slugs: get('https://www.ufc.com/event/'+s,C+'ufc-'+s+'.html',True)
 ath=set()
 for f in glob.glob(C+'ufc-*.html'): ath|=set(re.findall(r'ufc\.com/athlete/([a-z0-9-]+)',open(f).read()))
 rk=open(C+'rankings.html').read(); rk=rk[:[m.start() for m in re.finditer('<div class="view-content"',rk)][1]] if rk.count('<div class="view-content"')>1 else rk
-ath|=set(re.findall(r'href="/athlete/([a-z0-9-]+)"',rk))
+ath|=set(re.findall(r'href="(?:https://www\.ufc\.com)?/athlete/([a-z0-9-]+)"',rk))
 REP['counts']['athletes']=len(ath)
 print(len(slugs),'events',len(ath),'athletes',flush=True)
 bad=[a for a in sorted(ath) if not get('https://www.ufc.com/athlete/'+a,C+'ath/'+a+'.html',REF,max_age_h=MAX_AGE_H)]
 REP['athlete_failed']=bad
 print('failed',bad)
+# ---- active roster: every fighter with a UFC fight in the last ROSTER_DAYS days (UFCStats data) gets an athlete page too.
+# UFC.com slug is guessed from the name; unknown slugs redirect to the search page, so the final URL is checked and the
+# result (slug or None) is remembered in cache/roster.json (misses re-tried weekly). Roster pages refresh every 7 days.
+import csv,datetime as dt,unicodedata
+ROSTER_DAYS=int(os.environ.get('ROSTER_DAYS','730')); ROSTER_AGE_H=float(os.environ.get('ROSTER_MAX_AGE_H','168'))
+ROSTER_MAX=int(os.environ.get('ROSTER_MAX_FETCH','350'))
+M=os.path.abspath(C+'../..')+'/sources/featherweight/ufcstats-mirror/'
+def ufc_slug(n):
+    n=unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower().replace("'",'').replace('.','')
+    return re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',n)).strip('-')
+try:
+    EVD={r['EVENT'].strip():dt.datetime.strptime(r['DATE'].strip(),'%B %d, %Y').date() for r in csv.DictReader(open(M+'ufc_event_details.csv'))}
+    last={}
+    for r in csv.DictReader(open(M+'ufc_fight_results.csv')):
+        d=EVD.get(r['EVENT'].strip())
+        if not d: continue
+        for n in r['BOUT'].split(' vs. '): n=n.strip(); last[n]=max(last.get(n,d),d)
+    cut=dt.date.today()-dt.timedelta(days=ROSTER_DAYS)
+    active=sorted(n for n,d in last.items() if d>=cut)
+except Exception as e:
+    active=[]; REP['failed'].append('roster: could not read UFCStats data ('+str(e)+')')
+RP=C+'roster.json'
+try: RO=json.load(open(RP))
+except Exception: RO={}
+known_slugs=set(ath); fetched=0; miss=[]
+for n in active:
+    e=RO.get(n) or {}
+    s=e.get('slug')
+    if not s and not e.get('checked') and ufc_slug(n) in known_slugs: s=ufc_slug(n); RO[n]=dict(slug=s,checked=time.time())
+    if s and os.path.exists(C+'ath/'+s+'.html'):   # drop a remembered slug whose page names someone else
+        pn=re.search(r'hero-profile__name">(.*?)</h1>',open(C+'ath/'+s+'.html',errors='replace').read(),re.S)
+        if pn and not same_person_name(re.sub(r'<[^>]+>','',pn.group(1)).strip(),n): RO[n]=e=dict(slug=None,checked=time.time()); s=None; miss.append(n); continue
+    if s and s in known_slugs: continue   # already fetched above (card / ranked fighter)
+    age_ok=e.get('checked') and (time.time()-e['checked'])<7*86400
+    if s is None and e.get('checked') and age_ok: miss.append(n); continue   # known miss, retry weekly
+    if s and os.path.exists(C+'ath/'+s+'.html') and time.time()-os.path.getmtime(C+'ath/'+s+'.html')<ROSTER_AGE_H*3600 and not REF: continue
+    if fetched>=ROSTER_MAX: continue
+    g=s or ufc_slug(n); fetched+=1
+    r=subprocess.run(['curl','-s','-L','-m','40','-A',UA,'-o',C+'ath/.roster.tmp','-w','%{http_code} %{url_effective}','https://www.ufc.com/athlete/'+g],capture_output=True,text=True)
+    time.sleep(0.5)
+    code,_,url=r.stdout.partition(' ')
+    m=re.search(r'/athlete/([a-z0-9-]+)$',url.strip())
+    pg=open(C+'ath/.roster.tmp',errors='replace').read() if os.path.exists(C+'ath/.roster.tmp') else ''
+    pn=re.search(r'hero-profile__name">(.*?)</h1>',pg,re.S)
+    ok=code=='200' and m and pn and same_person_name(re.sub(r'<[^>]+>','',pn.group(1)).strip(),n)   # redirects can land on someone else
+    if ok:
+        s=m.group(1); os.replace(C+'ath/.roster.tmp',C+'ath/'+s+'.html'); RO[n]=dict(slug=s,checked=time.time())
+    elif code in ('200','404'):
+        RO[n]=dict(slug=None,checked=time.time()); miss.append(n)   # no UFC.com profile under that name
+    else:
+        REP['failed'].append('https://www.ufc.com/athlete/'+g)   # network/server error: keep any old copy, retry next run
+for n in list(RO):
+    if n not in active: RO.pop(n)
+json.dump(RO,open(RP,'w'),indent=0)
+REP['counts']['roster_active']=len(active); REP['counts']['roster_fetched']=fetched; REP['counts']['roster_no_profile']=len(miss)
+print('roster',len(active),'active,',fetched,'fetched,',len(miss),'without a UFC.com profile (UFCStats data only)',flush=True)
 json.dump(REP,open(C+'fetch_report.json','w'),indent=1)
 sys.exit(2 if REP['critical'] else 0)

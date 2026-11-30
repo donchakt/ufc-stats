@@ -45,13 +45,14 @@ def build_components():
             for nm,r_,n in ((a,ra,na),(b,rb,nb)):
                 q,pk=R.resume(nm,d); el=r_+R.V3['PEAK']*(pk-r_) if (pk is not None and pk>r_) else r_
                 m=AR.model(d).score(nm)
-                if m: sk=sum(R.W[k]*m['g'][k] for k in R.W)
+                if m: G=dict(m['g']); sk=sum(R.W[k]*G[k] for k in R.W)
                 else:
                     ar,_,_=R.data_areas(nm,d)
                     if ar is None: comp=None;break
-                    Sx=R.sos(nm,d); sk,_=R.groups({k:R.adj_area(v,Sx) for k,v in ar.items()})
+                    Sx=R.sos(nm,d); sk,G=R.groups({k:R.adj_area(v,Sx) for k,v in ar.items()})
+                    if sk is None: comp=None;break
                 lab='Champion' if nm==ch else ('#%d'%rk[nm] if nm in rk else None)
-                comp.append(dict(R=R.res10(el),sk=sk,n=n,lab=lab,bn=R.bonus10(q)*min(1,(n+1)/5)))
+                comp.append(dict(R=R.res10(el),sk=sk,g=G,n=n,lab=lab,bn=R.bonus10(q)*min(1,(n+1)/5)))
             if comp: rows.append(dict(d=str(d),a=a,b=b,y=1 if S==1 else 0,A=comp[0],B=comp[1]))
         e=1/(1+10**((rb-ra)/400)); mu=EL.mult(meth) if S!=.5 else 1.0
         ka=P['K']*(1+P['NEWK']/(na+1)); kb=P['K']*(1+P['NEWK']/(nb+1))
@@ -61,7 +62,7 @@ def build_components():
             if title and S in (0,1): champ[W]=a if S==1 else b
         else: lastc.setdefault(a,W); lastc.setdefault(b,W)
     print('rows',len(rows),round(time.time()-t0),'s',file=sys.stderr)
-    json.dump(rows,open(CF,'w'))
+    json.dump(rows,open(CF,'w') if '--to' not in sys.argv else open(sys.argv[sys.argv.index('--to')+1],'w'))
     T=dt.date(2026,11,11); prox={}
     for W in set(lastc.values()):
         ch,rk=ranklist(W,T)
@@ -74,9 +75,10 @@ HERE=os.path.dirname(os.path.abspath(__file__)); CF=HERE+'/winprob_hist_componen
 def ov_hist(c):
     """Displayed overall (1 dp) from point-in-time components, with the same functions the app uses (pro prior unknown -> 5.5)."""
     ur=c['lab'] is None
-    pf=R.overall2(c['R'],c['sk'],None,c['n'])
+    sk=sum(R.W[k]*c['g'][k] for k in R.W) if c.get('g') else c['sk']   # skill composite with the current (fitted) weights
+    pf=R.overall2(c['R'],sk,None,c['n'])
     rk=min(R.UNRANKED_CAP,pf) if ur else R.rank10(c['lab'])
-    ov=R.overall2(c['R'],c['sk'],None if ur else rk,c['n'],unranked=ur)
+    ov=R.overall2(c['R'],sk,None if ur else rk,c['n'],unranked=ur)
     return round(min(9.8,R.stretch(ov+c['bn'])),1)
 sig=lambda z:1/(1+math.exp(-z))
 def _fitk(xy): return min((sum(-math.log(max(1e-12,sig(k*x) if y else 1-sig(k*x))) for x,y in xy),k) for k in [i/100 for i in range(1,400)])[1]
@@ -90,16 +92,20 @@ def _met(xy,k):
 def fit(force=False):
     if os.path.exists(FP) and not force:
         j=json.load(open(FP))
-        if j.get('version')==3: return j
+        if j.get('version')==4: return j
     rows=json.load(open(CF)) if os.path.exists(CF) else build_components()
     xy=[(ov_hist(r['A'])-ov_hist(r['B']),r['y']) for r in rows]
     k=_fitk(xy); out=_met(xy,k)
     tr=[(x,y) for (x,y),r in zip(xy,rows) if r['d']<'2022']; te=[(x,y) for (x,y),r in zip(xy,rows) if r['d']>='2022']
     kt=_fitk(tr); ho=_met(te,kt)
-    out.update(version=3,coinflip_logloss=round(math.log(2),4),range='2018-01-01..'+max(r['d'] for r in rows),
+    out.update(version=4,skill_weights=dict(R.W),coinflip_logloss=round(math.log(2),4),range='2018-01-01..'+max(r['d'] for r in rows),
                holdout=dict(train='2018-2021',test='2022+',k=kt,n=ho['n'],logloss=ho['logloss'],brier=ho['brier'],accuracy=ho['accuracy']),
                weights=dict(R.W2),shrink_d=R.SHRINK_D,
                note='P(A) = 1/(1+exp(-k*(overall_A - overall_B))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)')
+    try:
+        wf=json.load(open(HERE+'/weights_fit.json'))
+        if wf.get('accepted'): out['wfit']=dict(n_all=wf['n_all'],n_test=wf['n_test'],test=wf['train_fit']['test'],prev_test=wf['previous']['test'],fitted=wf['fitted'])
+    except Exception: pass
     json.dump(out,open(FP,'w'),indent=1); return out
 if __name__=='__main__':
     import sys as _s

@@ -18,6 +18,15 @@ def norm(s):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
     return re.sub(r'[^a-z ]','',s.replace('-',' ')).split()
 def key(s): return ''.join(norm(s))
+def same_person_name(a,b):
+    """True if two spellings plausibly name the same fighter (subset of name tokens, or the tokens joined in another order)."""
+    import unicodedata as _u,re as _r
+    t=lambda s:[x for x in _r.sub(r'[^a-z ]','',_u.normalize('NFKD',s).encode('ascii','ignore').decode().lower().replace('-',' ')).split() if x not in ('jr','sr','ii','iii','iv')]
+    A,B=t(a),t(b)
+    if not A or not B: return False
+    if set(A)<=set(B) or set(B)<=set(A): return True
+    if ''.join(A)==''.join(B) or ''.join(A)==''.join(reversed(B)) or ''.join(sorted(A))==''.join(sorted(B)): return True
+    return False
 ALIAS={}  # ufc.com name -> mirror name, filled for known spelling differences
 # ---------------- UFC.com events ----------------
 def parse_event(path):
@@ -60,15 +69,16 @@ rk=rk[:cuts[1]] if len(cuts)>1 else rk
 RANK={}; RLISTS=[]
 for g in re.split(r'<div class="view-grouping">',rk)[1:]:
     h=clean(re.search(r'view-grouping-header">(.*?)</div>',g,re.S).group(1))
-    ch=re.search(r'<h5>\s*<a href="/athlete/([^"]+)"',g)
-    lst=re.findall(r'views-field-title[^>]*>\s*<a href="/athlete/([^"]+)"',g)
+    ch=re.search(r'<h5>\s*<a href="(?:https://www\.ufc\.com)?/athlete/([^"]+)"',g)
+    lst=re.findall(r'views-field-title[^>]*>\s*<a href="(?:https://www\.ufc\.com)?/athlete/([^"]+)"',g)
+    rows=re.findall(r'views-field-weight-class-rank">\s*([^<]*?)\s*<',g)
+    nums=[(rows[i].strip() if i<len(rows) and rows[i].strip().isdigit() else str(i+1)) for i in range(len(lst))]   # official numbers (ties share one)
     if 'Pound-for-Pound' in h:
-        RLISTS.append((h.replace(' Top Rank',''),None,lst)); continue
-    RLISTS.append((h,ch.group(1) if ch else None,lst))
+        RLISTS.append((h.replace(' Top Rank',''),None,lst,nums)); continue
+    RLISTS.append((h,ch.group(1) if ch else None,lst,nums))
     if ch: RANK.setdefault(ch.group(1),[]).append((h,'C'))
-    for i,(s,_) in enumerate(re.findall(r'views-field-title[^>]*>\s*<a href="/athlete/([^"]+)"[^>]*>([^<]+)</a>',g)):
-        rows=re.findall(r'views-field-weight-class-rank">\s*([^<]*?)\s*<',g)
-        RANK.setdefault(s,[]).append((h,'#'+(rows[i].strip() if i<len(rows) and rows[i].strip() else str(i+1))))
+    for i,s in enumerate(lst):
+        RANK.setdefault(s,[]).append((h,'#'+nums[i]))
 # ---------------- athlete pages ----------------
 def athlete(slug):
     p=C+'ath/'+slug+'.html'
@@ -127,6 +137,9 @@ def mirror_name(name,slug):
             if cand in BYK: return sorted(BYK[cand])[0]
     sk=key(slug)
     if sk in BYK: return sorted(BYK[sk])[0]
+    import difflib   # one-letter spelling differences (Elliot / Elliott): very close match, same first letters
+    c=[x for x in difflib.get_close_matches(k,list(BYK),n=2,cutoff=0.93) if x[:3]==k[:3]]
+    if len(c)==1: return sorted(BYK[c[0]])[0]
     return None
 def mirror_fights(mn,div):
     out=[]
@@ -201,12 +214,53 @@ for e in upcoming:
         for s in b['slugs']:
             if s and s not in seen: seen.append(s)
 card_slugs=list(seen)
-ranked=[s for s in dict.fromkeys(sorted(RANK.keys()|set(x for _,c,l in RLISTS for x in ([c] if c else [])+l))) if s not in seen]
-F={}; gaps=[]
-for s in card_slugs+ranked:
-    a=athlete(s)
-    if not a: gaps.append((s,'no UFC.com athlete page')); continue
-    mn=mirror_name(a['name'],s)
+ranked=[s for s in dict.fromkeys(sorted(RANK.keys()|set(x for _,c,l,_n in RLISTS for x in ([c] if c else [])+l))) if s not in seen]
+# active roster (fetch_sources.py -> cache/roster.json): UFCStats name -> UFC.com slug (None = no UFC.com profile found)
+try: ROSTER=json.load(open(C+'roster.json'))
+except Exception: ROSTER={}
+SLUG2M={}
+for n,v in ROSTER.items():   # keep only mappings whose UFC.com page names the same person (redirects can land elsewhere)
+    s_=v.get('slug'); a_=athlete(s_) if s_ else None
+    if s_ and a_ and same_person_name(a_['name'],n): SLUG2M[s_]=n
+    elif s_: v['slug']=None
+roster=[v['slug'] for n,v in sorted(ROSTER.items()) if v.get('slug') and v['slug'] not in seen and v['slug'] not in ranked]
+roster=list(dict.fromkeys(roster))
+def wc_div(w):
+    w=w.replace('UFC ','').replace('Interim ','').replace(' Title','').replace(' Bout','').replace('Tournament','').strip()
+    for d in ("Women's Strawweight","Women's Flyweight","Women's Bantamweight","Women's Featherweight",'Light Heavyweight','Flyweight','Bantamweight','Featherweight','Lightweight','Welterweight','Middleweight','Heavyweight'):
+        if d.lower() in w.lower(): return d+' Division'
+    return None
+def mirror_only(mn,slug=None):
+    """Profile from UFCStats data alone (no usable UFC.com athlete page)."""
+    a=dict(slug=slug or 'ufcstats-'+re.sub(r'[^a-z0-9]+','-',' '.join(norm(mn))).strip('-'),name=mn,nick=NICK.get(mn,''),div='',rec='',src_only='ufcstats')
+    for f in sorted(mirror_fights(mn,''),key=lambda f:f['date'] or dt.date.min,reverse=True):
+        r=[x for x in RES if x['EVENT'].strip()==f['ev'] and mn in [y.strip() for y in x['BOUT'].split(' vs. ')]]
+        d_=wc_div(r[0]['WEIGHTCLASS']) if r else None
+        if d_: a['div']=d_; break
+    return a
+def age_of(dob):
+    d0=dt.date.fromisoformat(dob);t0=dt.date.today();return t0.year-d0.year-((t0.month,t0.day)<(d0.month,d0.day))
+def tott_dob(mn):
+    t_=TOTT.get(mn)
+    try: return dt.datetime.strptime(t_[0]['DOB'].strip(),'%b %d, %Y').date().isoformat() if t_ else None
+    except ValueError: return None
+nopage=[n for n,v in sorted(ROSTER.items()) if not v.get('slug')]
+F={}; gaps=[]; USED_M=set()
+for s in card_slugs+ranked+roster+['@'+n for n in nopage]:
+    if s.startswith('@'):
+        mn=s[1:]
+        if mn in USED_M: continue   # already in the app under a UFC.com profile (name spelled differently there)
+        a=mirror_only(mn); s=a['slug']
+        if s in F: continue
+    else:
+        a=athlete(s)
+        if not a and s in SLUG2M: a=mirror_only(SLUG2M[s],s)   # page missing/unparsable this run: keep the fighter from UFCStats data
+        if not a: gaps.append((s,'no UFC.com athlete page')); continue
+        mn=SLUG2M.get(s) or mirror_name(a['name'],s)
+        if s in roster and mn:   # guessed slug: make sure the UFC.com page is the same person (age vs UFCStats DOB)
+            db=tott_dob(mn)
+            if db and a.get('age') is not None and not (-1<=age_of(db)-a['age']<=3):   # UFC.com ages go stale for inactive fighters
+                a=mirror_only(mn); s=a['slug']
     fs=[]; st=None
     if mn:
         mf=mirror_fights(mn,a['div']); st=mstat(mf,mn,a['name']); fs=mf
@@ -241,6 +295,7 @@ for s in card_slugs+ranked:
         a['rank']=('Champion' if rr[0][1]=='C' else rr[0][1])+' · '+rr[0][0]
     a['card']=s in card_slugs
     a['mirror']=mn
+    if mn: USED_M.add(mn)
     F[s]=a
 events=[]
 for e in upcoming:
@@ -262,7 +317,7 @@ CAPPED=[]
 _last={}
 for d_,a_,b_,ra,rb,S,na,nb in RT.E().hist:
     _last[a_]=(d_,b_,S); _last[b_]=(d_,a_,1-S)
-for h,c,l in RLISTS:
+for h,c,l,_n in RLISTS:
     if 'Pound' in h or not c or not F.get(c) or not F[c].get('rating'): continue
     cm=F[c].get('mirror'); cov=F[c]['rating']['ov']
     for s_ in l:
@@ -314,7 +369,7 @@ for e in events:
         if mk:
             b['mkt']=round(100*mk[0]); b['mkt_books']=mk[1]; b['mkt_src']=mk[2]['url']
             b['odds']=[mk[3]['med'],mk[4]['med'],mk[3]['best'],mk[3]['book'],mk[4]['best'],mk[4]['book'],mk[1],mk[3].get('open'),mk[4].get('open'),round(100*mk[0],1)]
-rankings=[dict(div=h,champ=c,list=l) for h,c,l in RLISTS]
+rankings=[dict(div=h,champ=c,list=l,nums=n_) for h,c,l,n_ in RLISTS]
 NAME2SLUG={key(a['name']):s_ for s_,a in F.items()}
 news=[]
 for d_,h,cat,conf,names,url,src in json.load(open(HERE+'/news.json')):

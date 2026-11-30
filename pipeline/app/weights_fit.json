@@ -1,0 +1,98 @@
+{
+ "fitted": "2026-11-29T18:15:26",
+ "components": "winprob_hist_components.json",
+ "n_all": 3569,
+ "n_train": 1507,
+ "n_test": 2062,
+ "range": "2018-01-14..2026-11-21",
+ "train": "2018-2021",
+ "test": "2022+",
+ "previous": {
+  "skill": {
+   "STR": 0.25,
+   "WRE": 0.15,
+   "GRA": 0.15,
+   "DEF": 0.25,
+   "CDU": 0.2
+  },
+  "blend": {
+   "RES": 0.4,
+   "SKILL": 0.3,
+   "RANK": 0.3
+  },
+  "k_train": 0.336,
+  "test": {
+   "n": 2062,
+   "logloss": 0.6657,
+   "brier": 0.2367,
+   "accuracy": 0.586,
+   "ties": 95
+  },
+  "train": {
+   "n": 1507,
+   "logloss": 0.678,
+   "brier": 0.2426,
+   "accuracy": 0.574,
+   "ties": 64
+  }
+ },
+ "train_fit": {
+  "skill": {
+   "STR": 0.348,
+   "WRE": 0.092,
+   "GRA": 0.184,
+   "DEF": 0.377,
+   "CDU": 0.0
+  },
+  "blend": {
+   "RES": 0.147,
+   "SKILL": 0.683,
+   "RANK": 0.17
+  },
+  "k_train": 0.411,
+  "test": {
+   "n": 2062,
+   "logloss": 0.6602,
+   "brier": 0.2341,
+   "accuracy": 0.605,
+   "ties": 101
+  },
+  "train": {
+   "n": 1507,
+   "logloss": 0.6728,
+   "brier": 0.2402,
+   "accuracy": 0.573,
+   "ties": 61
+  }
+ },
+ "test_logloss_diff": {
+  "mean": -0.0055,
+  "ci95": [
+   -0.0093,
+   -0.0015
+  ]
+ },
+ "production": {
+  "skill": {
+   "STR": 0.388,
+   "WRE": 0.101,
+   "GRA": 0.193,
+   "DEF": 0.318,
+   "CDU": 0.0
+  },
+  "blend": {
+   "RES": 0.208,
+   "SKILL": 0.636,
+   "RANK": 0.156
+  },
+  "k": 0.511,
+  "all": {
+   "n": 3569,
+   "logloss": 0.6644,
+   "brier": 0.2362,
+   "accuracy": 0.591,
+   "ties": 174
+  }
+ },
+ "accepted": true
+}

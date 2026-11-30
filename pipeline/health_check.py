@@ -33,7 +33,10 @@ if ne and ne!='None' and (today-dt.date.fromisoformat(ne)).days>16: S['Scrapers 
 evs=D.get('events',[])
 if not evs: S['Scrapers & sources'].append('No upcoming events parsed from UFC.com')
 for e in evs:
-    if not e['bouts']: S['Scrapers & sources'].append(f"{e['title']} ({e['date']}): no bouts parsed - event page layout changed or card not announced")
+    if not e['bouts']:
+        msg=f"{e['title']} ({e['date']}): no bouts parsed - event page layout changed or card not announced"
+        if (dt.date.fromisoformat(e['iso'])-today).days<=30: S['Scrapers & sources'].append(msg)
+        else: info.append(msg+' (more than 30 days out - usually just not announced yet)')
     tbd=[b for b in e['bouts'] if not b.get('sa') or not b.get('sb')]
     if tbd and (dt.date.fromisoformat(e['iso'])-today).days<=21: S['Scrapers & sources'].append(f"{e['title']}: {len(tbd)} bout(s) with a fighter that has no UFC.com profile link (TBD/new signing?): "+', '.join(f"{b['a']} vs {b['b']}" for b in tbd[:6]))
 # odds

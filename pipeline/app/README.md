@@ -34,3 +34,16 @@ Limits: Elo is cross-division (one number per fighter); rankings component is cu
 - refresh_odds.py: re-pulls public BestFightOdds pages -> cache/odds.json (median moneyline, best line + book, no-vig %, books, opening line from the fighter's BFO page), rebuilds, deploys to GitHub Pages only if odds changed (--force to rebuild anyway, --no-push, --no-verify). ~3-5 s to fetch/build, ~35 s including the Pages md5 check.
 - areas.py: area scores are opponent-adjusted, recency- and opponent-quality-weighted sub-scores on a smooth 1-9.9 logistic scale (see docstring). Tap an area in the app for sub-scores. Win-prob k not refit (historical fit still uses v2 areas).
 - Tale-of-the-tape/profile: gold diamond = division average, "Div avg x" under each stat, legend chip.
+
+## Nov 29, 2026: roster, rank ties, fitted weights
+- Fighters: 269 -> 818 (all ranked + card fighters + everyone with a UFC fight since Nov 2024). See pipeline/README.md.
+- Rankings tab shows UFC.com's own numbers incl. ties (e.g. Pantoja and Kape both #1 at flyweight), not list position.
+- Weights fitted on past fights (`fit_weights.py`, `weights_fit.json`), replacing the hand-set .25/.15/.15/.25/.20 skill weights and
+  .40/.30/.30 blend. Fit on 1,507 fights 2018-2021, scored on 2,062 held-out fights 2022+: log loss 0.6657 -> 0.6602, Brier
+  0.2367 -> 0.2341, winners 58.6% -> 60.5% (log-loss gain 95% bootstrap CI -0.0093..-0.0015). Production weights (refit on all
+  3,569 fights): skill = .39 Striking + .10 Wrestling + .19 Grappling + .32 Defence + .00 Cardio/Durability proxy;
+  overall = .21 Results + .64 Skill + .16 Ranking (plus the résumé bonus). Win-prob slope k = 0.51.
+  Structural settings (Elo K/multipliers, shrink 3, unranked cap 7.2, rank scale, bonus) are unchanged and not yet fitted.
+- Parlay leg weights fitted in `parlay_calib.py` (924 legs 2018-2021 -> 1,125 legs 2022+: log loss 0.5868 -> 0.5778);
+  the fit puts 0% on the stats estimate (closing market already contains it).
+- UFCStats lists Patricio Freire's 2026 fights as "Patricio Pitbull"; `update_mirror.py` merges the names (NAME_FIX).

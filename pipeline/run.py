@@ -61,6 +61,12 @@ elif MODE=='odds':
     if 'ODDS_CHANGED=1' not in r.stdout and '--force' not in sys.argv:
         REPORT['published']=False; save(); print('odds unchanged - nothing to publish'); sys.exit(0)
 else: sys.exit('mode must be full or odds')
+if MODE=='full':   # weekly refit of the rating weights on past fights (Mondays, or if the last fit is over 8 days old)
+    wf=A+'/weights_fit.json'
+    try: age=(dt.datetime.now()-dt.datetime.fromisoformat(json.load(open(wf))['fitted'])).days
+    except Exception: age=99
+    if (dt.date.today().weekday()==0 and age>=1) or age>8:
+        r=step('Refit weights','fit_weights.py','--rebuild',fatal=False)
 step('Build data','build_app_data.py')
 step('Build page','make_html.py')
 bad=validate()
