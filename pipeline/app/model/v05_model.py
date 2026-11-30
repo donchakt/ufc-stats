@@ -1,0 +1,73 @@
+"""v0.5-fit + blend70 pick engine, ported into the GitHub pipeline (no AI step).
+Same maths as the analyst's backtest/tools/v05fit.py (pick of record = LIVE.json pick_of_record, blend70):
+  z    = sum_r w_r (row_a - row_b) + w_age (age_a - age_b) + w_n (log1p n_a - log1p n_b)   (16 stats-proxy rows, 1-10, pre-fight)
+  P(a) = logistic(a_market * logit(no-vig market P(a)) + b_ratings * z)                      (blend.json / weight file)
+then the layoff guards G1 (permanent), G2, G3 exactly as v044.apply_guards.
+Inputs come only from the pipeline's own data: UFCStats mirror (rows, age, fights, layoff) and BestFightOdds (market).
+Weights are a copy of the analyst's live weight file (model/LIVE.json -> model/<file>); percentile references are 4001-quantile
+summaries of the frozen TUNE 2010-21 arrays (model/v05_ref.json)."""
+import os,sys,json,math,datetime as dt
+import numpy as np
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
+ROWS=['str_off','str_def','wr_off','tdd','sub_off','subdef','top','getup','cardio','durab','kicks','lkd','range','scram','clinch','body']
+DRMAP={'Striking offence':'str_off','Striking defence':'str_def','Wrestling offence':'wr_off','TD defence':'tdd','Submission offence':'sub_off',
+       'Cardio (proxy)':'cardio','Durability (proxy)':'durab','Leg-kick offence':'kicks','Leg-kick defence':'lkd'}
+G_NEAR=58; G1_OUT=730; G1_ACTIVE=365; G2_A=365; G2_B=730; G3_FAV=65.0
+LIVE=json.load(open(HERE+'/LIVE.json')); VW=json.load(open(HERE+'/'+LIVE['file'])); W=dict(zip(VW['cols'],VW['w']))
+MODE=LIVE.get('pick_of_record','blend70')
+BL=VW.get(MODE) or json.load(open(HERE+'/blend.json'))['shadows'][MODE]
+REF=json.load(open(HERE+'/v05_ref.json')); RW={k:np.array(v) for k,v in REF['rw'].items()}; REACH={k:np.array(v) for k,v in REF['reach'].items()}; RALL=np.array(REF['reach_all'])
+_FE=_DR=None
+def libs():
+    global _FE,_DR
+    if _FE is None:
+        import v05_features as FE, data_ratings as DR; _FE,_DR=FE,DR
+    return _FE,_DR
+def pct(sv,x): return (np.searchsorted(sv,x,'left')+np.searchsorted(sv,x,'right'))/2/len(sv)
+def div_of(w):
+    w=str(w or '').replace('UFC ','').replace(' Title','').replace(' Bout','').replace('Interim ','').strip(); return w or 'Unknown'
+def proxy(name,d,div):
+    FE,DR=libs()
+    def score(p,n=None):
+        if n is not None: p=0.5+(p-0.5)*min(1.0,n/DR.THIN_N)
+        return DR.to_score(p)
+    known=name in FE.FX
+    rt=DR.rate(DR.resolve(name) or name,d,resolve_name=False)['scores'] if known else {}
+    o={c:rt.get(k,5) for k,c in DRMAP.items()}
+    v=FE.vec(name,d); n=v['n']; fs=[f for f in FE.FX.get(name,[]) if f['date']<d]
+    sl=sum(1 for f in fs if f['wl']=='L' and 'Sub' in f['method'])
+    raw=dict(top=v['ctrl'],getup=-v['getup'],scram=v['REV15'],clinch=v['SLpM']*v['clin'],body=v['SLpM']*v['body'],subdef=-sl/(n+3)) if n else None
+    for k,sv in RW.items(): o[k]=score(pct(sv,float(raw[k])),n) if raw is not None else score(0.5,0)
+    sv=REACH.get(div,RALL); o['range']=score(pct(sv,v['reach'])) if v.get('reach') else 5
+    return dict(rows=o,age=v.get('age'),n=n,layoff=v.get('layoff'))
+def lg(p): p=min(max(p,1e-4),1-1e-4); return math.log(p/(1-p))
+def sig(z): return 1/(1+math.exp(-z))
+def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None):
+    """mirror_* = UFCStats names (None = debut); d = fight date; p_mkt_a = no-vig market P(a) or None.
+    Returns dict(p_a, side, conf, guards, z) or None when there is nothing to score."""
+    div=div_of(wc); P={}
+    for s,mn,ag in (('a',mirror_a,age_a),('b',mirror_b,age_b)):
+        P[s]=proxy(mn or '__debut__',d,div)
+        if P[s]['age'] is None: P[s]['age']=ag
+    if P['a']['age'] is None or P['b']['age'] is None: P['a']['age']=P['b']['age']=None
+    z=sum(W.get('d_'+r,0.0)*(P['a']['rows'][r]-P['b']['rows'][r]) for r in ROWS)
+    if W.get('d_age') and P['a']['age'] and P['b']['age']: z+=W['d_age']*(P['a']['age']-P['b']['age'])
+    if W.get('d_logn'): z+=W['d_logn']*(math.log1p(P['a']['n'])-math.log1p(P['b']['n']))
+    pl=sig(BL['a_market']*lg(p_mkt_a if p_mkt_a is not None else 0.5)+BL['b_ratings']*z)
+    fav=None if p_mkt_a is None or p_mkt_a==0.5 else ('a' if p_mkt_a>0.5 else 'b')
+    side='a' if pl>0.5 else 'b' if pl<0.5 else (fav or 'a'); conf=int(round(100*max(pl,1-pl)))
+    mp=lambda s:None if p_mkt_a is None else round(100*(p_mkt_a if s=='a' else 1-p_mkt_a),1)
+    o=lambda s:'b' if s=='a' else 'a'; lay={s:P[s]['layoff'] for s in 'ab'}; fired=[]
+    def flip(s,why):
+        nonlocal side,conf; m=mp(s); side=s; conf=max(52,min(58,m)) if m is not None else 52; fired.append(why)
+    base_side,base_conf=side,conf
+    if base_conf<G_NEAR or (mp(side) is not None and 40<=mp(side)<=60):   # G1 permanent override
+        lp,lo=lay[side],lay[o(side)]
+        if lp is not None and lo is not None and lp>=G1_OUT and lo<=G1_ACTIVE: flip(o(side),'G1')
+    if not fired and base_conf<G_NEAR and fav and side!=fav and (mp(fav) or 0)>=G3_FAV: flip(fav,'G3')   # G3 (no written reasons in the pipeline)
+    l2=lay[side]
+    if l2 is not None and l2>=G2_A:
+        cap=60 if l2>=G2_B else 70
+        if conf>cap: conf=cap; fired.append('G2')
+    p_side=pl if side=='a' else 1-pl
+    return dict(side=side,conf=int(round(conf)),p_a=round(pl,4),z=round(z,4),guards=fired,mode=MODE,weights=LIVE['file'],p_model=round(p_side,4))

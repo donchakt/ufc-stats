@@ -1,5 +1,5 @@
 {
- "fitted": "2026-11-29T18:15:26",
+ "fitted": "2026-11-29T19:05:08",
  "components": "winprob_hist_components.json",
  "n_all": 3569,
  "n_train": 1507,
@@ -7,6 +7,7 @@
  "range": "2018-01-14..2026-11-21",
  "train": "2018-2021",
  "test": "2022+",
+ "version": 2,
  "previous": {
   "skill": {
    "STR": 0.25,
@@ -20,79 +21,120 @@
    "SKILL": 0.3,
    "RANK": 0.3
   },
-  "k_train": 0.336,
+  "settings": {
+   "RES_C": 1550,
+   "RES_S": 130,
+   "PEAK": 0.25,
+   "BMAX": 0.6,
+   "BQ": 6,
+   "RANK_C": 10.0,
+   "RANK_1": 9.3,
+   "RANK_15": 7.5,
+   "UCAP": 7.2,
+   "SHRINK_D": 3
+  },
+  "k_train": 0.497,
   "test": {
    "n": 2062,
-   "logloss": 0.6657,
-   "brier": 0.2367,
-   "accuracy": 0.586,
-   "ties": 95
+   "logloss": 0.6621,
+   "brier": 0.235,
+   "accuracy": 0.601,
+   "ties": 119
   },
   "train": {
    "n": 1507,
-   "logloss": 0.678,
-   "brier": 0.2426,
-   "accuracy": 0.574,
-   "ties": 64
+   "logloss": 0.6695,
+   "brier": 0.2384,
+   "accuracy": 0.599,
+   "ties": 79
   }
  },
  "train_fit": {
   "skill": {
-   "STR": 0.348,
-   "WRE": 0.092,
-   "GRA": 0.184,
-   "DEF": 0.377,
+   "STR": 0.28,
+   "WRE": 0.192,
+   "GRA": 0.129,
+   "DEF": 0.399,
    "CDU": 0.0
   },
   "blend": {
-   "RES": 0.147,
-   "SKILL": 0.683,
-   "RANK": 0.17
+   "RES": 0.47,
+   "SKILL": 0.268,
+   "RANK": 0.262
   },
-  "k_train": 0.411,
+  "settings": {
+   "RES_C": 1400.0,
+   "RES_S": 201.133,
+   "PEAK": 0.0,
+   "BMAX": 0.0,
+   "BQ": 4.102,
+   "RANK_1": 8.255,
+   "RANK_15": 6.5,
+   "UCAP": 6.5,
+   "SHRINK_D": 1.165,
+   "RANK_C": 10.0
+  },
+  "k_train": 0.876,
   "test": {
    "n": 2062,
-   "logloss": 0.6602,
-   "brier": 0.2341,
-   "accuracy": 0.605,
-   "ties": 101
+   "logloss": 0.6571,
+   "brier": 0.2327,
+   "accuracy": 0.609,
+   "ties": 139
   },
   "train": {
    "n": 1507,
-   "logloss": 0.6728,
-   "brier": 0.2402,
-   "accuracy": 0.573,
-   "ties": 61
+   "logloss": 0.6626,
+   "brier": 0.2352,
+   "accuracy": 0.607,
+   "ties": 105
   }
  },
  "test_logloss_diff": {
-  "mean": -0.0055,
+  "mean": -0.005,
   "ci95": [
-   -0.0093,
-   -0.0015
+   -0.009,
+   -0.0011
   ]
  },
  "production": {
   "skill": {
-   "STR": 0.388,
-   "WRE": 0.101,
-   "GRA": 0.193,
-   "DEF": 0.318,
+   "STR": 0.372,
+   "WRE": 0.151,
+   "GRA": 0.18,
+   "DEF": 0.297,
    "CDU": 0.0
   },
   "blend": {
-   "RES": 0.208,
-   "SKILL": 0.636,
-   "RANK": 0.156
+   "RES": 0.585,
+   "SKILL": 0.33,
+   "RANK": 0.085
   },
-  "k": 0.511,
+  "settings": {
+   "RES_C": 1400.0,
+   "RES_S": 245.776,
+   "PEAK": 0.0,
+   "BMAX": 0.0,
+   "BQ": 2.654,
+   "RANK_1": 8.0,
+   "RANK_15": 6.5,
+   "UCAP": 6.347,
+   "SHRINK_D": 1.789,
+   "RANK_C": 10.0
+  },
+  "k": 1.054,
   "all": {
    "n": 3569,
-   "logloss": 0.6644,
-   "brier": 0.2362,
-   "accuracy": 0.591,
-   "ties": 174
-  }
+   "logloss": 0.6576,
+   "brier": 0.2329,
+   "accuracy": 0.614,
+   "ties": 292
+  },
+  "display": [
+   -5.0132,
+   1.6877
+  ]
  },
+ "last_accepted_test_logloss": 0.6571,
  "accepted": true
 }

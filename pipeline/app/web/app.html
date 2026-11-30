@@ -14,7 +14,7 @@
 --red:#e21d2b;--red2:#ff4d58;--blue:#2f7bff;--blue2:#6aa2ff;--gold:#f2b23a;--gold2:#ffd27a;--win:#2fd27f;--loss:#ff5a62;
 --disp:"Oswald","Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
 body{background:radial-gradient(1200px 600px at 50% -200px,#3a0a10 0,transparent 60%),var(--bg);min-height:100vh}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:var(--blue2)}
@@ -25,7 +25,7 @@ a{color:var(--blue2)}
 .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{color:var(--red2)}.brand .mk{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:6px}
 .asof{font-size:10.5px;color:var(--mu2);text-align:right;line-height:1.25}
-main{max-width:920px;margin:0 auto;padding:14px 14px calc(110px + env(safe-area-inset-bottom))}
+main{max-width:920px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-inset-bottom))}
 .view{animation:vin .35s ease both}@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* nav */
 .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;width:min(560px,calc(100% - 20px));display:flex;background:#16161ccc;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--ln2);border-radius:22px;padding:6px;box-shadow:0 10px 40px #000a}
@@ -34,8 +34,8 @@ main{max-width:920px;margin:0 auto;padding:14px 14px calc(110px + env(safe-area-
 .tabs button.on{color:#fff;background:linear-gradient(180deg,#e21d2b33,#e21d2b14)}.tabs button.on svg{transform:translateY(-1px) scale(1.06);color:var(--red2)}
 .tabs button.on::after{content:"";position:absolute;top:2px;width:22px;height:3px;border-radius:3px;background:var(--red2);box-shadow:0 0 12px var(--red2)}
 /* common */
-.card{background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);border-radius:22px;overflow:hidden;margin-bottom:14px}
-.h2{font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
+.card{background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);border-radius:20px;overflow:hidden;margin-bottom:12px}
+.h2{font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:20px 4px 9px;display:flex;align-items:center;gap:8px}
 .h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red)}
 .sub{color:var(--mu);font-size:12.5px}.mu2{color:var(--mu2)}
 .foot{color:var(--mu2);font-size:11.5px;line-height:1.55;padding:6px 6px 12px}
@@ -52,7 +52,7 @@ main{max-width:920px;margin:0 auto;padding:14px 14px calc(110px + env(safe-area-
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .4s}
 .ph.ok img{opacity:1}.ph.ok .ini{opacity:0}
 .av{width:42px;height:42px;border-radius:50%;border:2px solid var(--ln2)}.av .ini{font-size:15px}
-.av img{transform:scale(2.1);transform-origin:50% 8%}.av.fl img{transform:scale(2.1) scaleX(-1)}
+.av img{transform:scale(2.15);transform-origin:50% 7%}.av.fl img{transform:scale(2.15) scaleX(-1)}
 .av.red{border-color:#e21d2b99}.av.blue{border-color:#2f7bff99}
 .cut{background:none}.cut img{object-fit:contain;object-position:50% 100%}.cut.fl img{transform:scaleX(-1)}
 .cut .ini{width:64%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#ffffff12;border:2px solid var(--ln2)}
@@ -212,7 +212,7 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .srow{padding:8px 16px}
 .srow .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:6px}
 .srow .lb b{font-size:15px;font-variant-numeric:tabular-nums}.srow .lb .pc{font-size:10.5px;color:var(--mu);font-weight:700}
-.srow .ds{font-size:10.5px;color:var(--mu2);margin-top:5px}
+.srow .ds,.ds{font-size:11px;color:var(--mu2);margin-top:5px;line-height:1.45}
 .pair{display:flex;gap:4px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 16px 12px}
 .kpi{background:#ffffff08;border:1px solid var(--ln);border-radius:14px;padding:9px 6px;text-align:center}
@@ -241,9 +241,9 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .form6{display:flex;gap:6px;padding:4px 16px 14px}
 .form6 i{flex:1;font-style:normal;text-align:center;border-radius:10px;padding:7px 0;font-family:var(--disp);font-weight:700;font-size:15px;animation:vin .4s ease both}
 .W{background:#2fd27f22;color:var(--win);box-shadow:inset 0 0 0 1px #2fd27f55}.L{background:#ff5a6222;color:var(--loss);box-shadow:inset 0 0 0 1px #ff5a6255}.D,.NC{background:#ffffff10;color:var(--mu)}
-.fight{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--ln)}
-.fight .res{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--disp);font-weight:700}
-.fight .o{font-weight:800}.fight .m{text-align:right;font-size:12.5px;font-weight:700}.fight .m span{display:block;color:var(--mu);font-weight:500;font-size:11.5px}
+.fight{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid var(--ln)}
+.fight .res{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-family:var(--disp);font-weight:700}
+.fight .o{font-weight:800;font-size:14px}.fight .sub{font-size:11.5px}.fight .m{text-align:right;font-size:12.5px;font-weight:700}.fight .m span{display:block;color:var(--mu);font-weight:500;font-size:11.5px}
 .note{color:var(--mu2);font-size:11.5px;padding:6px 16px 12px;line-height:1.5}
 /* rankings */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -299,6 +299,20 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .pk{padding:8px 10px;border-radius:12px;text-align:left;background:#ffffff08;border:1px solid var(--ln2);transition:all .15s}.pk span{display:block;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk small{font-size:11px;color:var(--mu2)}
 .pk.red{border-left:3px solid var(--red)}.pk.blue{border-left:3px solid var(--blue)}.pk.red.on{background:#e21d2b33;border-color:var(--red2)}.pk.blue.on{background:#2f7bff33;border-color:var(--blue2)}
 .pmine{border-top:2px solid var(--gold);margin-top:4px}.pmine .h3{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 6px;font-family:var(--disp);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}.pclr{font-size:11px;color:var(--mu);padding:4px 10px;border:1px solid var(--ln2);border-radius:999px}
+/* model pick, late news, track record, parlay check, watch strip, opponent links */
+.mp{color:var(--mu);letter-spacing:.06em}.mp b{color:var(--tx);font-weight:800}.mp svg{width:9px;height:9px;vertical-align:-1px;margin-left:3px;opacity:.75}
+.alf{display:inline-block;margin-left:6px;padding:0 5px;border-radius:5px;background:#f2b23a26;color:var(--gold2);font-weight:800;letter-spacing:0}
+.alc{padding:4px 0}.alr{display:flex;gap:8px;padding:8px 14px;font-size:12.5px;line-height:1.4;border-top:1px solid var(--ln)}.alr:first-child{border-top:0}.alr i{font-style:normal;color:var(--gold2);font-weight:800}.alr span{flex:1;min-width:0}.alr small{color:var(--mu2);white-space:nowrap}.alr a{color:inherit;text-decoration:none}
+.gone{font-size:11.5px;color:var(--mu2);padding:0 6px 8px}
+.trk{font-size:10.5px;font-weight:800;color:var(--tx);background:#ffffff0d;border:1px solid var(--ln2);border-radius:999px;padding:1px 8px;margin-bottom:3px;font-variant-numeric:tabular-nums}.trk em{font-style:normal;color:var(--win)}
+.trkp{position:fixed;z-index:25;right:12px;top:calc(60px + env(safe-area-inset-top));width:min(300px,calc(100% - 24px));background:#15151bf2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--ln2);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px #000b;font-size:12.5px;animation:vin .2s ease both}
+.trkp h4{margin:0 0 6px;font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.trkp .r{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--ln)}.trkp .r b{font-variant-numeric:tabular-nums}.trkp p{margin:8px 0 0;color:var(--mu2);font-size:11px;line-height:1.45}
+.pchk{padding:10px 14px 12px;border-top:1px solid var(--ln)}.pchk .row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu)}.pchk input{width:92px;background:var(--p2);border:1px solid var(--ln2);border-radius:10px;color:var(--tx);font:700 15px var(--body);padding:6px 9px}
+.pbv{margin-top:8px;font-size:12.5px;line-height:1.45}.pbv b.ok{color:var(--gold2)}.pbv b.bad{color:var(--loss)}.pbv b.good{color:var(--win)}
+.wst{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 4px;padding:0 14px 2px;scroll-snap-type:x proximity}.wst::-webkit-scrollbar{display:none}
+.wi{flex:none;width:96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 9px;border-radius:16px;background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);text-align:center}
+.wi .av{width:46px;height:46px}.wi b{font-size:12px;font-weight:800;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wi small{font-size:10px;color:var(--gold2);font-weight:700;line-height:1.2}
+.ol{font:inherit;font-weight:800;color:inherit;border-bottom:1px dotted var(--mu2);cursor:pointer}
 </style></head><body>
 <header class="top"><button class="back" id="back" hidden aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
 <div class="brand" id="ttl"></div><div class="asof" id="asof"></div></header>
@@ -311,8 +325,8 @@ const AGE=d=>{const b=new Date(d+'T12:00:00'),t=new Date();let a=t.getFullYear()
 const CM=i=>Math.round(i*2.54);
 function physChips(f){const c=(l,v,x)=>`<span class="pchip"><small>${l}</small><b>${v}</b>${x?`<em>${x}</em>`:''}</span>`;
  return `<div class="pchips">${c('Age',f.age!=null?f.age:'—')}${c('Height',f.ht?ft(f.ht):'—',f.ht?CM(f.ht)+' cm':'')}${c('Reach',f.reach?f.reach+'"':'—',f.reach?CM(f.reach)+' cm':'')}${f.stance?c('Stance',esc(f.stance)):''}</div>`}
-const F=D.f.map(r=>({slug:r[0],name:r[1],nick:r[2]||null,div:r[3]||null,rec:r[4]||null,stance:r[5]||null,ht:r[6]||null,reach:r[7]||null,dob:typeof r[8]=='string'?r[8]:null,age:typeof r[8]=='string'?AGE(r[8]):(r[8]||null),rank:r[9]||null,ufc:r[10],st:r[11]||null,w:r[12]||null,rt:r[13]||null,sub:r[13]&&r[13][16]?r[13][16].map((a,i)=>a.map((v,j)=>[SUBL[i][j],v])):null,img:r[15]||null,lk:r[16]||null,
- fights:r[14]?r[14].split(';').map(s=>{const x=s.split('|');return {d:x[0],o:x[1],r:x[2],m:x[3],rd:+x[4],t:x[5],e:D.ev[+x[6]]}}):[]}));
+const F_OK=i=>i>=0&&i<D.f.length;const F=D.f.map(r=>({slug:r[0],name:r[1],nick:r[2]||null,div:r[3]||null,rec:r[4]||null,stance:r[5]||null,ht:r[6]||null,reach:r[7]||null,dob:typeof r[8]=='string'?r[8]:null,age:typeof r[8]=='string'?AGE(r[8]):(r[8]||null),rank:r[9]||null,ufc:r[10],st:r[11]||null,w:r[12]||null,rt:r[13]||null,sub:r[13]&&r[13][16]?r[13][16].map((a,i)=>a.map((v,j)=>[SUBL[i][j],v])):null,img:r[15]||null,lk:r[16]||null,
+ fights:r[14]?r[14].split(';').map(s=>{const x=s.split('|');return {d:x[0],o:x[1],r:x[2],m:x[3],rd:+x[4],t:x[5],e:D.ev[+x[6]],oi:x[7]!=null&&x[7]!==''&&F_OK(+x[7])?+x[7]:null}}):[]}));
 const BY={};F.forEach((f,i)=>{BY[f.slug]=i});
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -508,7 +522,14 @@ function mkt(b,mode){const o=b[11];if(!o||b[7]==null)return '';const pa=b[7];
 function bookedBout(a,b){for(let i=0;i<D.cards.length;i++)for(const x of D.cards[i][6])if((x[2]===a&&x[3]===b)||(x[2]===b&&x[3]===a))return [x,x[2]===b];return null}
 function flipB(x){const o=x[11];return Object.assign(x.slice(),{7:x[7]==null?null:100-x[7],11:o?[o[1],o[0],o[4],o[5],o[2],o[3],o[6],o[8],o[7],o[9]==null?null:100-o[9]]:o})}
 function probRow(lab,cls,pa,extra){return `<div class="pr"><div class="lb"><span class="src ${cls}">${lab}</span><span>${extra||''}</span></div><div class="row"><span class="cw">${pa}%</span><div class="sb"><i class="sbr" style="--w:${pa}%"></i><i class="sbb"></i></div><span class="cb">${100-pa}%</span></div></div>`}
-function probs(b){let h='';if(b[8]!=null)h+=probRow('Our model','s1',b[8],'v0.4.4 pick');if(b[6]!=null)h+=probRow('Stats estimate','s2',b[6],'from overall rating');
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const lastN=x=>nameOf(x).split(' ').slice(-1)[0];
+const fmtT=ts=>{const d=new Date(ts*1000);return d.toLocaleString('en-US',{timeZone:'America/Regina',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' CST'};
+const dsh=s=>{const d=new Date(s+'T12:00:00');return MON[d.getMonth()].charAt(0)+MON[d.getMonth()].slice(1).toLowerCase()+' '+d.getDate()};
+function pickTag(b){const k=b[12];if(!k)return '';return ` · <span class="mp">Pick <b>${esc(lastN(k[0]?b[3]:b[2]))} ${k[1]}%</b>${k[2]?LOCK:''}</span>`}
+function alertTag(b){const a=b[13];return a&&a.length?`<span class="alf" title="${esc(a.map(x=>x[1]).join(' / '))}">!</span>`:''}
+function alerts(b){const a=b[13];if(!a||!a.length)return '';return `<div class="card alc">${a.map(x=>{const t=`<i>!</i><span>${esc(x[1])}</span><small>${dsh(x[2])}</small>`;return x[3]?`<a class="alr" href="${esc(x[3])}" target="_blank" rel="noopener">${t}</a>`:`<div class="alr">${t}</div>`}).join('')}</div>`}
+function probs(b){let h='';const k=b[12];if(k){const pa=k[0]?100-k[1]:k[1];h+=probRow('Model pick','s1',pa,`${esc(lastN(k[0]?b[3]:b[2]))} ${k[1]}% · ${k[2]?'locked '+fmtT(k[2]):'locks 24h before the card'}`)}if(b[6]!=null)h+=probRow('Stats estimate','s2',b[6],'from overall rating');
  if(b[7]!=null&&!b[11])h+=probRow('Market','s3',b[7],`${b[9]} book${b[9]==1?'':'s'} · <a href="${b[10]}" target="_blank" rel="noopener">BestFightOdds</a>`);
  h+=mkt(b,'in');
  return h?`<div class="probc">${h}</div>`:'<div class="note">No probability yet: a fighter has no UFC data and no odds are posted.</div>'}
@@ -518,7 +539,7 @@ function startOf(c){const t=c[5]||c[4]||c[3];if(!c[7])return null;let hh=0,mm=0;
 function nextIdx(){const now=Date.now();for(let i=0;i<D.cards.length;i++){const s=startOf(D.cards[i]);if(s&&s.d.getTime()+6*3600e3>now)return i}return 0}
 function dateBlk(c){const d=new Date(c[7]+'T12:00:00-06:00');return `<div class="dt"><span class="m">${MON[d.getUTCMonth()]}</span><span class="d">${d.getUTCDate()}</span><span class="w">${WD[d.getUTCDay()]}</span></div>`}
 function dbar(b,cls){const o=b[11];if(!o||b[7]==null)return `<div class="nodds ${cls||''}">No odds yet</div>`;const pa=b[7];return `<div class="dbar ${cls||''}" title="Market: median line, decimal odds; bar = no-vig win %"><span class="cw">${DEC(o[0])}</span><div class="sb"><i class="sbr" style="--w:${pa}%"></i><i class="sbb"></i></div><span class="cb">${DEC(o[1])}</span></div>`}
-const bestP=b=>b[8]!=null?b[8]:b[6]!=null?b[6]:b[11]?null:b[7];
+const bestP=b=>b[12]?(b[12][0]?100-b[12][1]:b[12][1]):b[6]!=null?b[6]:b[11]?null:b[7];
 function hero(i){const c=D.cards[i],b=c[6][0],s=startOf(c);let h=`<div class="hero" data-c="${i}"><div class="hd"><div><div class="kick">Next event${s&&s.timed?' · '+esc((c[5]||c[4]||c[3]))+' CST':''}</div><div class="tt">${esc(c[0])}</div><div class="vn">${esc(c[1])} · ${esc(c[2])}</div></div></div>`;
  h+=`<div class="cd" id="cd" data-t="${s?s.d.getTime():''}">${['DAYS','HRS','MIN','SEC'].map(l=>`<div><b>--</b><span>${l}</span></div>`).join('')}</div>`;
  if(b){h+=faceoff(b[2],b[3],b[4],b[5],'hero');h+=`<div class="lbl"><span>Market odds</span><span>${esc(b[1])}</span></div>${dbar(b,'big')}`}
@@ -527,22 +548,23 @@ function hero(i){const c=D.cards[i],b=c[6][0],s=startOf(c);let h=`<div class="he
 function tick(){const e=$('#cd');if(!e||!e.dataset.t)return;let ms=+e.dataset.t-Date.now();const b=e.querySelectorAll('b');if(ms<=0){e.innerHTML='<div style="flex:1"><b style="font-size:20px">LIVE / FIGHT WEEK</b><span>CARD UNDER WAY OR DONE</span></div>';e.dataset.t='';return}
  const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);[d,hh,mm,ss].forEach((v,j)=>b[j].textContent=String(v).padStart(2,'0'))}
 setInterval(tick,1000);
-function events(){const ni=nextIdx();let h=`<div class="view">${hero(ni)}<div class="h2">Upcoming cards</div>`;
+function watch(){const W=(D.watch||[]).filter(w=>F[w[0]]);if(!W.length)return '';return `<div class="h2">Fighters to watch</div><div class="wst">${W.map(([i,t])=>`<button type="button" class="wi" data-f="${i}">${photo(F[i],'av')}<b>${esc(F[i].name.split(' ').slice(-1)[0])}</b><small>${esc(t)}</small></button>`).join('')}</div>`}
+function events(){const ni=nextIdx();let h=`<div class="view">${hero(ni)}${watch()}<div class="h2">Upcoming cards</div>`;
  D.cards.forEach((c,i)=>{if(i==ni)return;const n=c[6].length,b=c[6][0];const hue=[350,215,28,275,175,40][i%6];
   h+=`<div class="evc" data-c="${i}" style="--g1:hsl(${hue} 60% 18%)">${c[7]?dateBlk(c):''}<div class="bd"><div class="tt">${esc(c[0])}</div><div class="sub">${esc(c[2])}</div>${b?`<div class="me"><div class="avs">${photo(typeof b[2]=='number'?F[b[2]]:b[2],'av red')}${photo(typeof b[3]=='number'?F[b[3]]:b[3],'av blue')}</div><span style="margin-left:12px;font-weight:700;font-size:13px">${esc(nameOf(b[2]))} <span class="mu2">vs</span> ${esc(nameOf(b[3]))}</span></div>`:''}<span class="pill">${n?n+' fights':'Bouts TBA'}</span>${c[3]?`<span class="pill">Main card ${esc(c[3])} CST</span>`:''}</div></div>`});
  return h+footNote()+'</div>'}
 function fcell(x,rk,right,cls){const f=typeof x=='number'?F[x]:null;return `<div class="fc ${right?'r':''}">${photo(f||x,'av '+cls)}<div style="min-width:0"><div class="n">${esc(f?f.name:x)}</div><div class="s">${rk?`<span class="rk">${esc(rk)}</span> · `:''}${f?CH(f):''}</div></div></div>`}
 function event(ci){const c=D.cards[ci];const t={'Main card':c[3],'Prelims':c[4],'Early prelims':c[5]};let last='__',h='';
  c[6].forEach((b,i)=>{const s=b[0]||'Announced bouts';if(s!=last){h+=`<div class="sec"><span>${esc(s)}</span><span>${t[s]?esc(t[s])+' CST':''}</span></div>`;last=s}const p=bestP(b);
-  h+=`<button type="button" class="bout${i==0?' main':''}" data-b="${i}"><div class="wc">${i==0?'Main event · ':''}${esc(b[1])}</div><div class="brow">${fcell(b[2],b[4],0,'red')}<div class="vsm">VS</div>${fcell(b[3],b[5],1,'blue')}</div>${dbar(b)}</button>`});
- if(!c[6].length)h='<div class="empty">Bouts not announced yet.</div>';
- return `<div class="view"><div class="evh"><div class="kick">${esc(c[1])}</div><div class="tt">${esc(c[0])}</div><div class="sub" style="color:#ffffffb3;margin-top:4px">${esc(c[2])}</div></div>${c[6].length>=3?`<button type="button" class="pcta" data-pl="${ci}"><span><b>Parlay builder</b><small>Most likely 3 &amp; 4-leg combos · build your own</small></span><span>›</span></button>`:''}<div class="card">${h}</div><div class="foot">Numbers = decimal market odds (median line across books on BestFightOdds); the red/blue bar = the market's no-vig win chance. Tap a fight for the stats estimate, full odds and tale of the tape. Odds as of ${OAS()}.</div></div>`}
+  h+=`<button type="button" class="bout${i==0?' main':''}" data-b="${i}"><div class="wc">${i==0?'Main event · ':''}${esc(b[1])}${pickTag(b)}${alertTag(b)}</div><div class="brow">${fcell(b[2],b[4],0,'red')}<div class="vsm">VS</div>${fcell(b[3],b[5],1,'blue')}</div>${dbar(b)}</button>`});
+ if(!c[6].length)h='<div class="empty">Bouts not announced yet.</div>';const gone=c[8]&&c[8].length?`<div class="gone">Off the card: ${c[8].map(g=>`${esc(g[0])} vs ${esc(g[1])} (${dsh(g[2])})`).join(' · ')}</div>`:'';
+ return `<div class="view"><div class="evh"><div class="kick">${esc(c[1])}</div><div class="tt">${esc(c[0])}</div><div class="sub" style="color:#ffffffb3;margin-top:4px">${esc(c[2])}</div></div>${c[6].length>=3?`<button type="button" class="pcta" data-pl="${ci}"><span><b>Parlay builder</b><small>Most likely 3 &amp; 4-leg combos · build your own</small></span><span>›</span></button>`:''}<div class="card">${h}</div>${gone}<div class="foot">Model pick = the app's model (betting market blended with matchup stats, with layoff guards), locked 24h before the card, ! = late news (replacement, reported withdrawal or missed weight, or a line move of 8+ points since open). Numbers = decimal market odds (median line across books on BestFightOdds); the red/blue bar = the market's no-vig win chance. Tap a fight for the stats estimate, full odds and tale of the tape. Odds as of ${OAS()}.</div></div>`}
 function ringsRow(A,B){const m=f=>f?`<div class="meta">${f.rt?`Results ${f.rt[10].toFixed(1)} · Skill ${f.rt[11].toFixed(1)}`:'Not rated'}</div>`:'';
  return `<div class="rings"><div style="display:flex;gap:10px;align-items:center">${RR(A,76,'/10')}${m(A)}</div><div style="display:flex;gap:10px;align-items:center;flex-direction:row-reverse;text-align:right">${RR(B,76,'/10')}${m(B)}</div></div>`}
 function fnav(ci,bi,pos){const bs=D.cards[ci][6],n=bs.length,nm=x=>esc(nameOf(x).split(' ').slice(-1)[0]),lab=j=>bs[j]?`${nm(bs[j][2])} vs ${nm(bs[j][3])}`:'Start of card';
  return `<div class="fnav ${pos}"><button type="button" class="pv" data-nb="${bi-1}"${bi<=0?' disabled':''} aria-label="Previous fight${bi>0?': '+lab(bi-1):''}"><b>‹ Previous fight</b><small>${bi>0?lab(bi-1):'Main event is first'}</small></button><div class="pos">Fight<br>${bi+1} of ${n}</div><button type="button" class="nx" data-nb="${bi+1}"${bi>=n-1?' disabled':''} aria-label="Next fight${bi<n-1?': '+lab(bi+1):''}"><b>Next fight ›</b><small>${bi<n-1?lab(bi+1):'Last fight on card'}</small></button></div>`}
 function matchup(ci,bi){const b=D.cards[ci][6][bi];const A=typeof b[2]=='number'?F[b[2]]:null,B=typeof b[3]=='number'?F[b[3]]:null;
- let h=`<div class="view">${fnav(ci,bi,'t')}<div class="tot"><div class="wc">${bi==0?'Main event · ':''}${esc(b[1])}</div>${faceoff(b[2],b[3],b[4],b[5],0,bi==0?5:3)}${ringsRow(A,B)}</div><div class="card">${probs(b)}</div>`;
+ let h=`<div class="view">${fnav(ci,bi,'t')}<div class="tot"><div class="wc">${bi==0?'Main event · ':''}${esc(b[1])}</div>${faceoff(b[2],b[3],b[4],b[5],0,bi==0?5:3)}${ringsRow(A,B)}</div><div class="card">${probs(b)}</div>${alerts(b)}`;
  if(A&&B)h+=`<div class="h2">Tale of the tape</div>${tape(A,B)}`;
  return h+`<div class="foot">Stats estimate = logistic on the gap in the overall ratings shown (higher overall is always the favourite; bigger gap = bigger edge), fit on ${D.fit.n} UFC fights since 2018 using each fighter's overall rating from before the fight; it called ${Math.round(D.fit.accuracy*100)}% of winners (the betting favourite wins about 72%), so treat it as rough. Betting market = median moneyline across books on BestFightOdds shown as decimal odds with the American line underneath; no-vig win % on the bar; ▲/▼ vs the opening line, odds as of ${OAS()||esc(D.asof)}. Not betting advice. Previous / Next fight follow the card order on the fight list (main event first); the back arrow always returns to the fight list.</div>${fnav(ci,bi,'b')}</div>`}
 /* parlay builder: legs scored from the stats estimate + no-vig market (both must agree), risk penalties, style tie-break,
@@ -589,6 +611,13 @@ function plegRow(L,open){const me=F[L.f],op=F[L.op];
 function psum(L,k){const c=pcombo(L);const hp=D.pc&&D.pc.par&&D.pc.par[String(k)];
  return `<div class="psum"><div><small>Est. hit chance</small><b>${pct(c.p)}</b></div><div><small>Historical leg rates</small><b>${c.h!=null?pct(c.h):'–'}</b></div><div><small>Market odds</small><b>${c.d?c.d.toFixed(2):'–'}</b></div></div>
  ${hp&&L.length==k?`<div class="pnote">Same rule, top ${k} legs per card, replayed on ${hp.cards} UFC cards since 2022: all ${k} won on ${hp.hit} (${pct(hp.rate)}). Historical rate, not a guarantee.</div>`:''}`}
+/* parlay check: model chance (each leg's model-pick chance, multiplied) vs the book's total decimal odds */
+let PBO={};
+function pchance(ci,mine){let p=1;for(const L of mine){const b=D.cards[ci][6][L.bi];const k=b&&b[12];p*=k?(k[0]===L.s?k[1]:100-k[1])/100:L.adj}return p}
+function pverdict(p,dec){if(!(dec>1))return '';const imp=1/dec,ev=p*dec-1;const v=Math.abs(ev)<=.03?['ok','About fair']:ev<0?['bad','Worse than fair']:['good','Better than fair'];
+ return `<b class="${v[0]}">${v[1]}</b> · book implies ${pct(imp)} vs model ${pct(p)}`}
+function pcheck(ci,mine){const p=pchance(ci,mine),fair=1/p,v=PBO[ci]||'';
+ return `<div class="pchk"><div class="row"><span style="flex:1">Model chance <b style="color:var(--tx)">${pct(p)}</b> · fair odds <b style="color:var(--tx)">${fair.toFixed(2)}</b></span></div><div class="row" style="margin-top:8px"><span style="flex:1">Book's total odds (decimal)</span><input id="pbo" data-ci="${ci}" inputmode="decimal" placeholder="e.g. ${(fair*.9).toFixed(2)}" value="${esc(v)}" aria-label="Book's total parlay odds, decimal"></div><div class="pbv" id="pbv" data-p="${p}">${pverdict(p,parseFloat(String(v).replace(',','.')))}</div></div>`}
 function parlay(ci){const c=D.cards[ci];const legs=[];c[6].forEach((b,bi)=>{for(const s of [0,1]){const L=pleg(ci,bi,s);if(L)legs.push(L)}});
  legs.sort((x,y)=>y.score-x.score||y.adj-x.adj||y.sty-x.sty);
  let h=`<div class="view"><div class="evh"><div class="kick">Parlay builder · ${esc(c[1])}</div><div class="tt">${esc(c[0])}</div><div class="sub" style="color:#ffffffb3;margin-top:4px">Legs where our stats estimate and the betting market pick the same winner, ranked by how often similar picks won since 2022.</div></div>`;
@@ -599,8 +628,8 @@ function parlay(ci){const c=D.cards[ci];const legs=[];c[6].forEach((b,bi)=>{for(
  h+=`<div class="h2">Build your own</div><div class="card pcard"><div class="pnote" style="padding:12px 16px 4px">Tap a fighter to add or remove a leg. % = blended estimate for that pick.</div>`;
  c[6].forEach((b,bi)=>{if(typeof b[2]!='number'||typeof b[3]!='number')return;const btn=s=>{const L=pleg(ci,bi,s,1);const on=sel[bi]===s;return `<button type="button" class="pk ${s?'blue':'red'}${on?' on':''}" data-pk="${bi},${s}"><span>${esc(F[s?b[3]:b[2]].name)}</span><small>${L?pct(L.adj)+(L.agree?'':' · split'):'–'}${L&&L.dec?' · '+L.dec.toFixed(2):''}</small></button>`};
   h+=`<div class="pkrow"><div class="wc">${bi==0?'Main event · ':''}${esc(b[1])}</div><div class="pkb">${btn(0)}${btn(1)}</div></div>`});
- if(mine.length){h+=`<div class="pmine"><div class="h3">Your parlay · ${mine.length} leg${mine.length==1?'':'s'}<button type="button" class="pclr" data-pclr="${ci}">Clear</button></div>${mine.map(L=>plegRow(L)).join('')}${psum(mine,0)}</div>`}
- h+=`</div><div class="foot"><b style="color:var(--gold2)">For fun/info, not betting advice; model doesn't beat the market in backtests.</b> Leg % = ${Math.round(PL().w_model*100)}% stats estimate + ${100-Math.round(PL().w_model*100)}% no-vig market, minus penalties for 2+ year layoffs, fighters with under 2 UFC fights and big stats/market splits. Combined chance = legs multiplied together (assumes fights are independent; correlation ignored). Historical rates come from ${D.pc?D.pc.n:'–'} qualifying legs on UFC fights ${D.pc?esc(D.pc.per):''} using pre-fight ratings and public closing odds; they describe the past, not a promise. Odds as of ${OAS()}.</div></div>`;
+ if(mine.length){h+=`<div class="pmine"><div class="h3">Your parlay · ${mine.length} leg${mine.length==1?'':'s'}<button type="button" class="pclr" data-pclr="${ci}">Clear</button></div>${mine.map(L=>plegRow(L)).join('')}${psum(mine,0)}${pcheck(ci,mine)}</div>`}
+ h+=`</div><div class="foot"><b style="color:var(--gold2)">For fun/info, not betting advice; model doesn't beat the market in backtests.</b> Leg % = ${Math.round(PL().w_model*100)}% stats estimate + ${100-Math.round(PL().w_model*100)}% no-vig market, minus penalties for 2+ year layoffs, fighters with under 2 UFC fights and big stats/market splits. Model chance / fair odds use each leg's model-pick chance (blended estimate if a fight has no pick); type the book's total decimal odds to see if the price is fair, worse (book pays less than the model's chance implies) or better (within ±3% = about fair). Combined chance = legs multiplied together (assumes fights are independent; correlation ignored). Historical rates come from ${D.pc?D.pc.n:'–'} qualifying legs on UFC fights ${D.pc?esc(D.pc.per):''} using pre-fight ratings and public closing odds; they describe the past, not a promise. Odds as of ${OAS()}.</div></div>`;
  return h}
 /* profile */
 function accRow(key,head,title,line,body){return `<details class="cat" data-sec="${key}"><summary>${head}<div class="tx"><div class="ct">${title}</div><div class="ln">${line}</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></summary><div class="body">${body}</div></details>`}
@@ -609,10 +638,10 @@ function profile(i){const f=F[i];const rec=(f.rec||'').split('-');const r=f.rt;
  let h=`<div class="view"><div class="ph-hero" style="--hue:${hueOf(f.div)}">${photo(f,'cut','r')}<div class="inf">${f.nick?`<div class="nick">"${esc(f.nick)}"</div>`:''}<div class="big">${esc(f.name)}</div><div class="bg">${badges(f)}<span class="badge b-small">${esc(f.div||'')}</span></div>
  <div class="wld">${rec.length>=2?`<div class="w"><b>${esc(rec[0])}</b><span>WINS</span></div><div class="l"><b>${esc(rec[1])}</b><span>LOSSES</span></div><div class="d"><b>${esc(rec[2]||0)}</b><span>DRAWS</span></div>`:''}</div>${physChips(f)}</div></div>`;
  let rb=`<div class="rt-blk">${RR(f,104,'OVERALL')}<div class="parts3">${r?[['Results',r[10],'#ff4d58',r[9]?'Elo '+r[9]:''],['Skill',r[11],'#6aa2ff','opp.-adjusted'],['Ranking',r[12],'#f2b23a',f.rank?'':'from results']].map(([l,v,c,s])=>`<div>${ring(v,58,c)}<div style="margin-top:5px">${l}</div><div style="font-weight:500;letter-spacing:0;text-transform:none;color:var(--mu2)">${s}</div></div>`).join(''):'<div class="sub">Not rated yet: no UFC fight data (debut).</div>'}</div></div>`;
- if(r)rb+=`<div style="padding:0 16px 14px">${[['Striking',1],['Wrestling',2],['Grappling',3],['Defence',4],['Cardio / durability',5]].map(([l,k])=>{const row=`<div class="srow" style="padding:5px 0"><div class="lb"><span>${l}</span><b style="color:${rcol(r[k])}">${r[k].toFixed(1)}</b></div><div class="bar"><i style="--w:${r[k]*10}%"></i></div></div>`;const sb=f.sub&&f.sub[k-1];return sb?`<details class="ad"><summary>${row}</summary><div class="subs">${sb.map(([a,v])=>`<div class="sbr2"><span>${esc(a)}</span><div class="bar"><i style="--w:${v*10}%"></i></div><b style="color:${rcol(v)}">${v.toFixed(1)}</b></div>`).join('')}</div></details>`:row}).join('')}<div class="ds" style="margin-top:6px">Tap an area for its sub-scores (opponent-adjusted, recent fights weighted more; 5.5 = UFC average, 9.5+ = truly elite).</div></div><div class="note">Overall = ${WP("RES",40)}% results vs. quality of opposition + ${WP("SKILL",30)}% skill (stats adjusted for opponent strength) + ${WP("RANK",30)}% UFC ranking (unranked: implied from results), plus a résumé bonus for wins over top-level opponents. Weights fitted on ${D.fit.wfit?D.fit.wfit.n_all.toLocaleString():"past"} UFC fights and checked on held-out 2022+ fights.${r[15]==1?' Prospect: few UFC fights, so the pro record is used as a light prior.':''}</div>`;
+ if(r)rb+=`<div style="padding:0 16px 14px">${[['Striking',1],['Wrestling',2],['Grappling',3],['Defence',4],['Cardio / durability',5]].map(([l,k])=>{const row=`<div class="srow" style="padding:5px 0"><div class="lb"><span>${l}</span><b style="color:${rcol(r[k])}">${r[k].toFixed(1)}</b></div><div class="bar"><i style="--w:${r[k]*10}%"></i></div></div>`;const sb=f.sub&&f.sub[k-1];return sb?`<details class="ad"><summary>${row}</summary><div class="subs">${sb.map(([a,v])=>`<div class="sbr2"><span>${esc(a)}</span><div class="bar"><i style="--w:${v*10}%"></i></div><b style="color:${rcol(v)}">${v.toFixed(1)}</b></div>`).join('')}</div></details>`:row}).join('')}<div class="ds" style="margin-top:6px">Tap an area for its sub-scores (opponent-adjusted, recent fights weighted more; 5.5 = UFC average, 9.5+ = truly elite).</div></div><div class="note">Overall = ${WP("RES",40)}% results vs. quality of opposition + ${WP("SKILL",30)}% skill (stats adjusted for opponent strength) + ${WP("RANK",30)}% UFC ranking (unranked: implied from results)${D.fit.settings&&D.fit.settings.BMAX<0.01?'':', plus a résumé bonus for wins over top-level opponents'}. The scale settings (results, ranking, unranked cap) are fitted the same way. Weights fitted on ${D.fit.wfit?D.fit.wfit.n_all.toLocaleString():"past"} UFC fights and checked on held-out 2022+ fights.${r[15]==1?' Prospect: few UFC fights, so the pro record is used as a light prior.':''}</div>`;
  h+=`<div class="card">${accRow('Rating',r?ring(r[0],52,rcol(r[0]),'OVR'):ring(null,52,'#555'),'Rating breakdown',r?`Results ${r[10].toFixed(1)} · Skill ${r[11].toFixed(1)} · Ranking ${r[12].toFixed(1)}`:'Not rated yet (debut)',rb)}`;
  if(f.fights.length){const w=f.fights.filter(x=>x.r=='W').length,l=f.fights.filter(x=>x.r=='L').length;
-  h+=accRow('Form',disc(w+'-'+l,'W-L'),'Last '+f.fights.length+' fights',`<span class="form6 sm">${f.fights.map(x=>`<i class="${x.r}">${x.r}</i>`).join('')}</span>`,f.fights.map(x=>`<div class="fight"><div class="res ${x.r}">${x.r}</div><div style="min-width:0"><div class="o">vs ${esc(x.o)}</div><div class="sub">${esc(x.e)} · ${x.d}</div></div><div class="m">${esc(x.m)}<span>${x.rd?'R'+x.rd+' · '+x.t:''}</span></div></div>`).join(''))}
+  h+=accRow('Form',disc(w+'-'+l,'W-L'),'Last '+f.fights.length+' fights',`<span class="form6 sm">${f.fights.map(x=>`<i class="${x.r}">${x.r}</i>`).join('')}</span>`,f.fights.map(x=>`<div class="fight"><div class="res ${x.r}">${x.r}</div><div style="min-width:0"><div class="o">vs ${x.oi!=null&&x.oi!==i?`<button type="button" class="ol" data-f="${x.oi}">${esc(x.o)}</button>`:esc(x.o)}</div><div class="sub">${esc(x.e)} · <span style="white-space:nowrap">${x.d}</span></div></div><div class="m">${esc(x.m)}<span>${x.rd?'R'+x.rd+' · '+x.t:''}</span></div></div>`).join(''))}
  else h+='<div class="note" style="padding:14px 16px;border-top:1px solid var(--ln)">No UFC fights on record yet (UFC debut).</div>';
  h+='</div>';
  h+=`<div class="h2">Stats</div>${catCards(f)}<div class="foot">Tap a row to open it. ${f.st?`Averages from ${f.ufc} UFC fight${f.ufc==1?'':'s'}${f.ufc<3?' (small sample)':''}. `:''}Gold diamond = ${esc(f.div||'division')} average; percentile vs. fighters in this division in the app. Age from date of birth (UFCStats) as of today; height and reach from UFC.com.</div>`;
@@ -631,7 +660,13 @@ function news(){return '<div class="view">'+D.news.map((n,j)=>`<div class="nw" s
 let q='',ca=null,cb=null,qa='',qb='';
 const li=(i,attr)=>`<button type="button" class="li" ${attr}="${i}">${photo(F[i],'av')}<div class="tx"><div class="n">${esc(F[i].name)}</div><div class="sub">${esc([F[i].div,F[i].rec,F[i].rank&&F[i].div&&F[i].rank.replace("Women's ",'W ').endsWith(' · '+F[i].div)?F[i].rank.split(' · ')[0]:F[i].rank].filter(Boolean).join(' · '))}</div></div>${CH(F[i])}</button>`;
 const SVGS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
-function matchList(s){const qq=fold(s.trim());let a=F.map((f,i)=>i);if(qq)a=a.filter(i=>fold(F[i].name+' '+(F[i].nick||'')).includes(qq));return a.sort((x,y)=>F[x].name.localeCompare(F[y].name))}
+/* search: full or partial name, nickname, and small misspellings (edit distance 1, or 2 for 8+ letters) */
+const SIDX=F.map(f=>{const n=fold(f.name+' '+(f.nick||'')).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();return {s:n,w:n.split(' '),c:n.replace(/ /g,'')}});
+function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])c[j]=Math.min(c[j],p[j-2]+1);if(c[j]<mn)mn=c[j]}if(mn>m)return m+1;p=c}return p[b.length]}
+function mscore(i,qq,qt){const x=SIDX[i];if(x.s.startsWith(qq))return 100;if(x.s.includes(qq)||x.c.includes(qq.replace(/ /g,'')))return 90;let t=0;
+ for(const q of qt){let b=0;const m=q.length>=8?2:q.length>=4?1:0;for(const w of x.w){if(w.startsWith(q)){b=3;break}if(m&&lev(q,w,m)<=m)b=Math.max(b,2);else if(m&&q.length>=4&&w.length>q.length&&lev(q,w.slice(0,q.length),m)<=m)b=Math.max(b,1)}if(!b)return 0;t+=b}return t}
+function matchList(s){const qq=fold(s.trim()).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();let a=F.map((f,i)=>i);if(!qq)return a.sort((x,y)=>F[x].name.localeCompare(F[y].name));
+ const qt=qq.split(' '),sc={};a=a.filter(i=>(sc[i]=mscore(i,qq,qt))>0);return a.sort((x,y)=>sc[y]-sc[x]||(F[y].rank?1:0)-(F[x].rank?1:0)||F[x].name.localeCompare(F[y].name))}
 let sdiv='';const DIVS=['Flyweight','Bantamweight','Featherweight','Lightweight','Welterweight','Middleweight','Light Heavyweight','Heavyweight','W Strawweight','W Flyweight','W Bantamweight','W Featherweight'];
 const sList=()=>{let a=matchList(q);if(sdiv=='ranked')a=a.filter(i=>F[i].rank);else if(sdiv)a=a.filter(i=>F[i].div==sdiv);return a};
 const sHtml=a=>a.map(i=>li(i,'data-f')).join('')||'<div class="empty">No fighters match</div>';
@@ -649,7 +684,11 @@ const ICON={events:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d
 const TABS=[['events','Events'],['rankings','Rankings'],['news','News'],['search','Search'],['compare','Compare']];
 let tab='events',stack=[];
 const MARK='<svg class="mk" viewBox="0 0 64 64"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d58"/><stop offset="1" stop-color="#9b0d16"/></linearGradient></defs><path d="M22 4h20l18 18v20L42 60H22L4 42V22z" fill="url(#mg)"/><path d="M24 12h16l12 12v16L40 52H24L12 40V24z" fill="none" stroke="#f2b23a" stroke-width="3"/></svg>';
-$('#asof').innerHTML='Data updated<br>'+esc(D.asof);
+(()=>{const R=D.rec,n=R?R.w+R.l:0;$('#asof').innerHTML=`<button type="button" class="trk" id="trk" aria-expanded="false" aria-label="Model track record">${n?`Model ${R.w}-${R.l} · <em>${Math.round(100*R.w/n)}%</em>`:'Model record'}</button><br>Updated ${esc(D.asof.replace(/, \d{4}/,''))}`;
+ const pnl=()=>{const wl=a=>a[0]+a[1]?`${a[0]}-${a[1]} (${Math.round(100*a[0]/(a[0]+a[1]))}%)`:'–';
+  return `<div class="trkp" id="trkp"><h4>Model track record</h4>${n?`<div class="r"><span>All locked picks</span><b>${wl([R.w,R.l])}</b></div>${R.bands.map(x=>`<div class="r"><span>Confidence ${x[0]}</span><b>${wl([x[1],x[2]])}</b></div>`).join('')}<div class="r"><span>Picked the favourite</span><b>${wl(R.with_fav)}</b></div><div class="r"><span>Picked the underdog</span><b>${wl(R.vs_fav)}</b></div><div class="r"><span>Betting favourite, same fights</span><b>${wl(R.fav)}</b></div>`:`<div class="r"><span>Live tracking starts</span><b>${R?dsh(R.start):'Dec 5'}</b></div>`}${R&&R.pending?`<div class="r"><span>Locked, awaiting result</span><b>${R.pending}</b></div>`:''}<p>Counts only picks locked before each card (24h out) and graded automatically from UFC.com results; draws, no contests and cancelled fights don't count. Nothing before ${R?dsh(R.start):'Dec 5'} is included.</p>${R&&R.backtest?`<p>${esc(R.backtest)}</p>`:''}</div>`};
+ const t=$('#trk');t.onclick=e=>{e.stopPropagation();const o=$('#trkp');if(o){o.remove();t.setAttribute('aria-expanded','false');return}document.body.insertAdjacentHTML('beforeend',pnl());t.setAttribute('aria-expanded','true')};
+ document.addEventListener('click',e=>{const o=$('#trkp');if(o&&!o.contains(e.target)){o.remove();t.setAttribute('aria-expanded','false')}})})();
 /* navigation: one history entry per level. Route = tab + full stack, e.g. #/events/event/0/fight/0-3/fighter/12
    Back (in-app button, browser/iOS swipe) = history.back() = up exactly one level. */
 const TABK=TABS.map(t=>t[0]);
@@ -682,6 +721,7 @@ function wire(){wireThrow();$$('[data-f]').forEach(e=>e.onclick=ev=>{ev.stopProp
  $$('[data-c]').forEach(e=>e.onclick=()=>push(['e',+e.dataset.c]));
  $$('[data-pl]').forEach(e=>e.onclick=()=>push(['p',+e.dataset.pl]));
  $$('[data-pk]').forEach(e=>e.onclick=()=>{const [bi,s]=e.dataset.pk.split(',').map(Number),ci=stack[stack.length-1][1];const m=PSEL[ci]||(PSEL[ci]={});if(m[bi]===s)delete m[bi];else m[bi]=s;const y=scrollY;render();scrollTo({top:y})});
+ {const pi=$('#pbo');if(pi)pi.oninput=()=>{PBO[+pi.dataset.ci]=pi.value;const o=$('#pbv');o.innerHTML=pverdict(+o.dataset.p,parseFloat(pi.value.replace(',','.')))}}
  $$('[data-pclr]').forEach(e=>e.onclick=()=>{PSEL[+e.dataset.pclr]={};const y=scrollY;render();scrollTo({top:y})});
  const top=stack[stack.length-1];$$('[data-b]').forEach(e=>e.onclick=()=>push(['m',top[1],+e.dataset.b]));
  $$('[data-nb]').forEach(e=>e.onclick=()=>{if(e.disabled||!top||top[0]!='m')return;const nb=+e.dataset.nb;if(!D.cards[top[1]][6][nb])return;stack=[...stack.slice(0,-1),['m',top[1],nb]];history.replaceState(snap(),'',routeOf(tab,stack));render();scrollTo({top:0})});

@@ -52,7 +52,7 @@ def build_components():
                     Sx=R.sos(nm,d); sk,G=R.groups({k:R.adj_area(v,Sx) for k,v in ar.items()})
                     if sk is None: comp=None;break
                 lab='Champion' if nm==ch else ('#%d'%rk[nm] if nm in rk else None)
-                comp.append(dict(R=R.res10(el),sk=sk,g=G,n=n,lab=lab,bn=R.bonus10(q)*min(1,(n+1)/5)))
+                comp.append(dict(R=R.res10(el),sk=sk,g=G,n=n,lab=lab,bn=R.bonus10(q)*min(1,(n+1)/5),e=round(r_,2),pk=None if pk is None else round(pk,2),q=round(q,4)))
             if comp: rows.append(dict(d=str(d),a=a,b=b,y=1 if S==1 else 0,A=comp[0],B=comp[1]))
         e=1/(1+10**((rb-ra)/400)); mu=EL.mult(meth) if S!=.5 else 1.0
         ka=P['K']*(1+P['NEWK']/(na+1)); kb=P['K']*(1+P['NEWK']/(nb+1))
@@ -76,10 +76,13 @@ def ov_hist(c):
     """Displayed overall (1 dp) from point-in-time components, with the same functions the app uses (pro prior unknown -> 5.5)."""
     ur=c['lab'] is None
     sk=sum(R.W[k]*c['g'][k] for k in R.W) if c.get('g') else c['sk']   # skill composite with the current (fitted) weights
+    if 'e' in c:   # recompute results part + bonus with the current (fitted) settings
+        e,pk=c['e'],c['pk']; el=e+R.V3['PEAK']*(pk-e) if (pk is not None and pk>e) else e
+        c=dict(c,R=R.res10(el),bn=R.bonus10(c['q'])*min(1,(c['n']+1)/5))
     pf=R.overall2(c['R'],sk,None,c['n'])
     rk=min(R.UNRANKED_CAP,pf) if ur else R.rank10(c['lab'])
     ov=R.overall2(c['R'],sk,None if ur else rk,c['n'],unranked=ur)
-    return round(min(9.8,R.stretch(ov+c['bn'])),1)
+    return round(min(9.8,R.stretch(R.DISP[0]+R.DISP[1]*(ov+c['bn']))),1)
 sig=lambda z:1/(1+math.exp(-z))
 def _fitk(xy): return min((sum(-math.log(max(1e-12,sig(k*x) if y else 1-sig(k*x))) for x,y in xy),k) for k in [i/100 for i in range(1,400)])[1]
 def _met(xy,k):
@@ -100,7 +103,7 @@ def fit(force=False):
     kt=_fitk(tr); ho=_met(te,kt)
     out.update(version=4,skill_weights=dict(R.W),coinflip_logloss=round(math.log(2),4),range='2018-01-01..'+max(r['d'] for r in rows),
                holdout=dict(train='2018-2021',test='2022+',k=kt,n=ho['n'],logloss=ho['logloss'],brier=ho['brier'],accuracy=ho['accuracy']),
-               weights=dict(R.W2),shrink_d=R.SHRINK_D,
+               weights=dict(R.W2),shrink_d=R.SHRINK_D,settings=R.settings_now(),
                note='P(A) = 1/(1+exp(-k*(overall_A - overall_B))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)')
     try:
         wf=json.load(open(HERE+'/weights_fit.json'))

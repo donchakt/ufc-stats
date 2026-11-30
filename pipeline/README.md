@@ -47,3 +47,11 @@ big stats/market gaps (`parlay_calib.json` → `leg`; Nov 29 fit: 0% stats / 100
 median decimal lines. Historical rates: `app/parlay_calib.py` → `app/parlay_calib.json` (legs on UFC fights 2022+ joined
 with public closing odds from `sources/parlay-hist.csv`; buckets = band × agreement (within 10 pts or not) × risk flags,
 shown when n ≥ 40). Re-run it by hand only if the leg rule or rating model changes. For fun/info, not betting advice.
+
+## Model picks, track record, late news (added Nov 29, 2026)
+- `app/picks.py` (every run, after `build_app_data.py`): v0.5-fit/blend70 pick for each bout with a market (`app/model/`), locked 24h
+  before the card (or the last pre-start pick), graded from UFC.com results; record counts only locked picks from Dec 5, 2026.
+  History in `app/picks.json`; card diffs for replacement / off-the-card flags in `app/card_state.json`. Odds-only runs rebuild
+  when a pick is due to lock (`picks.py --due`). Model weights are a frozen copy of the analyst's live file (`app/model/LIVE.json`).
+- Monday refit: `fit_settings.py` (Elo K, new-fighter boost, decay, finish/split multipliers) then `fit_weights.py --rebuild`
+  (skill/blend weights + rating scale settings + display scale). Train 2018-2021, test 2022+, accepted only if better on test.

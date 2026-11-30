@@ -143,16 +143,18 @@ def _byname():
         _BN={}
         for h in E().hist: _BN.setdefault(h[1],[]).append(h); _BN.setdefault(h[2],[]).append(h)
     return _BN
-def res10(elo): return 1+9/(1+math.exp(-(elo-1550)/130))
+RES=dict(C=1550,S=130)   # results scale: Elo -> 1-10 (fitted, see the settings block below)
+def res10(elo): return 1+9/(1+math.exp(-(elo-RES['C'])/RES['S']))
 def adj_area(v,S):
     if S is None: return v
     m=min(1.3,max(.6,1+(S-1500)/600))
     return min(10,max(1,5.5+(v-5.5)*m+(S-1500)/400))
 def rank10(rank_label):
     if not rank_label: return 5.0
-    if rank_label.startswith('Champion'): return 10.0
+    if rank_label.startswith('Champion'): return RANKV['C']
     mm=re.match(r'#(\d+)',rank_label)
-    return 9.3-(int(mm.group(1))-1)*1.8/14 if mm else 5.0
+    return RANKV['R1']-(int(mm.group(1))-1)*(RANKV['R1']-RANKV['R15'])/14 if mm else 5.0
+RANKV=dict(C=10.0,R1=9.3,R15=7.5)   # ranking scale (fitted, see the settings block below)
 W2=dict(RES=.40,SKILL=.30,RANK=.30)   # v5 2026-11-10: tuned on pre-2022 fights, better on 2022+ held-out (fit_overall.py)
 W_DEFAULT=dict(W); W2_DEFAULT=dict(W2)   # the old hand-set values, kept only as the baseline the fit is checked against
 try:   # fitted weights (fit_weights.py): used only if they beat the old weights on held-out 2022+ fights
@@ -191,6 +193,19 @@ def resume(mirror,cutoff):
     _QC[key]=(q,pk); return q,pk
 V3=dict(PEAK=0.25,BMAX=0.6,BQ=6,S0=8.5,SF=1.0)
 def bonus10(q): return V3['BMAX']*(1-math.exp(-q/V3['BQ']))
+SET_DEFAULT=dict(RES_C=1550,RES_S=130,PEAK=0.25,BMAX=0.6,BQ=6,RANK_C=10.0,RANK_1=9.3,RANK_15=7.5,UCAP=7.2,SHRINK_D=3)   # old hand-set
+def settings_now(): return dict(RES_C=RES['C'],RES_S=RES['S'],PEAK=V3['PEAK'],BMAX=V3['BMAX'],BQ=V3['BQ'],RANK_C=RANKV['C'],RANK_1=RANKV['R1'],RANK_15=RANKV['R15'],UCAP=UNRANKED_CAP,SHRINK_D=SHRINK_D)
+def apply_settings(st):
+    global UNRANKED_CAP,SHRINK_D
+    RES.update(C=st['RES_C'],S=st['RES_S']); V3.update(PEAK=st['PEAK'],BMAX=st['BMAX'],BQ=st['BQ'])
+    RANKV.update(C=st['RANK_C'],R1=st['RANK_1'],R15=st['RANK_15']); UNRANKED_CAP=st['UCAP']; SHRINK_D=st['SHRINK_D']
+try:   # settings fitted with the weights (fit_weights.py), used only if they beat the previous ones on held-out 2022+ fights
+    if _wf.get('accepted') and _wf['production'].get('settings'): apply_settings(_wf['production']['settings'])
+except Exception: pass
+DISP=[0.0,1.0]   # display scale (fit_weights.py): same mean/spread as the old scale; no effect on predictions
+try:
+    if _wf.get('accepted') and _wf['production'].get('display'): DISP[:]=_wf['production']['display']
+except Exception: pass
 def stretch(ov): return ov if ov<=V3['S0'] else V3['S0']+(ov-V3['S0'])*V3['SF']
 def fighter_rating2(slug,mirror,cutoff,rank_label=None,n_ufc=None,rec=None):
     """Current rating. rank_label like 'Champion · X' / '#4 · X' / None."""
@@ -225,7 +240,7 @@ def fighter_rating2(slug,mirror,cutoff,rank_label=None,n_ufc=None,rec=None):
     rk=min(UNRANKED_CAP,pf) if ur else rank10(rank_label)
     ov=overall2(R,sk,None if ur else rk,n,pr,unranked=ur)
     bn=bonus10(q)*min(1,(n+1)/5)
-    ov=min(9.8,stretch(ov+bn))
+    ov=min(9.8,stretch(DISP[0]+DISP[1]*(ov+bn)))
     try: w_,l_=[int(x) for x in str(rec).split('-')[:2]]
     except Exception: w_,l_=0,0
     badge='prospect' if n<=4 and w_+l_>0 and w_/(w_+l_)>=.8 else ('small' if n<3 else None)

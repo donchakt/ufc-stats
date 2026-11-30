@@ -1,0 +1,24 @@
+{
+ "file": "v05fit-2026-11-22.json",
+ "since": "2026-11-22T18:16:16-06:00",
+ "previous": "v05fit-2026-11-21.json",
+ "history": [
+  {
+   "file": "v05fit-2026-11-21.json",
+   "at": "2026-11-22T18:16:02-06:00",
+   "why": "baseline: live from 2026-11-22 (tdizzy)"
+  },
+  {
+   "file": "v05fit-2026-11-22.json",
+   "at": "2026-11-22T18:16:16-06:00",
+   "why": "refit gate passed"
+  },
+  {
+   "file": "v05fit-2026-11-22.json",
+   "at": "2026-11-23T03:00:00-06:00",
+   "why": "pick_of_record ratings_only -> blend70 (tdizzy)"
+  }
+ ],
+ "pick_of_record": "blend70",
+ "pick_of_record_note": "blend70 (LIVE from 2026-11-23 on tdizzy's instruction; he replaced the under-20% odds rule with the fitted market blend): P(a) = logistic(a_m * market logit + b_r * ratings logit), 70% market / 30% v0.5-fit ratings by share of the standardised logit (studies/market-share). ratings_only, blend90, layered and v0.4.4 are logged as shadows."
+}

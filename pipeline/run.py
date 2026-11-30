@@ -22,7 +22,7 @@ def step(name,script,*args,fatal=True,ok_codes=(0,)):
         REPORT['problems'].append(msg)
         if fatal: abort(msg)
     return r
-BACKUP=['app-data.json','news.json','cache/odds.json']
+BACKUP=['app-data.json','news.json','cache/odds.json','picks.json','card_state.json']
 def backup():
     os.makedirs(A+'/cache/.prev',exist_ok=True)
     for f in BACKUP:
@@ -59,15 +59,20 @@ if MODE=='full':
 elif MODE=='odds':
     r=step('Odds','refresh_odds.py')
     if 'ODDS_CHANGED=1' not in r.stdout and '--force' not in sys.argv:
-        REPORT['published']=False; save(); print('odds unchanged - nothing to publish'); sys.exit(0)
+        d=subprocess.run([sys.executable,A+'/picks.py','--due'],cwd=A)   # a model pick is due to be locked (card <24h away)
+        if d.returncode!=10:
+            REPORT['published']=False; save(); print('odds unchanged - nothing to publish'); sys.exit(0)
+        print('odds unchanged, but model picks are due to lock - rebuilding')
 else: sys.exit('mode must be full or odds')
 if MODE=='full':   # weekly refit of the rating weights on past fights (Mondays, or if the last fit is over 8 days old)
     wf=A+'/weights_fit.json'
     try: age=(dt.datetime.now()-dt.datetime.fromisoformat(json.load(open(wf))['fitted'])).days
     except Exception: age=99
     if (dt.date.today().weekday()==0 and age>=1) or age>8:
-        r=step('Refit weights','fit_weights.py','--rebuild',fatal=False)
+        step('Refit Elo settings','fit_settings.py',fatal=False)   # K, new-fighter boost, decay, finish/split multipliers
+        r=step('Refit weights','fit_weights.py','--rebuild',fatal=False)   # weights + rating scale settings (train <2022, test 2022+)
 step('Build data','build_app_data.py')
+step('Model picks','picks.py',fatal=False)   # score / lock / grade picks + late-news flags (no AI step)
 step('Build page','make_html.py')
 bad=validate()
 if bad: abort('; '.join(bad))

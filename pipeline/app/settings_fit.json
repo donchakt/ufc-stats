@@ -1,0 +1,50 @@
+{
+ "elo": {
+  "fitted": "2026-11-29T18:59:53",
+  "train": "2018-2021",
+  "test": "2022+",
+  "previous": {
+   "settings": {
+    "K": 64,
+    "NEWK": 1.0,
+    "IDLE0": 0.75,
+    "TAU": 2.5,
+    "FIN": 1.25,
+    "SPLIT": 0.5
+   },
+   "train_ll": 0.6791,
+   "test_ll": 0.6699,
+   "test_brier": 0.2386,
+   "test_acc": 0.5871,
+   "c": 0.7342,
+   "n_train": 1507,
+   "n_test": 2062
+  },
+  "fit": {
+   "settings": {
+    "K": 66.0,
+    "NEWK": 0.233,
+    "IDLE0": 0.25,
+    "TAU": 2.6562,
+    "FIN": 0.9158,
+    "SPLIT": 0.1
+   },
+   "train_ll": 0.6726,
+   "test_ll": 0.6692,
+   "test_brier": 0.2383,
+   "test_acc": 0.5854,
+   "c": 1.5513,
+   "n_train": 1507,
+   "n_test": 2062
+  },
+  "production": {
+   "K": 66.0,
+   "NEWK": 0.233,
+   "IDLE0": 0.25,
+   "TAU": 2.6562,
+   "FIN": 0.9158,
+   "SPLIT": 0.1
+  },
+  "accepted": true
+ }
+}

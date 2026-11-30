@@ -1,0 +1,175 @@
+"""Model picks, frozen before each fight and graded after it - fully automatic (no AI step), run by run.py after build_app_data.py.
+* Every upcoming bout with a betting market gets a v0.5-fit/blend70 pick (model/v05_model.py) on each run.
+* Freeze: once the card's first fight is <=24h away the pick is locked with a timestamp (frozen_how='24h'). A bout first seen
+  inside the 24h window is locked at its first scoring. If a card starts without a locked pick, the last pick computed before the
+  start is locked (frozen_how='last-run'). Locked picks never change.
+* Grading: from UFC.com results (recent event pages), falling back to the fighters' fight lists. Draws / no contests / bouts
+  that never happened (no result 3+ days after the card) are void and never counted.
+* Track record = only locked picks on cards from START (Dec 5, 2026) on, graded after the fact. Nothing earlier, no backfill.
+* Late-news flags: replacement / withdrawn bouts (diff against card_state.json), reported missed weight / withdrawal headlines
+  from the news feeds the pipeline already fetches, and line moves of 8+ points of no-vig implied probability since open.
+Writes picks.json (committed history) + card_state.json, and annotates app-data.json (bout 'pick'/'alerts', event 'gone',
+top-level 'record'). Usage: picks.py [--due]  (--due: exit 10 if a pick needs locking now, else 0; used by odds-only runs)."""
+import os,sys,json,re,math,datetime as dt
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,HERE+'/model')
+PF=HERE+'/picks.json'; CS=HERE+'/card_state.json'; AD=HERE+'/app-data.json'
+START='2026-12-05'; LOCK_H=24; MOVE_PTS=8.0
+BACKTEST='Backtest (held-out fights Nov 22, 2025 - Nov 21, 2026, n=351, not live): model picked 72.4% of winners; the betting favourite won 74.9%.'
+NOW=dt.datetime.fromtimestamp(int(os.environ['PICKS_NOW'])).astimezone() if os.environ.get('PICKS_NOW') else dt.datetime.now().astimezone();   # PICKS_NOW: tests only
+NT=int(NOW.timestamp()); TODAY=NOW.date().isoformat()
+def load(p,d):
+    try: return json.load(open(p))
+    except Exception: return d
+def norm(s):
+    import unicodedata
+    s=unicodedata.normalize('NFKD',str(s or '')).encode('ascii','ignore').decode().lower()
+    return ' '.join(t for t in re.sub(r'[^a-z ]',' ',s).split() if t not in ('jr','sr','ii','iii'))
+def fk(b,side): return b.get('s'+side) or 'n:'+norm(b[side])
+def pair(b): x=sorted([fk(b,'a'),fk(b,'b')]); return x[0]+'|'+x[1]
+def same(a,b):
+    a,b=norm(a),norm(b)
+    if a==b: return True
+    A,B=a.split(),b.split()
+    return bool(A and B and A[-1]==B[-1] and A[0][:3]==B[0][:3])
+def imp(o):
+    if o in (None,0,''): return None
+    o=float(o); return 100/(o+100) if o>0 else -o/(-o+100)
+D=load(AD,None); ST=load(PF,{'version':1,'start':START,'picks':{}}); P=ST['picks']
+def due():
+    for e in D['events']:
+        ts=e.get('ts')
+        if not ts or NT>=ts: 
+            if ts and any(v.get('ev_ts')==ts and not v.get('frozen_at') for v in P.values()): return True
+            continue
+        if ts-NT<=LOCK_H*3600:
+            for b in e['bouts']:
+                v=P.get(e['iso']+'|'+pair(b))
+                if not (v and v.get('frozen_at')) and ((b.get('odds') or [None]*10)[9] is not None or b.get('mkt') is not None): return True
+    return False
+if '--due' in sys.argv: sys.exit(10 if due() else 0)
+import v05_model as VM
+F=D['fighters']
+def age_at(s,d):
+    f=F.get(s) or {}
+    try: b=dt.date.fromisoformat(f['dob']); return (d-b).days/365.25
+    except Exception: pass
+    try: return float(f.get('age'))
+    except Exception: return None
+# ---------------- 1. score + lock ----------------
+nscored=nlocked=0
+for e in D['events']:
+    ts=e.get('ts'); d=dt.date.fromisoformat(e['iso'])
+    if not ts: continue
+    keys=set()
+    for b in e['bouts']:
+        k=e['iso']+'|'+pair(b); keys.add(k); v=P.get(k)
+        if v and v.get('frozen_at'): continue
+        if NT>=ts: continue   # card started: never (re)score after the start
+        od=b.get('odds') or [None]*10
+        pm=od[9] if len(od)>9 and od[9] is not None else b.get('mkt')
+        if pm is None: continue   # no market yet -> no pick (the blend needs the market)
+        fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
+        try:
+            r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d))
+        except Exception as ex:
+            print('score failed',b['a'],b['b'],repr(ex)); continue
+        if not r: continue
+        v=dict(ev=e['title'],ev_iso=e['iso'],ev_ts=ts,a=b['a'],b=b['b'],sa=b.get('sa'),sb=b.get('sb'),side=r['side'],pick=b[r['side']],conf=r['conf'],
+               p_a=r['p_a'],mkt_a=round(pm,1),guards=r['guards'],model=r['weights'],computed_at=NOW.isoformat(timespec='seconds'),result=None)
+        if ts-NT<=LOCK_H*3600: v.update(frozen_at=v['computed_at'],frozen_how='24h'); nlocked+=1
+        P[k]=v; nscored+=1
+    for k in [k for k,v in P.items() if v.get('ev_ts')==ts and not v.get('frozen_at') and k not in keys and NT<ts]: P.pop(k)   # bout left the card before lock
+for k,v in P.items():   # card started without a lock -> lock the last pre-start pick
+    if not v.get('frozen_at') and v.get('ev_ts') and NT>=v['ev_ts'] and v.get('computed_at') and dt.datetime.fromisoformat(v['computed_at']).timestamp()<v['ev_ts']:
+        v.update(frozen_at=v['computed_at'],frozen_how='last-run'); nlocked+=1
+# ---------------- 2. grade ----------------
+def find_result(v):
+    for r in D.get('results',[]):
+        if r['iso']!=v['ev_iso']: continue
+        for b in r['bouts']:
+            for x,y,flip in ((b['a'],b['b'],False),(b['b'],b['a'],True)):
+                if same(x,v['a']) and same(y,v['b']):
+                    o=[s.lower() for s in (b['out'][::-1] if flip else b['out'])]
+                    if o[0]=='win': return 'a',r['url']
+                    if o[1]=='win': return 'b',r['url']
+                    if any(t in ('draw','nc','no contest') for t in o): return 'void',r['url']
+    for side in ('a','b'):   # fallback: the fighters' own fight lists (UFC.com athlete pages / UFCStats)
+        f=F.get(v.get('s'+side)) or {}
+        for x in f.get('last6',[]):
+            if x[0]==v['ev_iso'] or abs((dt.date.fromisoformat(x[0])-dt.date.fromisoformat(v['ev_iso'])).days)<=1:
+                if same(x[1],v['b' if side=='a' else 'a']):
+                    if x[2]=='W': return side,'fight list'
+                    if x[2]=='L': return ('b' if side=='a' else 'a'),'fight list'
+                    return 'void','fight list'
+    return None,None
+ngraded=0
+for k,v in P.items():
+    if not v.get('frozen_at') or v.get('result') or NT<v['ev_ts']: continue
+    w,src=find_result(v)
+    if w=='void': v.update(result='void',graded_at=NOW.isoformat(timespec='seconds'),result_src=src)
+    elif w: v.update(winner=w,result='W' if w==v['side'] else 'L',graded_at=NOW.isoformat(timespec='seconds'),result_src=src); ngraded+=1
+    elif NT>v['ev_ts']+3*86400: v.update(result='void',graded_at=NOW.isoformat(timespec='seconds'),result_src='no result 3+ days after the card')
+# ---------------- 3. record ----------------
+cnt=[v for v in P.values() if v.get('result') in ('W','L') and v['ev_iso']>=START and v.get('frozen_at') and dt.datetime.fromisoformat(v['frozen_at']).timestamp()<v['ev_ts']]
+def wl(xs): w=sum(1 for v in xs if v['result']=='W'); return [w,len(xs)-w]
+def mside(v): return 'a' if v['mkt_a']>50 else 'b' if v['mkt_a']<50 else None
+bands=[['50-59%',[v for v in cnt if v['conf']<60]],['60-69%',[v for v in cnt if 60<=v['conf']<70]],['70%+',[v for v in cnt if v['conf']>=70]]]
+favw=sum(1 for v in cnt if mside(v) and mside(v)==v['winner']); favn=sum(1 for v in cnt if mside(v))
+record=dict(start=START,w=wl(cnt)[0],l=wl(cnt)[1],bands=[[b,*wl(x)] for b,x in bands],
+            with_fav=wl([v for v in cnt if mside(v)==v['side']]),vs_fav=wl([v for v in cnt if mside(v) and mside(v)!=v['side']]),fav=[favw,favn-favw],
+            last=max([v['graded_at'] for v in cnt],default=None),backtest=BACKTEST,
+            pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result')))
+ST.update(record=record,updated=NOW.isoformat(timespec='seconds')); json.dump(ST,open(PF,'w'),indent=1,ensure_ascii=False)
+# ---------------- 4. late-news flags ----------------
+CSd=load(CS,{'events':{},'moves':{}}); first_run=not CSd['events']
+NEWS_W=re.compile(r"miss(es|ed)? weight|weight miss|misses the mark|came in (heavy|over)|over the (limit|weight)|fails? to make weight|catchweight after",re.I)
+NEWS_O=re.compile(r"\b(withdraws?|withdrawn|withdrawal|pulls? out|pulled out|forced out|out of (his|the|ufc)|off (the|his) card|scrapped|cancel+ed|injur(y|ed|ies)|replac(es|ed|ement)|steps in|short[- ]notice)\b",re.I)
+def ddate(s): return dt.date.fromisoformat(s).strftime('%b %-d')
+for e in D['events']:
+    S=CSd['events'].setdefault(e['url'],dict(first=TODAY,bouts={},gone={}))
+    cur={pair(b):b for b in e['bouts']}; seen_before=S['first']<TODAY or bool(S['bouts'])
+    for k,b in cur.items():
+        if k not in S['bouts']: S['bouts'][k]=dict(a=b['a'],b=b['b'],sa=b.get('sa'),sb=b.get('sb'),first=TODAY if seen_before else None)
+        S['gone'].pop(k,None)
+    if NT<e.get('ts',0)+6*3600:
+        for k in [k for k in S['bouts'] if k not in cur]:
+            S['gone'][k]=dict(S['bouts'].pop(k),on=TODAY)
+    on_card={fk(b,s) for b in e['bouts'] for s in 'ab'}
+    e['gone']=[[g['a'],g['b'],g['on']] for g in S['gone'].values() if not ({g.get('sa') or 'n:'+norm(g['a']),g.get('sb') or 'n:'+norm(g['b'])}&on_card)]
+    for b in e['bouts']:
+        al=[]; k=pair(b); st=S['bouts'].get(k,{})
+        if st.get('first'):   # added after we first saw the card: replacement if one fighter was in a bout that left this card
+            for g in S['gone'].values():
+                for s in ('a','b'):
+                    mine=fk(b,s); other='b' if s=='a' else 'a'
+                    gs={g.get('sa') or 'n:'+norm(g['a']):g['b'],g.get('sb') or 'n:'+norm(g['b']):g['a']}
+                    if mine in gs: al.append(['rep',f"{b[other]} replaces {gs[mine]}",st['first'],None])
+        for n in D.get('news',[]):
+            try: nd=dt.date.fromisoformat(n['date'])
+            except Exception: continue
+            ed=dt.date.fromisoformat(e['iso'])
+            if not (ed-dt.timedelta(days=14)<=nd<=ed): continue
+            if not ({b.get('sa'),b.get('sb')}&set(x for x in n['f'] if isinstance(x,str))) : continue
+            if NEWS_W.search(n['h']) and nd>=ed-dt.timedelta(days=3): al.append(['wt','Reported missed weight: '+n['h'],n['date'],n['url']])
+            elif NEWS_O.search(n['h']): al.append(['news','Reported: '+n['h'],n['date'],n['url']])
+        od=b.get('odds')
+        if od and len(od)>9 and od[9] is not None and imp(od[7]) and imp(od[8]):
+            oa=100*imp(od[7])/(imp(od[7])+imp(od[8])); mv=od[9]-oa; mk=e['iso']+'|'+k
+            if abs(mv)>=MOVE_PTS:
+                CSd['moves'].setdefault(mk,TODAY); who=b['a'] if mv>0 else b['b']
+                o_,c_=(oa,od[9]) if mv>0 else (100-oa,100-od[9])
+                al.append(['line',f"Line move: {who} {o_:.0f}% → {c_:.0f}% since open",CSd['moves'][mk],None])
+            else: CSd['moves'].pop(mk,None)
+        seen=set(); al=[a for a in al if not (a[1] in seen or seen.add(a[1]))]
+        nn=[a for a in al if a[0]=='news'][:1]; b['alerts']=([a for a in al if a[0]!='news']+nn)[:3]   # at most one headline per bout
+        v=P.get(e['iso']+'|'+k)
+        if v and v.get('side'):
+            b['pick']=dict(s=v['side'],c=v['conf'],pa=round(100*v['p_a'],1),lock=v.get('frozen_at'),how=v.get('frozen_how'),at=v['computed_at'],g=v['guards'])
+live={e['url'] for e in D['events']}
+for u in [u for u in CSd['events'] if u not in live]: CSd['events'].pop(u)
+CSd['moves']={k:v for k,v in CSd['moves'].items() if k[:10]>=(NOW.date()-dt.timedelta(days=3)).isoformat()}
+json.dump(CSd,open(CS,'w'),indent=1,ensure_ascii=False)
+D['record']=record; json.dump(D,open(AD,'w'),default=str,ensure_ascii=False)
+na=sum(len(b.get('alerts',[])) for e in D['events'] for b in e['bouts'])
+print(f"picks: scored {nscored}, locked {nlocked}, graded {ngraded}; record {record['w']}-{record['l']} (from {START}), pending {record['pending']}; {na} late-news flags")
+print('PICKS_CHANGED=1' if (nlocked or ngraded) else 'PICKS_CHANGED=0')

@@ -12,6 +12,11 @@ sys.path.insert(0,UFC_ROOT+'backtest/tools'); os.environ['UFC_NAME_SPLIT']='1'
 import data_ratings as DR
 HERE=os.path.dirname(os.path.abspath(__file__))
 P=dict(K=64,NEWK=1.0,DEBUT=1500,IDLE0=0.75,TAU=2.5,FIN=1.25,SPLIT=0.5)
+P_DEFAULT=dict(P)   # old hand-set values (baseline for the refit gate)
+try:   # fitted on past fights by fit_settings.py (used only when it beat the old values on held-out 2022+ fights)
+    _sf=json.load(open(HERE+'/settings_fit.json'))
+    if _sf.get('elo',{}).get('accepted'): P.update(_sf['elo']['production'])
+except Exception: pass
 def mult(m):
     m=(m or '').lower()
     if 'ko' in m or 'sub' in m: return P['FIN']

@@ -1,0 +1,24 @@
+{
+ "written": "2026-11-22",
+ "weights": "v05fit-2026-11-22.json",
+ "picked_on": "forward-chained yearly CV 2019-2025 on fights before 2025-11-22 (held-out window never used to choose)",
+ "formula": "P(a) = logistic(a_market * market_logit + b_ratings * z_table); share = market share of the standardised logit = s in k*(s*m/sd_m + (1-s)*z/sd_z)",
+ "sd_m": 0.8089252701996343,
+ "sd_z": 0.566589167544998,
+ "shadows": {
+  "blend90": {
+   "share": 0.9,
+   "why": "CV-best share",
+   "k": 0.9753,
+   "a_market": 1.0851,
+   "b_ratings": 0.1721
+  },
+  "blend70": {
+   "share": 0.7,
+   "why": "stats keep 30%: largest stats share whose fit-set CV log loss is within 0.002 of the best",
+   "k": 1.0228,
+   "a_market": 0.8851,
+   "b_ratings": 0.5416
+  }
+ }
+}

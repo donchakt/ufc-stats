@@ -304,7 +304,12 @@ for e in upcoming:
         bs.append(dict(sec={'main-card':'Main card','prelims-card':'Prelims','early-prelims':'Early prelims'}.get(b['sec'],''),
             wc=b['wc'].replace(' Bout',''),a=b['names'][0],b=b['names'][1],sa=b['slugs'][0],sb=b['slugs'][1],ra=b['ranks'][0],rb=b['ranks'][1]))
     events.append(dict(title=e['title'],date=e['when'].strftime('%a %b %-d, %Y'),iso=e['when'].date().isoformat(),venue=e['venue'],
-        times=e['times'],url=e['url'],bouts=bs))
+        times=e['times'],url=e['url'],ts=int(e['when'].timestamp()),bouts=bs))
+results=[]   # recent finished cards (UFC.com outcomes) - used to grade the model's frozen picks (picks.py)
+for e in sorted(EVS,key=lambda e:e['when']):
+    if not (NOW-dt.timedelta(days=45)<e['when']<NOW): continue
+    rb=[dict(a=b['names'][0],b=b['names'][1],sa=b['slugs'][0],sb=b['slugs'][1],out=b['out'],meth=b['meth']) for b in e['bouts'] if len(b['out'])==2 and any(b['out'])]
+    if rb: results.append(dict(iso=e['when'].date().isoformat(),ts=int(e['when'].timestamp()),url=e['url'],title=e['title'],bouts=rb))
 # ---------------- ratings, odds, win probabilities, rankings, news ----------------
 import ratings as RT
 CUT=NOW.date().isoformat()
@@ -376,7 +381,7 @@ for d_,h,cat,conf,names,url,src in json.load(open(HERE+'/news.json')):
     news.append(dict(date=d_,h=h,cat=cat,conf=conf,f=[NAME2SLUG.get(key(n)) or n for n in names],url=url,src=src))
 out=dict(asof=NOW.strftime('%b %-d, %Y %-I:%M %p')+' CST',ts=int(NOW.timestamp()),odds_asof=OJ.get('asof'),mirror_end=MIRROR_END.isoformat(),
     sources=['UFC.com (events, rankings, athlete pages)','UFCStats.com (fight history and per-round stats; Greco1899 mirror to '+MIRROR_END.isoformat()+' + public event pages)'],
-    events=events,fighters=F,gaps=gaps,rankings=rankings,news=news,fit=FIT)
+    events=events,fighters=F,gaps=gaps,rankings=rankings,news=news,fit=FIT,results=results)
 json.dump(out,open(HERE+'/app-data.json','w'),default=str,ensure_ascii=False)
 print(len(events),'events',sum(len(e['bouts']) for e in events),'bouts',len(F),'fighters',sum(1 for f in F.values() if f['card']),'card fighters')
 for g in gaps: print('GAP',g)
