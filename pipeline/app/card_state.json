@@ -3,98 +3,98 @@
   "https://www.ufc.com/event/ufc-fight-night-december-05-2026": {
    "first": "2026-11-29",
    "bouts": {
-    "israel-adesanya|shara-magomedov": {
+    "israel adesanya|shara magomedov": {
      "a": "Israel Adesanya",
      "b": "Shara Magomedov",
      "sa": "israel-adesanya",
      "sb": "shara-magomedov",
      "first": null
     },
-    "ian-machado-garry|yaroslav-amosov": {
+    "ian machado garry|yaroslav amosov": {
      "a": "Ian Machado Garry",
      "b": "Yaroslav Amosov",
      "sa": "ian-machado-garry",
      "sb": "yaroslav-amosov",
      "first": null
     },
-    "islam-dulatov|levan-chokheli": {
+    "islam dulatov|levan chokheli": {
      "a": "Levan Chokheli",
      "b": "Islam Dulatov",
      "sa": "levan-chokheli",
      "sb": "islam-dulatov",
      "first": null
     },
-    "mario-pinto|serghei-spivac": {
+    "mario pinto|serghei spivac": {
      "a": "Serghei Spivac",
      "b": "Mario Pinto",
      "sa": "serghei-spivac",
      "sb": "mario-pinto",
      "first": null
     },
-    "akbar-abdullaev|mairon-santos-alves": {
+    "akbar abdullaev|mairon santos": {
      "a": "Mairon Santos",
      "b": "Akbar Abdullaev",
      "sa": "mairon-santos-alves",
      "sb": "akbar-abdullaev",
      "first": null
     },
-    "ion-cutelaba|magomed-tuchalov": {
+    "ion cutelaba|magomed tuchalov": {
      "a": "Magomed Tuchalov",
      "b": "Ion Cutelaba",
      "sa": "magomed-tuchalov",
      "sb": "ion-cutelaba",
      "first": null
     },
-    "gabriel-santos|luke-riley": {
+    "gabriel santos|luke riley": {
      "a": "Luke Riley",
      "b": "Gabriel Santos",
      "sa": "luke-riley",
      "sb": "gabriel-santos",
      "first": null
     },
-    "bruno-silva|jafel-filho": {
+    "bruno silva|jafel filho": {
      "a": "Bruno Silva",
      "b": "Jafel Filho",
      "sa": "bruno-silva",
      "sb": "jafel-filho",
      "first": null
     },
-    "ivan-gnizditskiy|uran-satybaldiev": {
+    "ivan gnizditskiy|uran satybaldiev": {
      "a": "Uran Satybaldiev",
      "b": "Ivan Gnizditskiy",
      "sa": "uran-satybaldiev",
      "sb": "ivan-gnizditskiy",
      "first": null
     },
-    "jun-yong-park|marco-tulio": {
+    "junyong park|marco tulio": {
      "a": "Marco Tulio",
      "b": "JunYong Park",
      "sa": "marco-tulio",
      "sb": "jun-yong-park",
      "first": null
     },
-    "mahammadali-osmanli|pavel-andrusca": {
+    "mahammadali osmanli|pavel andrusca": {
      "a": "Pavel Andrusca",
      "b": "Mahammadali Osmanli",
      "sa": "pavel-andrusca",
      "sb": "mahammadali-osmanli",
      "first": null
     },
-    "matthieu-letho-duclos|modestino-rodrigues": {
+    "matthieu duclos|modestino rodrigues": {
      "a": "Modestino Rodrigues",
      "b": "Matthieu Duclos",
      "sa": "modestino-rodrigues",
      "sb": "matthieu-letho-duclos",
      "first": null
     },
-    "abdul-hussein|hecher-sosa": {
+    "abdul hussein|hecher sosa": {
      "a": "Abdul Hussein",
      "b": "Hecher Sosa",
      "sa": "abdul-hussein",
      "sb": "hecher-sosa",
      "first": null
     },
-    "elves-brener|mateusz-rebecki": {
+    "elves brener|mateusz rebecki": {
      "a": "Mateusz Rębecki",
      "b": "Elves Brener",
      "sa": "mateusz-rebecki",
@@ -107,270 +107,236 @@
   "https://www.ufc.com/event/ufc-335": {
    "first": "2026-11-29",
    "bouts": {
-    "charles-oliveira|diego-lopes": {
+    "charles oliveira|diego lopes": {
      "a": "Charles Oliveira",
      "b": "Diego Lopes",
      "sa": "charles-oliveira",
      "sb": "diego-lopes",
      "first": null
     },
-    "alex-pereira|sergei-pavlovich": {
+    "alex pereira|sergei pavlovich": {
      "a": "Alex Pereira",
      "b": "Sergei Pavlovich",
      "sa": "alex-pereira",
      "sb": "sergei-pavlovich",
      "first": null
     },
-    "brandon-moreno|charles-johnson": {
+    "brandon moreno|charles johnson": {
      "a": "Brandon Moreno",
      "b": "Charles Johnson",
      "sa": "brandon-moreno",
      "sb": "charles-johnson",
      "first": null
     },
-    "baisangur-susurkaev|damian-pinas": {
+    "baisangur susurkaev|damian pinas": {
      "a": "Damian Pinas",
      "b": "Baisangur Susurkaev",
      "sa": "damian-pinas",
      "sb": "baisangur-susurkaev",
      "first": null
     },
-    "ethyn-ewing|kyler-phillips": {
+    "ethyn ewing|kyler phillips": {
      "a": "Kyler Phillips",
      "b": "Ethyn Ewing",
      "sa": "kyler-phillips",
      "sb": "ethyn-ewing",
      "first": null
     },
-    "jacqueline-cavalcanti|michelle-montague": {
+    "jacqueline cavalcanti|michelle montague": {
      "a": "Jacqueline Cavalcanti",
      "b": "Michelle Montague",
      "sa": "jacqueline-cavalcanti",
      "sb": "michelle-montague",
      "first": null
     },
-    "nilson-rojas|roque-conceicao": {
+    "junior tafa|quentin pasley": {
+     "a": "Quentin Pasley",
+     "b": "Junior Tafa",
+     "sa": "quentin-pasley",
+     "sb": "junior-tafa",
+     "first": null
+    },
+    "nilson rojas|roque conceicao": {
      "a": "Roque Conceicao",
      "b": "Nilson Rojas",
      "sa": "roque-conceicao",
      "sb": "nilson-rojas",
      "first": null
-    },
-    "junior-tafa|quentin-pasley": {
-     "a": "Quentin Pasley",
-     "b": "Junior Tafa",
-     "sa": "quentin-pasley",
-     "sb": "junior-tafa",
-     "first": "2026-11-29"
     }
    },
-   "gone": {
-    "quentin-pasley|shiyunia-tafua": {
-     "a": "Quentin Pasley",
-     "b": "Junior Tafa",
-     "sa": "quentin-pasley",
-     "sb": "shiyunia-tafua",
-     "first": null,
-     "on": "2026-11-29"
-    }
-   }
+   "gone": {}
   },
   "https://www.ufc.com/event/ufc-fight-night-january-16-2027": {
    "first": "2026-11-29",
    "bouts": {
-    "steve-garcia|yair-rodriguez": {
+    "steve garcia|yair rodriguez": {
      "a": "Yair Rodriguez",
      "b": "Steve Garcia",
      "sa": "yair-rodriguez",
      "sb": "steve-garcia",
      "first": null
     },
-    "daniel-rodriguez|roberto-soldic": {
+    "daniel rodriguez|roberto soldic": {
      "a": "Daniel Rodriguez",
      "b": "Roberto Soldić",
      "sa": "daniel-rodriguez",
      "sb": "roberto-soldic",
      "first": null
     },
-    "chris-curtis|geoff-neal": {
+    "chris curtis|geoff neal": {
      "a": "Geoff Neal",
      "b": "Chris Curtis",
      "sa": "geoff-neal",
      "sb": "chris-curtis",
      "first": null
     },
-    "louie-sutherland|ryan-spann": {
+    "chidi njokuani|ignacio bahamondes": {
+     "a": "Chidi Njokuani",
+     "b": "Ignacio Bahamondes",
+     "sa": "chidi-njokuani",
+     "sb": "ignacio-bahamondes",
+     "first": null
+    },
+    "louie sutherland|ryan spann": {
      "a": "Ryan Spann",
      "b": "Louie Sutherland",
      "sa": "ryan-spann",
      "sb": "louie-sutherland",
      "first": null
     },
-    "elisha-ellison|kennedy-nzechukwu": {
+    "elisha ellison|kennedy nzechukwu": {
      "a": "Kennedy Nzechukwu",
      "b": "Elisha Ellison",
      "sa": "kennedy-nzechukwu",
      "sb": "elisha-ellison",
      "first": null
     },
-    "alden-coria|michael-aljarouj": {
+    "gilbert urbina|robert valentin": {
+     "a": "Gilbert Urbina",
+     "b": "Robert Valentin",
+     "sa": "gilbert-urbina",
+     "sb": "robert-valentin-frey",
+     "first": null
+    },
+    "alden coria|michael aljarouj": {
      "a": "Alden Coria",
      "b": "Michael Aljarouj",
      "sa": "alden-coria",
      "sb": "michael-aljarouj",
      "first": null
     },
-    "diego-ferreira|marquel-mederos": {
+    "diego ferreira|marquel mederos": {
      "a": "Diego Ferreira",
      "b": "MarQuel Mederos",
      "sa": "diego-ferreira",
      "sb": "marquel-mederos",
      "first": null
     },
-    "magomed-zaynukov|piero-guaylupo": {
+    "magomed zaynukov|piero guaylupo": {
      "a": "Magomed Zaynukov",
      "b": "Piero Guaylupo",
      "sa": "magomed-zaynukov",
      "sb": "piero-guaylupo",
      "first": null
     },
-    "john-garza|toshiomi-kazama": {
+    "john garza|toshiomi kazama": {
      "a": "John Garza",
      "b": "Toshiomi Kazama",
      "sa": "john-garza",
      "sb": "toshiomi-kazama",
      "first": null
     },
-    "gokhan-saricam|steven-asplund": {
+    "gokhan saricam|steven asplund": {
      "a": "Steven Asplund",
      "b": "Gokhan Saricam",
      "sa": "steven-asplund",
      "sb": "gokhan-saricam",
      "first": null
     },
-    "chidi-njokuani|ignacio-bahamondes": {
-     "a": "Chidi Njokuani",
-     "b": "Ignacio Bahamondes",
-     "sa": "chidi-njokuani",
-     "sb": "ignacio-bahamondes",
-     "first": "2026-11-29"
-    },
-    "gilbert-urbina|robert-valentin-frey": {
-     "a": "Gilbert Urbina",
-     "b": "Robert Valentin",
-     "sa": "gilbert-urbina",
-     "sb": "robert-valentin-frey",
-     "first": "2026-11-29"
-    },
-    "karolina-kowalkiewicz|sam-hughes": {
+    "karolina kowalkiewicz|sam hughes": {
      "a": "Sam Hughes",
      "b": "Karolina Kowalkiewicz",
      "sa": "sam-hughes",
      "sb": "karolina-kowalkiewicz",
-     "first": "2026-11-29"
+     "first": null
     }
    },
-   "gone": {
-    "bruno-korea-0|ignacio-bahamondes": {
-     "a": "Chidi Njokuani",
-     "b": "Ignacio Bahamondes",
-     "sa": "bruno-korea-0",
-     "sb": "ignacio-bahamondes",
-     "first": null,
-     "on": "2026-11-29"
-    },
-    "kiruhato-uruhina|robert-valentin-frey": {
-     "a": "Gilbert Urbina",
-     "b": "Robert Valentin",
-     "sa": "kiruhato-uruhina",
-     "sb": "robert-valentin-frey",
-     "first": null,
-     "on": "2026-11-29"
-    },
-    "karolina-kowalkiewicz|samu-hiyusu": {
-     "a": "Sam Hughes",
-     "b": "Karolina Kowalkiewicz",
-     "sa": "samu-hiyusu",
-     "sb": "karolina-kowalkiewicz",
-     "first": null,
-     "on": "2026-11-29"
-    }
-   }
+   "gone": {}
   },
   "https://www.ufc.com/event/ufc-fight-night-january-23-2027": {
    "first": "2026-11-29",
    "bouts": {
-    "gabriel-bonfim|sean-brady": {
+    "gabriel bonfim|sean brady": {
      "a": "Sean Brady",
      "b": "Gabriel Bonfim",
      "sa": "sean-brady",
      "sb": "gabriel-bonfim",
      "first": null
     },
-    "pat-sabatini|vinicius-oliveira": {
+    "pat sabatini|vinicius oliveira": {
      "a": "Pat Sabatini",
      "b": "Vinicius Oliveira",
      "sa": "pat-sabatini",
      "sb": "vinicius-oliveira",
      "first": null
     },
-    "daniil-donchenko|neil-magny": {
+    "daniil donchenko|neil magny": {
      "a": "Neil Magny",
      "b": "Daniil Donchenko",
      "sa": "neil-magny",
      "sb": "daniil-donchenko",
      "first": null
     },
-    "azamat-bekoev|eric-mcconico": {
+    "azamat bekoev|eric mcconico": {
      "a": "Azamat Bekoev",
      "b": "Eric McConico",
      "sa": "azamat-bekoev",
      "sb": "eric-mcconico",
      "first": null
     },
-    "ezra-elliot|yadier-del-valle": {
+    "ezra elliot|yadier del valle": {
      "a": "Yadier del Valle",
      "b": "Ezra Elliot",
      "sa": "yadier-del-valle",
      "sb": "ezra-elliot",
      "first": null
     },
-    "nick-klein|trent-miller": {
+    "nick klein|trent miller": {
      "a": "Trent Miller",
      "b": "Nick Klein",
      "sa": "trent-miller",
      "sb": "nick-klein",
      "first": null
     },
-    "ramon-taveras|roman-puga": {
+    "ramon taveras|roman puga": {
      "a": "Ramon Taveras",
      "b": "Roman Puga",
      "sa": "ramon-taveras",
      "sb": "roman-puga",
      "first": null
     },
-    "jamall-emmers|ramiro-jimenez": {
+    "jamall emmers|ramiro jimenez": {
      "a": "Jamall Emmers",
      "b": "Ramiro Jimenez",
      "sa": "jamall-emmers",
      "sb": "ramiro-jimenez",
      "first": null
     },
-    "anna-melisano|marina-spasic": {
+    "anna melisano|marina spasic": {
      "a": "Anna Melisano",
      "b": "Marina Spasić",
      "sa": "anna-melisano",
      "sb": "marina-spasic",
      "first": null
     },
-    "christopher-alvidrez|ty-miller": {
+    "christopher alvidrez|ty miller": {
      "a": "Ty Miller",
      "b": "Christopher Alvidrez",
      "sa": "ty-miller",
      "sb": "christopher-alvidrez",
      "first": null
     },
-    "melissa-mullins|smilla-sundell": {
+    "melissa mullins|smilla sundell": {
      "a": "Smilla Sundell",
      "b": "Melissa Mullins",
      "sa": "smilla-sundell",
@@ -383,63 +349,63 @@
   "https://www.ufc.com/event/ufc-336": {
    "first": "2026-11-29",
    "bouts": {
-    "joshua-van|manel-kape": {
+    "joshua van|manel kape": {
      "a": "Joshua Van",
      "b": "Manel Kape",
      "sa": "joshua-van",
      "sb": "manel-kape",
      "first": null
     },
-    "carlos-prates|michael-morales": {
+    "carlos prates|michael morales": {
      "a": "Carlos Prates",
      "b": "Michael Morales",
      "sa": "carlos-prates",
      "sb": "michael-morales",
      "first": null
     },
-    "lance-gibson-jr|michael-johnson": {
+    "lance gibson|michael johnson": {
      "a": "Lance Gibson Jr.",
      "b": "Michael Johnson",
      "sa": "lance-gibson-jr",
      "sb": "michael-johnson",
      "first": null
     },
-    "jose-montanha-da-silva|tanner-boser": {
+    "jose montanha|tanner boser": {
      "a": "Tanner Boser",
      "b": "José Montanha",
      "sa": "tanner-boser",
      "sb": "jose-montanha-da-silva",
      "first": null
     },
-    "marc-andre-barriault|tresean-gore": {
+    "marc andre barriault|tresean gore": {
      "a": "Marc-Andre Barriault",
      "b": "Tresean Gore",
      "sa": "marc-andre-barriault",
      "sb": "tresean-gore",
      "first": null
     },
-    "gable-steveson|terrance-chatman": {
+    "gable steveson|terrance chatman": {
      "a": "Gable Steveson",
      "b": "Terrance Chatman",
      "sa": "gable-steveson",
      "sb": "terrance-chatman",
      "first": null
     },
-    "louis-lee-scott|serhiy-sidey": {
+    "louis lee scott|serhiy sidey": {
      "a": "Serhiy Sidey",
      "b": "Louis Lee Scott",
      "sa": "serhiy-sidey",
      "sb": "louis-lee-scott",
      "first": null
     },
-    "cam-nelson|sean-clancy-jr": {
+    "cam nelson|sean clancy": {
      "a": "Cam Nelson",
      "b": "Sean Clancy Jr.",
      "sa": "cam-nelson",
      "sb": "sean-clancy-jr",
      "first": null
     },
-    "julien-leblanc|vlasto-cepo": {
+    "julien leblanc|vlasto cepo": {
      "a": "Julien Leblanc",
      "b": "Vlasto Čepo",
      "sa": "julien-leblanc",
@@ -452,35 +418,35 @@
   "https://www.ufc.com/event/ufc-fight-night-february-06-2027": {
    "first": "2026-11-29",
    "bouts": {
-    "benoit-saint-denis|quillan-salkilld": {
+    "benoit saint denis|quillan salkilld": {
      "a": "Quillan Salkilld",
      "b": "Benoît Saint Denis",
      "sa": "quillan-salkilld",
      "sb": "benoit-saint-denis",
      "first": null
     },
-    "bogdan-guskov|robert-whittaker": {
+    "bogdan guskov|robert whittaker": {
      "a": "Bogdan Guskov",
      "b": "Robert Whittaker",
      "sa": "bogdan-guskov",
      "sb": "robert-whittaker",
      "first": null
     },
-    "jonathan-micallef|sam-patterson": {
+    "jonathan micallef|sam patterson": {
      "a": "Jonathan Micallef",
      "b": "Sam Patterson",
      "sa": "jonathan-micallef",
      "sb": "sam-patterson",
      "first": null
     },
-    "joosang-yoo|marwan-rahiki": {
+    "joosang yoo|marwan rahiki": {
      "a": "Marwan Rahiki",
      "b": "JooSang Yoo",
      "sa": "marwan-rahiki",
      "sb": "joosang-yoo",
      "first": null
     },
-    "joanderson-brito|kaan-ofli": {
+    "joanderson brito|kaan ofli": {
      "a": "Kaan Ofli",
      "b": "Joanderson Brito",
      "sa": "kaan-ofli",
@@ -493,7 +459,7 @@
   "https://www.ufc.com/event/ufc-fight-night-february-13-2027": {
    "first": "2026-11-29",
    "bouts": {
-    "bo-nickal|joe-pyfer": {
+    "bo nickal|joe pyfer": {
      "a": "Joe Pyfer",
      "b": "Bo Nickal",
      "sa": "joe-pyfer",
@@ -510,12 +476,12 @@
   }
  },
  "moves": {
-  "2026-12-05|islam-dulatov|levan-chokheli": "2026-11-29",
-  "2026-12-05|ivan-gnizditskiy|uran-satybaldiev": "2026-11-29",
-  "2026-12-05|mahammadali-osmanli|pavel-andrusca": "2026-11-29",
-  "2026-12-05|matthieu-letho-duclos|modestino-rodrigues": "2026-11-29",
-  "2026-12-05|elves-brener|mateusz-rebecki": "2026-11-29",
-  "2026-12-12|alex-pereira|sergei-pavlovich": "2026-11-29",
-  "2027-02-06|benoit-saint-denis|quillan-salkilld": "2026-11-29"
+  "2026-12-05|islam dulatov|levan chokheli": "2026-11-29",
+  "2026-12-05|ivan gnizditskiy|uran satybaldiev": "2026-11-29",
+  "2026-12-05|mahammadali osmanli|pavel andrusca": "2026-11-29",
+  "2026-12-05|matthieu duclos|modestino rodrigues": "2026-11-29",
+  "2026-12-05|elves brener|mateusz rebecki": "2026-11-29",
+  "2026-12-12|alex pereira|sergei pavlovich": "2026-11-29",
+  "2027-02-06|benoit saint denis|quillan salkilld": "2026-11-29"
  }
 }

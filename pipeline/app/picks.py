@@ -24,7 +24,7 @@ def norm(s):
     import unicodedata
     s=unicodedata.normalize('NFKD',str(s or '')).encode('ascii','ignore').decode().lower()
     return ' '.join(t for t in re.sub(r'[^a-z ]',' ',s).split() if t not in ('jr','sr','ii','iii'))
-def fk(b,side): return b.get('s'+side) or 'n:'+norm(b[side])
+def fk(b,side): return norm(b[side])   # keyed by name: UFC.com slugs sometimes appear / change on a card page
 def pair(b): x=sorted([fk(b,'a'),fk(b,'b')]); return x[0]+'|'+x[1]
 def same(a,b):
     a,b=norm(a),norm(b)
@@ -135,15 +135,15 @@ for e in D['events']:
         for k in [k for k in S['bouts'] if k not in cur]:
             S['gone'][k]=dict(S['bouts'].pop(k),on=TODAY)
     on_card={fk(b,s) for b in e['bouts'] for s in 'ab'}
-    e['gone']=[[g['a'],g['b'],g['on']] for g in S['gone'].values() if not ({g.get('sa') or 'n:'+norm(g['a']),g.get('sb') or 'n:'+norm(g['b'])}&on_card)]
+    e['gone']=[[g['a'],g['b'],g['on']] for g in S['gone'].values() if not ({norm(g['a']),norm(g['b'])}&on_card)]
     for b in e['bouts']:
         al=[]; k=pair(b); st=S['bouts'].get(k,{})
         if st.get('first'):   # added after we first saw the card: replacement if one fighter was in a bout that left this card
             for g in S['gone'].values():
                 for s in ('a','b'):
                     mine=fk(b,s); other='b' if s=='a' else 'a'
-                    gs={g.get('sa') or 'n:'+norm(g['a']):g['b'],g.get('sb') or 'n:'+norm(g['b']):g['a']}
-                    if mine in gs: al.append(['rep',f"{b[other]} replaces {gs[mine]}",st['first'],None])
+                    gs={norm(g['a']):g['b'],norm(g['b']):g['a']}
+                    if mine in gs and norm(gs[mine])!=norm(b[other]): al.append(['rep',f"{b[other]} replaces {gs[mine]}",st['first'],None])
         for n in D.get('news',[]):
             try: nd=dt.date.fromisoformat(n['date'])
             except Exception: continue

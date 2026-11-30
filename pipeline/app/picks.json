@@ -2,7 +2,7 @@
  "version": 1,
  "start": "2026-12-05",
  "picks": {
-  "2026-12-05|israel-adesanya|shara-magomedov": {
+  "2026-12-05|israel adesanya|shara magomedov": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -17,10 +17,10 @@
    "mkt_a": 59.4,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|ian-machado-garry|yaroslav-amosov": {
+  "2026-12-05|ian machado garry|yaroslav amosov": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -35,10 +35,10 @@
    "mkt_a": 61.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|islam-dulatov|levan-chokheli": {
+  "2026-12-05|islam dulatov|levan chokheli": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -53,10 +53,10 @@
    "mkt_a": 38.7,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|mario-pinto|serghei-spivac": {
+  "2026-12-05|mario pinto|serghei spivac": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -71,10 +71,10 @@
    "mkt_a": 26.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|akbar-abdullaev|mairon-santos-alves": {
+  "2026-12-05|akbar abdullaev|mairon santos": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -89,10 +89,10 @@
    "mkt_a": 28.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|ion-cutelaba|magomed-tuchalov": {
+  "2026-12-05|ion cutelaba|magomed tuchalov": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -107,10 +107,10 @@
    "mkt_a": 61.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|gabriel-santos|luke-riley": {
+  "2026-12-05|gabriel santos|luke riley": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -125,10 +125,10 @@
    "mkt_a": 55.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|bruno-silva|jafel-filho": {
+  "2026-12-05|bruno silva|jafel filho": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -143,10 +143,10 @@
    "mkt_a": 43.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|ivan-gnizditskiy|uran-satybaldiev": {
+  "2026-12-05|ivan gnizditskiy|uran satybaldiev": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -161,10 +161,10 @@
    "mkt_a": 54.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|jun-yong-park|marco-tulio": {
+  "2026-12-05|junyong park|marco tulio": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -179,10 +179,10 @@
    "mkt_a": 61.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|mahammadali-osmanli|pavel-andrusca": {
+  "2026-12-05|mahammadali osmanli|pavel andrusca": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -197,10 +197,10 @@
    "mkt_a": 55.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|matthieu-letho-duclos|modestino-rodrigues": {
+  "2026-12-05|matthieu duclos|modestino rodrigues": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -215,10 +215,10 @@
    "mkt_a": 44.0,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|abdul-hussein|hecher-sosa": {
+  "2026-12-05|abdul hussein|hecher sosa": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -233,10 +233,10 @@
    "mkt_a": 61.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-05|elves-brener|mateusz-rebecki": {
+  "2026-12-05|elves brener|mateusz rebecki": {
    "ev": "UFC Fight Night: Adesanya vs Magomedov",
    "ev_iso": "2026-12-05",
    "ev_ts": 1796482800,
@@ -251,10 +251,10 @@
    "mkt_a": 54.7,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-12|charles-oliveira|diego-lopes": {
+  "2026-12-12|charles oliveira|diego lopes": {
    "ev": "UFC 335: Oliveira vs Lopes",
    "ev_iso": "2026-12-12",
    "ev_ts": 1797112800,
@@ -269,10 +269,10 @@
    "mkt_a": 57.5,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2026-12-12|alex-pereira|sergei-pavlovich": {
+  "2026-12-12|alex pereira|sergei pavlovich": {
    "ev": "UFC 335: Oliveira vs Lopes",
    "ev_iso": "2026-12-12",
    "ev_ts": 1797112800,
@@ -287,10 +287,10 @@
    "mkt_a": 36.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2027-01-23|gabriel-bonfim|sean-brady": {
+  "2027-01-23|gabriel bonfim|sean brady": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
    "ev_iso": "2027-01-23",
    "ev_ts": 1800752400,
@@ -305,10 +305,10 @@
    "mkt_a": 43.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2027-02-06|benoit-saint-denis|quillan-salkilld": {
+  "2027-02-06|benoit saint denis|quillan salkilld": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
    "ev_iso": "2027-02-06",
    "ev_ts": 1801962000,
@@ -323,10 +323,10 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   },
-  "2027-02-06|bogdan-guskov|robert-whittaker": {
+  "2027-02-06|bogdan guskov|robert whittaker": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
    "ev_iso": "2027-02-06",
    "ev_ts": 1801962000,
@@ -341,7 +341,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:15:40-06:00",
+   "computed_at": "2026-11-29T19:16:36-06:00",
    "result": null
   }
  },
@@ -382,5 +382,5 @@
   "backtest": "Backtest (held-out fights Nov 22, 2025 - Nov 21, 2026, n=351, not live): model picked 72.4% of winners; the betting favourite won 74.9%.",
   "pending": 0
  },
- "updated": "2026-11-29T19:15:40-06:00"
+ "updated": "2026-11-29T19:16:36-06:00"
 }
