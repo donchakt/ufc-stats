@@ -65,7 +65,7 @@ print('failed',bad)
 # result (slug or None) is remembered in cache/roster.json (misses re-tried weekly). Roster pages refresh every 7 days.
 import csv,datetime as dt,unicodedata
 ROSTER_DAYS=int(os.environ.get('ROSTER_DAYS','730')); ROSTER_AGE_H=float(os.environ.get('ROSTER_MAX_AGE_H','168'))
-ROSTER_MAX=int(os.environ.get('ROSTER_MAX_FETCH','350'))
+ROSTER_MAX=int(os.environ.get('ROSTER_MAX_FETCH','450'))
 M=os.path.abspath(C+'../..')+'/sources/featherweight/ufcstats-mirror/'
 def ufc_slug(n):
     n=unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode().lower().replace("'",'').replace('.','')

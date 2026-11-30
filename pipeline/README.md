@@ -32,7 +32,7 @@ Sources are public pages only, fetched ~1 request every 0.5–2 s with an identi
 **Fighters (Nov 29, 2026).** The app holds every fighter on an upcoming card, every fighter in the official UFC.com rankings
 (champions, top 15, P4P), and the active roster = everyone with a UFC fight in the last 2 years (UFCStats data; `ROSTER_DAYS`).
 Roster athlete pages are found by name (`cache/roster.json` remembers the UFC.com slug, re-checked weekly; redirects that land on a
-different person are rejected) and refreshed every 7 days, at most `ROSTER_MAX_FETCH` (350) new pages per run. A fighter with no
+different person are rejected) and refreshed every 7 days, at most `ROSTER_MAX_FETCH` (450) new pages per run. A fighter with no
 usable UFC.com page is still listed from UFCStats data alone (no photo/pro record). Rankings keep UFC.com's tied numbers (shown as T).
 **Weights.** Rating weights are fitted, not hand-set: `app/fit_weights.py` (skill composite + results/skill/ranking blend, fit on
 2018-2021 fights, checked on held-out 2022+, production = refit on all fights) runs in the first full run each Monday; the parlay
