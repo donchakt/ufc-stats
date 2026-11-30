@@ -52,11 +52,9 @@ def build_components():
                     Sx=R.sos(nm,d); sk,G=R.groups({k:R.adj_area(v,Sx) for k,v in ar.items()})
                     if sk is None: comp=None;break
                 lab='Champion' if nm==ch else ('#%d'%rk[nm] if nm in rk else None)
-                comp.append(dict(R=R.res10(el),sk=sk,g=G,n=n,lab=lab,bn=R.bonus10(q)*min(1,(n+1)/5),e=round(r_,2),pk=None if pk is None else round(pk,2),q=round(q,4)))
+                comp.append(dict(R=R.res10(el),sk=sk,g=G,n=n,lab=lab,bn=R.bonus10(q)*min(1,(n+1)/5),e=round(r_,2),pk=None if pk is None else round(pk,2),q=round(q,4),w=[[round(o_,1),round(y_,3)] for o_,y_ in R.resume_wins(nm,d)]))
             if comp: rows.append(dict(d=str(d),a=a,b=b,y=1 if S==1 else 0,A=comp[0],B=comp[1]))
-        e=1/(1+10**((rb-ra)/400)); mu=EL.mult(meth) if S!=.5 else 1.0
-        ka=P['K']*(1+P['NEWK']/(na+1)); kb=P['K']*(1+P['NEWK']/(nb+1))
-        Rr[a]=ra+ka*mu*(S-e); Rr[b]=rb-kb*mu*(S-e); N[a]=na+1; N[b]=nb+1; L[a]=L[b]=d
+        Rr[a],Rr[b]=EL.update(ra,rb,S,meth,na,nb); N[a]=na+1; N[b]=nb+1; L[a]=L[b]=d
         if x:
             lastc[a]=lastc[b]=W
             if title and S in (0,1): champ[W]=a if S==1 else b

@@ -188,16 +188,21 @@ def resume(mirror,cutoff):
     for d,a,b,ra,rb,S,na,nb in E().hist:
         if d>=T or mirror not in (a,b): continue
         me,op,s_=(ra,rb,S) if a==mirror else (rb,ra,1-S)
-        if s_==1: q+=max(0,(op-1600)/100)*math.exp(-((T-d).days/365.25)/8)
+        if s_==1: q+=max(0,(op-V3['Q0'])/100)*math.exp(-((T-d).days/365.25)/V3['QT'])
         if (T-d).days<=4*365.25: pk=me if pk is None else max(pk,me)
     _QC[key]=(q,pk); return q,pk
-V3=dict(PEAK=0.25,BMAX=0.6,BQ=6,S0=8.5,SF=1.0)
+def resume_wins(mirror,cutoff):
+    """[(opponent pre-fight Elo, years ago)] for every UFC win before cutoff (lets the fit choose the résumé threshold)."""
+    T=dt.date.fromisoformat(cutoff) if isinstance(cutoff,str) else cutoff
+    return [((rb if a==mirror else ra),(T-d).days/365.25) for d,a,b,ra,rb,S,na,nb in E().hist
+            if d<T and mirror in (a,b) and (S if a==mirror else 1-S)==1]
+V3=dict(PEAK=0.25,BMAX=0.6,BQ=6,S0=8.5,SF=1.0,Q0=1600,QT=8)   # Q0: résumé counts wins over opponents rated above Q0; QT: years e-folding
 def bonus10(q): return V3['BMAX']*(1-math.exp(-q/V3['BQ']))
-SET_DEFAULT=dict(RES_C=1550,RES_S=130,PEAK=0.25,BMAX=0.6,BQ=6,RANK_C=10.0,RANK_1=9.3,RANK_15=7.5,UCAP=7.2,SHRINK_D=3)   # old hand-set
-def settings_now(): return dict(RES_C=RES['C'],RES_S=RES['S'],PEAK=V3['PEAK'],BMAX=V3['BMAX'],BQ=V3['BQ'],RANK_C=RANKV['C'],RANK_1=RANKV['R1'],RANK_15=RANKV['R15'],UCAP=UNRANKED_CAP,SHRINK_D=SHRINK_D)
+SET_DEFAULT=dict(RES_C=1550,RES_S=130,PEAK=0.25,BMAX=0.6,BQ=6,Q0=1600,QT=8,RANK_C=10.0,RANK_1=9.3,RANK_15=7.5,UCAP=7.2,SHRINK_D=3)   # old hand-set
+def settings_now(): return dict(RES_C=RES['C'],RES_S=RES['S'],PEAK=V3['PEAK'],BMAX=V3['BMAX'],BQ=V3['BQ'],Q0=V3['Q0'],QT=V3['QT'],RANK_C=RANKV['C'],RANK_1=RANKV['R1'],RANK_15=RANKV['R15'],UCAP=UNRANKED_CAP,SHRINK_D=SHRINK_D)
 def apply_settings(st):
     global UNRANKED_CAP,SHRINK_D
-    RES.update(C=st['RES_C'],S=st['RES_S']); V3.update(PEAK=st['PEAK'],BMAX=st['BMAX'],BQ=st['BQ'])
+    RES.update(C=st['RES_C'],S=st['RES_S']); V3.update(PEAK=st['PEAK'],BMAX=st['BMAX'],BQ=st['BQ'],Q0=st.get('Q0',1600),QT=st.get('QT',8)); _QC.clear()
     RANKV.update(C=st['RANK_C'],R1=st['RANK_1'],R15=st['RANK_15']); UNRANKED_CAP=st['UCAP']; SHRINK_D=st['SHRINK_D']
 try:   # settings fitted with the weights (fit_weights.py), used only if they beat the previous ones on held-out 2022+ fights
     if _wf.get('accepted') and _wf['production'].get('settings'): apply_settings(_wf['production']['settings'])

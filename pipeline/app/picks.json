@@ -13,11 +13,11 @@
    "side": "a",
    "pick": "Israel Adesanya",
    "conf": 62,
-   "p_a": 0.6226,
-   "mkt_a": 59.4,
+   "p_a": 0.62,
+   "mkt_a": 59.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|ian machado garry|yaroslav amosov": {
@@ -35,7 +35,7 @@
    "mkt_a": 61.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|islam dulatov|levan chokheli": {
@@ -49,11 +49,11 @@
    "side": "b",
    "pick": "Islam Dulatov",
    "conf": 63,
-   "p_a": 0.3714,
-   "mkt_a": 38.7,
+   "p_a": 0.374,
+   "mkt_a": 39.0,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|mario pinto|serghei spivac": {
@@ -67,11 +67,11 @@
    "side": "b",
    "pick": "Mario Pinto",
    "conf": 82,
-   "p_a": 0.1785,
-   "mkt_a": 26.6,
+   "p_a": 0.1812,
+   "mkt_a": 27.0,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|akbar abdullaev|mairon santos": {
@@ -89,7 +89,7 @@
    "mkt_a": 28.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|ion cutelaba|magomed tuchalov": {
@@ -107,7 +107,7 @@
    "mkt_a": 61.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|gabriel santos|luke riley": {
@@ -125,7 +125,7 @@
    "mkt_a": 55.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|bruno silva|jafel filho": {
@@ -138,12 +138,12 @@
    "sb": "jafel-filho",
    "side": "b",
    "pick": "Jafel Filho",
-   "conf": 64,
-   "p_a": 0.362,
-   "mkt_a": 43.8,
+   "conf": 63,
+   "p_a": 0.3728,
+   "mkt_a": 45.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|ivan gnizditskiy|uran satybaldiev": {
@@ -156,12 +156,12 @@
    "sb": "ivan-gnizditskiy",
    "side": "a",
    "pick": "Uran Satybaldiev",
-   "conf": 53,
-   "p_a": 0.5279,
-   "mkt_a": 54.1,
+   "conf": 54,
+   "p_a": 0.5385,
+   "mkt_a": 55.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|junyong park|marco tulio": {
@@ -174,12 +174,12 @@
    "sb": "jun-yong-park",
    "side": "a",
    "pick": "Marco Tulio",
-   "conf": 61,
-   "p_a": 0.6055,
-   "mkt_a": 61.1,
+   "conf": 60,
+   "p_a": 0.6028,
+   "mkt_a": 60.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|mahammadali osmanli|pavel andrusca": {
@@ -197,7 +197,7 @@
    "mkt_a": 55.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|matthieu duclos|modestino rodrigues": {
@@ -210,12 +210,12 @@
    "sb": "matthieu-letho-duclos",
    "side": "b",
    "pick": "Matthieu Duclos",
-   "conf": 51,
-   "p_a": 0.4929,
-   "mkt_a": 44.0,
+   "conf": 50,
+   "p_a": 0.4992,
+   "mkt_a": 44.7,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|abdul hussein|hecher sosa": {
@@ -233,7 +233,7 @@
    "mkt_a": 61.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-05|elves brener|mateusz rebecki": {
@@ -251,7 +251,7 @@
    "mkt_a": 54.7,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-12|charles oliveira|diego lopes": {
@@ -265,11 +265,11 @@
    "side": "a",
    "pick": "Charles Oliveira",
    "conf": 50,
-   "p_a": 0.5032,
-   "mkt_a": 57.5,
+   "p_a": 0.5042,
+   "mkt_a": 57.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2026-12-12|alex pereira|sergei pavlovich": {
@@ -287,7 +287,7 @@
    "mkt_a": 36.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2027-01-23|gabriel bonfim|sean brady": {
@@ -305,7 +305,7 @@
    "mkt_a": 43.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2027-02-06|benoit saint denis|quillan salkilld": {
@@ -323,7 +323,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   },
   "2027-02-06|bogdan guskov|robert whittaker": {
@@ -341,7 +341,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json",
-   "computed_at": "2026-11-29T19:17:33-06:00",
+   "computed_at": "2026-11-30T03:48:20-06:00",
    "result": null
   }
  },
@@ -382,5 +382,5 @@
   "backtest": "Backtest (held-out fights Nov 22, 2025 - Nov 21, 2026, n=351, not live): model picked 72.4% of winners; the betting favourite won 74.9%.",
   "pending": 0
  },
- "updated": "2026-11-29T19:17:33-06:00"
+ "updated": "2026-11-30T03:48:20-06:00"
 }

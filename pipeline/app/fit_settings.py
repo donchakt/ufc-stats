@@ -10,8 +10,12 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import elo as EL
 FP=HERE+'/settings_fit.json'
 B=EL.bouts()
-FREE=['K','NEWK','IDLE0','TAU','FIN','SPLIT']
-BOUNDS=dict(K=(8,160),NEWK=(0,4),IDLE0=(0,3),TAU=(0.5,10),FIN=(0.8,2.5),SPLIT=(0.1,1.2))
+# Free settings. Layoff decay = steady regression to the mean (RHO per year) + extra decay after an IDLE0-year layoff (TAU).
+# IDLE0 is kept >= 0.75 yr: normal UFC gaps are 4-8 months, and on Nov 30, 2026 a free start (0.25 yr, i.e. "decay" after 3
+# months) only won by noise at the Elo level and lost on the held-out overall rating. Opponent-tier terms (ELITE/EW/LS in
+# elo.update) were tested the same day and rejected (held-out worse), so they stay neutral and are not fitted.
+FREE=['K','NEWK','FIN','SPLIT','IDLE0','TAU','RHO']
+BOUNDS=dict(K=(8,160),NEWK=(0,4),IDLE0=(0.75,3),TAU=(0.5,10),FIN=(0.5,2.5),SPLIT=(0.05,1.2),RHO=(0,1))
 def run(p):
     old=dict(EL.P); e=EL.Elo(B,**{**EL.P_DEFAULT,**p}); EL.P.clear(); EL.P.update(old)
     x=[];y=[];d=[]
@@ -26,21 +30,15 @@ def evaluate(p):
     acc=lambda m:float(np.mean((x[m]>0)==(y[m]==1)))
     return dict(train_ll=ll(x[tr],y[tr],c),test_ll=ll(x[te],y[te],c),test_brier=float(np.mean((1/(1+np.exp(-c*x[te]))-y[te])**2)),test_acc=acc(te&(x!=0)),c=c,n_train=int(tr.sum()),n_test=int(te.sum()))
 def search():
-    p={k:EL.P_DEFAULT[k] for k in FREE}; best=evaluate(p)['train_ll']; step={k:0.25 for k in FREE}
-    for it in range(40):
-        moved=False
-        for k in FREE:
-            for f in (1+step[k],1/(1+step[k])) if k not in ('IDLE0',) else (None,None):
-                q=dict(p)
-                if f is None: q[k]=min(BOUNDS[k][1],max(BOUNDS[k][0],p[k]+(step[k] if not moved else -step[k])))
-                else: q[k]=min(BOUNDS[k][1],max(BOUNDS[k][0],p[k]*f))
-                v=evaluate(q)['train_ll']
-                if v<best-1e-6: p,best,moved=q,v,True
-        if not moved:
-            step={k:v/2 for k,v in step.items()}
-            if max(step.values())<0.02: break
-        print('iter',it,round(best,5),{k:round(v,3) for k,v in p.items()},flush=True)
-    return p
+    from scipy.optimize import minimize
+    lo=np.array([BOUNDS[k][0] for k in FREE]); hi=np.array([BOUNDS[k][1] for k in FREE])
+    tp=lambda u:dict(zip(FREE,lo+(hi-lo)/(1+np.exp(-np.clip(u,-30,30)))))
+    def u0(p): return np.array([math.log((min(max(p[k],lo[i]+1e-3),hi[i]-1e-3)-lo[i])/(hi[i]-min(max(p[k],lo[i]+1e-3),hi[i]-1e-3))) for i,k in enumerate(FREE)])
+    best=None
+    for st in (dict(K=64,NEWK=1.0,FIN=1.25,SPLIT=0.5,IDLE0=0.8,TAU=2.5,RHO=0.05),dict(K=65,NEWK=0.25,FIN=0.9,SPLIT=0.1,IDLE0=0.8,TAU=1.1,RHO=0.13)):
+        r=minimize(lambda u:evaluate(tp(u))['train_ll'],u0(st),method='Powell',options=dict(xtol=1e-3,ftol=1e-6,maxfev=800))
+        if best is None or r.fun<best.fun: best=r
+    return tp(best.x)
 if __name__=='__main__':
     base=evaluate({k:EL.P_DEFAULT[k] for k in FREE}); p=search(); new=evaluate(p)
     out=json.load(open(FP)) if os.path.exists(FP) else {}

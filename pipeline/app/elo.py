@@ -11,7 +11,7 @@ import os,sys,json,math,datetime as dt
 sys.path.insert(0,UFC_ROOT+'backtest/tools'); os.environ['UFC_NAME_SPLIT']='1'
 import data_ratings as DR
 HERE=os.path.dirname(os.path.abspath(__file__))
-P=dict(K=64,NEWK=1.0,DEBUT=1500,IDLE0=0.75,TAU=2.5,FIN=1.25,SPLIT=0.5)
+P=dict(K=64,NEWK=1.0,DEBUT=1500,IDLE0=0.75,TAU=2.5,FIN=1.25,SPLIT=0.5,ELITE=1650,EW=0.0,LS=1.0,RHO=0.0)
 P_DEFAULT=dict(P)   # old hand-set values (baseline for the refit gate)
 try:   # fitted on past fights by fit_settings.py (used only when it beat the old values on held-out 2022+ fights)
     _sf=json.load(open(HERE+'/settings_fit.json'))
@@ -48,10 +48,24 @@ def bouts(extra=True):
                     seen.add(k); out.append((dd,me,op,None if x[2]=='NC' else 1.0 if x[2]=='W' else 0.0 if x[2]=='L' else .5,x[3]))
     out.sort(key=lambda b:(b[0],b[1]))
     return out
+def update(ra,rb,S,m,na,nb):
+    """One fight. Standard Elo (K boosted for few fights, finish/split multipliers) plus two opponent-quality terms
+    (fitted; neutral at EW=0, LS=1): a win over an opponent rated ELITE+ pre-fight gains (1+EW) x; a loss to an ELITE+ opponent
+    costs LS x."""
+    e=1/(1+10**((rb-ra)/400)); mu=mult(m) if S!=.5 else 1.0
+    ka=P['K']*(1+P['NEWK']/(na+1)); kb=P['K']*(1+P['NEWK']/(nb+1))
+    ga=ka*mu*(S-e); gb=-kb*mu*(S-e)
+    if S==1:
+        if rb>=P['ELITE']: ga*=1+P['EW']
+        if ra>=P['ELITE']: gb*=P['LS']
+    elif S==0:
+        if ra>=P['ELITE']: gb*=1+P['EW']
+        if rb>=P['ELITE']: ga*=P['LS']
+    return ra+ga,rb+gb
 def decay(r,last,when):
     if last is None: return r
     y=(when-last).days/365.25
-    return 1500+(r-1500)*math.exp(-max(0,y-P['IDLE0'])/P['TAU'])
+    return 1500+(r-1500)*math.exp(-P['RHO']*y-max(0,y-P['IDLE0'])/P['TAU'])   # RHO: steady regression to the mean per year; TAU: extra decay after an IDLE0-year layoff
 class Elo:
     def __init__(s,B=None,**kw):
         P.update(kw); s.R={}; s.N={}; s.L={}; s.hist=[]  # hist: (date,a,b,Ra_pre,Rb_pre,S)
@@ -60,9 +74,7 @@ class Elo:
             if S is None:  # no contest: counts as activity only
                 s.R[a]=ra; s.R[b]=rb; s.L[a]=d; s.L[b]=d; continue
             s.hist.append((d,a,b,ra,rb,S,s.N.get(a,0),s.N.get(b,0)))
-            e=1/(1+10**((rb-ra)/400)); mu=mult(m) if S!=.5 else 1.0
-            ka=P['K']*(1+P['NEWK']/(s.N.get(a,0)+1)); kb=P['K']*(1+P['NEWK']/(s.N.get(b,0)+1))
-            s.R[a]=ra+ka*mu*(S-e); s.R[b]=rb-kb*mu*(S-e)
+            s.R[a],s.R[b]=update(ra,rb,S,m,s.N.get(a,0),s.N.get(b,0))
             s.N[a]=s.N.get(a,0)+1; s.N[b]=s.N.get(b,0)+1; s.L[a]=d; s.L[b]=d
     def now(s,name,when):
         if name not in s.R: return None

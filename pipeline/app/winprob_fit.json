@@ -1,42 +1,48 @@
 {
- "k": 0.63,
+ "k": 0.62,
  "n": 3569,
- "logloss": 0.6574,
- "brier": 0.2328,
- "accuracy": 0.609,
- "ties": 153,
+ "logloss": 0.6571,
+ "brier": 0.2326,
+ "accuracy": 0.612,
+ "ties": 175,
  "calibration": [
   [
    0.5,
-   0.552,
-   0.548,
-   1756
+   0.551,
+   0.56,
+   1730
   ],
   [
    0.6,
-   0.644,
-   0.642,
-   1195
+   0.643,
+   0.631,
+   1186
   ],
   [
    0.7,
-   0.742,
+   0.739,
    0.743,
-   409
+   416
   ],
   [
    0.8,
-   0.83,
-   0.875,
-   56
+   0.826,
+   0.836,
+   61
+  ],
+  [
+   0.9,
+   0.908,
+   1.0,
+   1
   ]
  ],
  "version": 4,
  "skill_weights": {
-  "STR": 0.372,
+  "STR": 0.373,
   "WRE": 0.151,
   "GRA": 0.18,
-  "DEF": 0.297,
+  "DEF": 0.296,
   "CDU": 0.0
  },
  "coinflip_logloss": 0.6931,
@@ -44,29 +50,31 @@
  "holdout": {
   "train": "2018-2021",
   "test": "2022+",
-  "k": 0.57,
+  "k": 0.58,
   "n": 2062,
-  "logloss": 0.6535,
+  "logloss": 0.6533,
   "brier": 0.2309,
-  "accuracy": 0.613
+  "accuracy": 0.618
  },
  "weights": {
-  "RES": 0.585,
-  "SKILL": 0.33,
-  "RANK": 0.085
+  "RES": 0.544,
+  "SKILL": 0.368,
+  "RANK": 0.088
  },
- "shrink_d": 1.789,
+ "shrink_d": 1.013,
  "settings": {
   "RES_C": 1400.0,
-  "RES_S": 245.776,
+  "RES_S": 194.068,
   "PEAK": 0.0,
   "BMAX": 0.0,
-  "BQ": 2.654,
+  "BQ": 6.615,
+  "Q0": 1600.0,
+  "QT": 8.0,
   "RANK_C": 10.0,
   "RANK_1": 8.0,
   "RANK_15": 6.5,
-  "UCAP": 6.347,
-  "SHRINK_D": 1.789
+  "UCAP": 6.5,
+  "SHRINK_D": 1.013
  },
  "note": "P(A) = 1/(1+exp(-k*(overall_A - overall_B))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)",
  "wfit": {
@@ -74,18 +82,18 @@
   "n_test": 2062,
   "test": {
    "n": 2062,
-   "logloss": 0.6571,
-   "brier": 0.2327,
-   "accuracy": 0.609,
-   "ties": 139
+   "logloss": 0.6564,
+   "brier": 0.2323,
+   "accuracy": 0.612,
+   "ties": 133
   },
   "prev_test": {
    "n": 2062,
-   "logloss": 0.6621,
+   "logloss": 0.6622,
    "brier": 0.235,
-   "accuracy": 0.601,
-   "ties": 119
+   "accuracy": 0.602,
+   "ties": 101
   },
-  "fitted": "2026-11-29T19:05:08"
+  "fitted": "2026-11-30T03:35:44"
  }
 }

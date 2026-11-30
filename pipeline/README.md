@@ -55,3 +55,7 @@ shown when n ≥ 40). Re-run it by hand only if the leg rule or rating model cha
   when a pick is due to lock (`picks.py --due`). Model weights are a frozen copy of the analyst's live file (`app/model/LIVE.json`).
 - Monday refit: `fit_settings.py` (Elo K, new-fighter boost, decay, finish/split multipliers) then `fit_weights.py --rebuild`
   (skill/blend weights + rating scale settings + display scale). Train 2018-2021, test 2022+, accepted only if better on test.
+- Nov 30, 2026: layoff decay is steady regression to the mean (RHO/yr) + extra decay after an IDLE0 >= 0.75 yr layoff (the free
+  0.25-yr start only won by noise). Tested and rejected (held-out not better): extra gain for beating ELITE-rated opponents /
+  smaller loss to them (elo.update EW/LS, kept neutral), résumé bonus with a fitted elite threshold (bonus still fits to 0;
+  `FIT_Q=1` to retest). Weekly refits warm-start from the last accepted fit for stable ratings.
