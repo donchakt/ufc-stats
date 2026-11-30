@@ -143,3 +143,37 @@ if __name__=='__main__':
     import sys as _s
     if '--rebuild' in _s.argv: build_components()
     print(json.dumps(fit(force=True),indent=1))
+
+# ---- Sherdog pre-UFC record term (r11, Nov 30, 2026; tdizzy). Stays market-free. ----
+# term = sum_k c_k * (g_a,k * w(n_a) - g_b,k * w(n_b)), w(n) = 1/(1+n UFC fights before the bout), g = feature - train mean, 0 if no verified Sherdog record.
+# Features from non-UFC pro fights before the bout: wp=(W+2)/(W+L+4), fin=(finish wins+1)/(W+2), n=log1p(W+L), top=log1p(wins in top promotions incl. Contender Series), streak=log1p(current win streak).
+# Coefficients fitted (offset = live gap+age model) in /workspace/ufc-exp/r11/fit_sd.py; held-out: 2022-23 log loss -0.0043, 2024+ -0.0050 (pre-2022 fit); newcomers (1-3 UFC fights) -0.0145.
+_SD=None
+def lg(p): p=min(max(p,1e-6),1-1e-6); return math.log(p/(1-p))
+def _sdload():
+    global _SD
+    if _SD is None:
+        try:
+            C=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'model','sherdog_fit.json')))
+            P=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'model','sherdog_prior.json')))['fighters']
+            _SD=(C,P) if C else (None,{})
+        except Exception: _SD=(None,{})
+    return _SD
+def _sdfeat(fs,d):
+    fs=[f for f in (fs or []) if f[0]<d]
+    if not fs: return None
+    W=sum(f[1]=='w' for f in fs); L=sum(f[1]=='l' for f in fs); fin=sum(f[1]=='w' and f[2] for f in fs); top=sum(f[1]=='w' and f[3] for f in fs); st=0
+    for f in sorted(fs,reverse=True):
+        if f[1]=='w': st+=1
+        else: break
+    return dict(wp=(W+2)/(W+L+4),fin=(fin+1)/(W+2),n=math.log1p(W+L),top=math.log1p(top),streak=math.log1p(st))
+def sd_term(sa,sb,na,nb,d):
+    C,P=_sdload()
+    if not C: return 0.0
+    out=0.0
+    for slug,n,sg in ((sa,na,1),(sb,nb,-1)):
+        r=P.get(slug) if slug else None; ft=_sdfeat(r['pro'],d) if r else None
+        if ft is None: continue
+        w=1/(1+(n or 0))
+        out+=sg*w*sum(c*(ft[k]-C['mu'][k]) for k,c in zip(C['cols'],C['coef']))
+    return out

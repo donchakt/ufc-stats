@@ -374,7 +374,9 @@ for e in events:
                 except Exception:
                     try: return float(f.get('age'))
                     except Exception: return None
-            _p=FO.winp(fa['rating']['ov'],fb['rating']['ov'],_ag(fa),_ag(fb),FIT); b['est']=round(100*_p); b['estx']=round(100*_p,1)   # estx: unrounded, for the picks flag
+            _p=FO.winp(fa['rating']['ov'],fb['rating']['ov'],_ag(fa),_ag(fb),FIT)
+            _q=FO.sig(FO.lg(_p)+FO.sd_term(b.get('sa'),b.get('sb'),fa.get('ufc'),fb.get('ufc'),e['iso']))   # + fitted Sherdog pre-UFC record term (r11, Nov 30, 2026)
+            b['est']=round(100*_q); b['estx']=round(100*_q,1); b['estf']=round(100*_p,1)   # est/estx = stats estimate shown; estf = gap+age only, the input flagb5 was fitted on (picks flag)
         mk=market(b['a'],b['b'])
         if mk:
             b['mkt']=round(100*mk[0]); b['mkt_books']=mk[1]; b['mkt_src']=mk[2]['url']

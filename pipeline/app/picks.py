@@ -95,7 +95,7 @@ for e in D['events']:
         pm=od[9] if len(od)>9 and od[9] is not None else b.get('mkt')
         if pm is None: continue   # no market yet -> no pick (the blend needs the market)
         fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
-        est_a=b.get('estx',b.get('est')); fl,gap=flag_of(est_a,pm)
+        est_a=b.get('estf',b.get('estx',b.get('est'))); fl,gap=flag_of(est_a,pm)   # flag input = gap+age estimate (estf) that flagb5 was fitted on
         try:
             r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d),est_a=est_a,five=five_of(e,b))
         except Exception as ex:

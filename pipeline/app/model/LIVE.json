@@ -27,9 +27,15 @@
    "file": "v05fit-2026-11-22.json",
    "at": "2026-11-30T14:26:00-06:00",
    "why": "pick_of_record flagb -> flagb5 (tdizzy pt337u + standing adapt rule): fitted 5-round term d_five added (r9: 78 variants; 2024+ log loss 0.5811 vs 0.5823, acc 70.2% vs 70.0%). Backup /workspace/ufc-analyst/app/backups/2026-11-30-before-r9"
+  },
+  {
+   "file": "v05fit-2026-11-22.json",
+   "at": "2026-11-30T15:22:00-06:00",
+   "why": "stats estimate (market-free) + fitted Sherdog pre-UFC record term (r11, tdizzy pt344u; V2 block_fade: 2022-23 log loss -0.0032 acc +0.5pt, 2024+ -0.0035 acc +0.0 vs live). Picks of record unchanged (flagb5 keeps the gap+age estimate as its flag input, field estf). Backup /workspace/ufc-analyst/app/backups/2026-11-30-before-r11"
   }
  ],
  "pick_of_record": "flagb",
  "pick_of_record_note": "flagb (LIVE from 2026-11-30 on tdizzy's instruction): P(a) = logistic(a_m * market logit + b_r * ratings z + c * max(0, g) * s), g = odds-free stats estimate (gap+age) P(fav) minus no-vig P(fav), s = +1 toward the market favourite; + d_five * five * s for scheduled 5-round bouts (r9, Nov 30, 2026; fitted d_five < 0: favourites underperform the line in 5-rounders). Coefficients in flagb.json (site: pipeline/app/model/flagb.json), fitted 2019-2023, refit weekly (Monday) by pipeline/app/fit_flagb.py with a stability gate. blend70 is logged as the comparison shadow.",
- "flagb_file": "pipeline/app/model/flagb.json (repo donchakt/ufc-stats)"
+ "flagb_file": "pipeline/app/model/flagb.json (repo donchakt/ufc-stats)",
+ "stats_estimate_note": "Shown stats estimate = gap+age + Sherdog pre-UFC record term (pipeline/app/model/sherdog_fit.json, records in model/sherdog_prior.json built on the box by /workspace/ufc-exp/r11/sd_prior.py). flagb5 flag input = gap+age only (estf)."
 }
