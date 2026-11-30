@@ -1,5 +1,5 @@
 {
-"asof": "Nov 29, 2026 6:25 PM CST",
+"asof": "Nov 29, 2026 6:33 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -236,7 +236,7 @@
 "name": "Elves Brener",
 "slug": "elves-brener-16626",
 "med": 110,
-"best": 127,
+"best": 122,
 "book": "Polymarket",
 "nb": 7,
 "open": 185
@@ -361,7 +361,7 @@
 "name": "Ivan Gnizditskiy",
 "slug": "ivan-gnizditskiy-23273",
 "med": 107,
-"best": 122,
+"best": 127,
 "book": "Polymarket",
 "nb": 6,
 "open": -150
