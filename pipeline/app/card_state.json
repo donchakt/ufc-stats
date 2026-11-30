@@ -149,22 +149,31 @@
      "sb": "michelle-montague",
      "first": null
     },
-    "quentin-pasley|shiyunia-tafua": {
-     "a": "Quentin Pasley",
-     "b": "Junior Tafa",
-     "sa": "quentin-pasley",
-     "sb": "shiyunia-tafua",
-     "first": null
-    },
     "nilson-rojas|roque-conceicao": {
      "a": "Roque Conceicao",
      "b": "Nilson Rojas",
      "sa": "roque-conceicao",
      "sb": "nilson-rojas",
      "first": null
+    },
+    "junior-tafa|quentin-pasley": {
+     "a": "Quentin Pasley",
+     "b": "Junior Tafa",
+     "sa": "quentin-pasley",
+     "sb": "junior-tafa",
+     "first": "2026-11-29"
     }
    },
-   "gone": {}
+   "gone": {
+    "quentin-pasley|shiyunia-tafua": {
+     "a": "Quentin Pasley",
+     "b": "Junior Tafa",
+     "sa": "quentin-pasley",
+     "sb": "shiyunia-tafua",
+     "first": null,
+     "on": "2026-11-29"
+    }
+   }
   },
   "https://www.ufc.com/event/ufc-fight-night-january-16-2027": {
    "first": "2026-11-29",
@@ -190,13 +199,6 @@
      "sb": "chris-curtis",
      "first": null
     },
-    "bruno-korea-0|ignacio-bahamondes": {
-     "a": "Chidi Njokuani",
-     "b": "Ignacio Bahamondes",
-     "sa": "bruno-korea-0",
-     "sb": "ignacio-bahamondes",
-     "first": null
-    },
     "louie-sutherland|ryan-spann": {
      "a": "Ryan Spann",
      "b": "Louie Sutherland",
@@ -209,13 +211,6 @@
      "b": "Elisha Ellison",
      "sa": "kennedy-nzechukwu",
      "sb": "elisha-ellison",
-     "first": null
-    },
-    "kiruhato-uruhina|robert-valentin-frey": {
-     "a": "Gilbert Urbina",
-     "b": "Robert Valentin",
-     "sa": "kiruhato-uruhina",
-     "sb": "robert-valentin-frey",
      "first": null
     },
     "alden-coria|michael-aljarouj": {
@@ -253,15 +248,54 @@
      "sb": "gokhan-saricam",
      "first": null
     },
+    "chidi-njokuani|ignacio-bahamondes": {
+     "a": "Chidi Njokuani",
+     "b": "Ignacio Bahamondes",
+     "sa": "chidi-njokuani",
+     "sb": "ignacio-bahamondes",
+     "first": "2026-11-29"
+    },
+    "gilbert-urbina|robert-valentin-frey": {
+     "a": "Gilbert Urbina",
+     "b": "Robert Valentin",
+     "sa": "gilbert-urbina",
+     "sb": "robert-valentin-frey",
+     "first": "2026-11-29"
+    },
+    "karolina-kowalkiewicz|sam-hughes": {
+     "a": "Sam Hughes",
+     "b": "Karolina Kowalkiewicz",
+     "sa": "sam-hughes",
+     "sb": "karolina-kowalkiewicz",
+     "first": "2026-11-29"
+    }
+   },
+   "gone": {
+    "bruno-korea-0|ignacio-bahamondes": {
+     "a": "Chidi Njokuani",
+     "b": "Ignacio Bahamondes",
+     "sa": "bruno-korea-0",
+     "sb": "ignacio-bahamondes",
+     "first": null,
+     "on": "2026-11-29"
+    },
+    "kiruhato-uruhina|robert-valentin-frey": {
+     "a": "Gilbert Urbina",
+     "b": "Robert Valentin",
+     "sa": "kiruhato-uruhina",
+     "sb": "robert-valentin-frey",
+     "first": null,
+     "on": "2026-11-29"
+    },
     "karolina-kowalkiewicz|samu-hiyusu": {
      "a": "Sam Hughes",
      "b": "Karolina Kowalkiewicz",
      "sa": "samu-hiyusu",
      "sb": "karolina-kowalkiewicz",
-     "first": null
+     "first": null,
+     "on": "2026-11-29"
     }
-   },
-   "gone": {}
+   }
   },
   "https://www.ufc.com/event/ufc-fight-night-january-23-2027": {
    "first": "2026-11-29",
