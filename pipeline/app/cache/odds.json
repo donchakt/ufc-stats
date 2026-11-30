@@ -1,5 +1,5 @@
 {
-"asof": "Nov 30, 2026 4:03 AM CST",
+"asof": "Nov 30, 2026 7:46 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -11,7 +11,7 @@
 "name": "Charles Oliveira",
 "slug": "charles-oliveira-1893",
 "med": -155,
-"best": -133,
+"best": -138,
 "book": "Polymarket",
 "nb": 7,
 "open": -190
@@ -20,7 +20,7 @@
 "name": "Diego Lopes",
 "slug": "diego-lopes-12328",
 "med": 125,
-"best": 128,
+"best": 134,
 "book": "Kalshi",
 "nb": 7,
 "open": 145
@@ -236,8 +236,8 @@
 "name": "Elves Brener",
 "slug": "elves-brener-16626",
 "med": 110,
-"best": 122,
-"book": "Polymarket",
+"best": 120,
+"book": "BetWay",
 "nb": 7,
 "open": 185
 },
@@ -256,7 +256,7 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.6106,
+"p1": 0.6097,
 "f1": {
 "name": "Abdul Hussein",
 "slug": "abdul-hussein-7518",
@@ -335,9 +335,9 @@
 "f1": {
 "name": "Akbar Abdullaev",
 "slug": "akbar-abdullaev-15468",
-"med": -307,
-"best": -300,
-"book": "Polymarket",
+"med": -305,
+"best": -295,
+"book": "FanDuel",
 "nb": 7,
 "open": -260
 },
@@ -356,7 +356,7 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 6,
-"p1": 0.4468,
+"p1": 0.449,
 "f1": {
 "name": "Ivan Gnizditskiy",
 "slug": "ivan-gnizditskiy-23273",
@@ -395,7 +395,7 @@
 "name": "Marco Tulio",
 "slug": "marco-tulio-18271",
 "med": -176,
-"best": -170,
+"best": -163,
 "book": "Polymarket",
 "nb": 7,
 "open": -185
@@ -419,7 +419,7 @@
 "f2": {
 "name": "Pavel Andrusca",
 "slug": "pavel-andrusca-20415",
-"med": -141,
+"med": -140,
 "best": -133,
 "book": "Polymarket",
 "nb": 7,
@@ -445,8 +445,8 @@
 "name": "Modestino Rodrigues",
 "slug": "modestino-rodrigues-23275",
 "med": 116,
-"best": 117,
-"book": "Polymarket",
+"best": 118,
+"book": "FanDuel",
 "nb": 7,
 "open": 201
 }
