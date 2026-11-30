@@ -1,11 +1,13 @@
 """Model picks, frozen before each fight and graded after it - fully automatic (no AI step), run by run.py after build_app_data.py.
-* Every upcoming bout with a betting market gets a v0.5-fit/blend70 pick (model/v05_model.py) on each run.
+* Every upcoming bout with a betting market gets a v0.5-fit pick (pick of record = model/LIVE.json mode: flagb from Nov 30, 2026) (model/v05_model.py) on each run.
 * Freeze: once the card's first fight is <=24h away the pick is locked with a timestamp (frozen_how='24h'). A bout first seen
   inside the 24h window is locked at its first scoring. If a card starts without a locked pick, the last pick computed before the
   start is locked (frozen_how='last-run'). Locked picks never change.
 * Grading: from UFC.com results (recent event pages), falling back to the fighters' fight lists. Draws / no contests / bouts
   that never happened (no result 3+ days after the card) are void and never counted.
 * Track record = only locked picks on cards from START (Dec 5, 2026) on, graded after the fact. Nothing earlier, no backfill.
+* Flag (Nov 30, 2026): market favourite that the odds-free stats estimate backs by >=5 pts more than the no-vig line; computed with the
+  pick, so it refreshes with each odds run and locks with the pick. Shadow-only variant (b) + refit blend logged in 'shadow' (model/flag_shadow.json).
 * Late-news flags: replacement / withdrawn bouts (diff against card_state.json), reported missed weight / withdrawal headlines
   from the news feeds the pipeline already fetches, and line moves of 8+ points of no-vig implied probability since open.
 Writes picks.json (committed history) + card_state.json, and annotates app-data.json (bout 'pick'/'alerts', event 'gone',
@@ -14,7 +16,7 @@ import os,sys,json,re,math,datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,HERE+'/model')
 PF=HERE+'/picks.json'; CS=HERE+'/card_state.json'; AD=HERE+'/app-data.json'
 START='2026-12-05'; LOCK_H=24; MOVE_PTS=8.0
-BACKTEST='Backtest (held-out fights Nov 22, 2025 - Nov 21, 2026, n=351, not live): model picked 72.4% of winners; the betting favourite won 74.9%.'
+BACKTEST='Backtest (held-out fights Jan 2024 - Nov 2026, n=971, not live): model picked 70.0% of winners; the betting favourite won 70.2%.'
 NOW=dt.datetime.fromtimestamp(int(os.environ['PICKS_NOW'])).astimezone() if os.environ.get('PICKS_NOW') else dt.datetime.now().astimezone();   # PICKS_NOW: tests only
 NT=int(NOW.timestamp()); TODAY=NOW.date().isoformat()
 def load(p,d):
@@ -49,6 +51,22 @@ def due():
 if '--due' in sys.argv: sys.exit(10 if due() else 0)
 import v05_model as VM
 F=D['fighters']
+FLAG_PTS=5.0   # flag: the market favourite that the odds-free stats estimate (gap+age) backs by >= 5 pts more than the no-vig market
+SH=load(HERE+'/model/flag_shadow.json',None)   # shadow-only variant (b) + plain refit blend (never the pick of record)
+def flag_of(est_a,pm_a):
+    """est_a, pm_a in % for fighter a. Returns ('a'|'b'|None, gap pts). The stats model never sees odds; this only compares after."""
+    if est_a is None or pm_a is None or pm_a==50: return None,None
+    fav='a' if pm_a>50 else 'b'; g=(est_a-pm_a) if fav=='a' else (pm_a-est_a)
+    return (fav if g>=FLAG_PTS else None),round(g,1)
+def shadow(pm_a,z,est_a,r):
+    """Comparison shadows (never the pick of record): b70 = old blend70; rb = plain refit blend (no flag term); vb = flagb formula
+    with the fixed study fit (model/flag_shadow.json). Pick of record = r['p_a'] (LIVE.json mode)."""
+    if not SH or z is None or pm_a in (None,0,100): return dict(b70=r.get('p_blend70'))
+    if est_a is None: return dict(b70=r.get('p_blend70'))
+    lg=lambda p:math.log(p/(1-p)); sg=lambda x:1/(1+math.exp(-x)); m=lg(pm_a/100)
+    fav_a=pm_a>=50; g=(est_a-pm_a)/100 if fav_a else (pm_a-est_a)/100; sgn=1 if fav_a else -1
+    V,B=SH['vb'],SH['refit_blend']
+    return dict(b70=r.get('p_blend70'),vb=round(sg(V['a']*m+V['b']*z+V['c']*max(0.0,g)*sgn),4),rb=round(sg(B['a']*m+B['b']*z),4))
 def age_at(s,d):
     f=F.get(s) or {}
     try: b=dt.date.fromisoformat(f['dob']); return (d-b).days/365.25
@@ -69,13 +87,15 @@ for e in D['events']:
         pm=od[9] if len(od)>9 and od[9] is not None else b.get('mkt')
         if pm is None: continue   # no market yet -> no pick (the blend needs the market)
         fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
+        est_a=b.get('estx',b.get('est')); fl,gap=flag_of(est_a,pm)
         try:
-            r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d))
+            r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d),est_a=est_a)
         except Exception as ex:
             print('score failed',b['a'],b['b'],repr(ex)); continue
         if not r: continue
         v=dict(ev=e['title'],ev_iso=e['iso'],ev_ts=ts,a=b['a'],b=b['b'],sa=b.get('sa'),sb=b.get('sb'),side=r['side'],pick=b[r['side']],conf=r['conf'],
-               p_a=r['p_a'],mkt_a=round(pm,1),guards=r['guards'],model=r['weights'],computed_at=NOW.isoformat(timespec='seconds'),result=None)
+               p_a=r['p_a'],mkt_a=round(pm,1),guards=r['guards'],model=r['weights'],computed_at=NOW.isoformat(timespec='seconds'),result=None,
+               est_a=est_a,flag=fl,flag_gap=gap,z=r.get('z'),shadow=shadow(pm,r.get('z'),est_a,r))
         if ts-NT<=LOCK_H*3600: v.update(frozen_at=v['computed_at'],frozen_how='24h'); nlocked+=1
         P[k]=v; nscored+=1
     for k in [k for k,v in P.items() if v.get('ev_ts')==ts and not v.get('frozen_at') and k not in keys and NT<ts]: P.pop(k)   # bout left the card before lock
@@ -164,7 +184,7 @@ for e in D['events']:
         nn=[a for a in al if a[0]=='news'][:1]; b['alerts']=([a for a in al if a[0]!='news']+nn)[:3]   # at most one headline per bout
         v=P.get(e['iso']+'|'+k)
         if v and v.get('side'):
-            b['pick']=dict(s=v['side'],c=v['conf'],pa=round(100*v['p_a'],1),lock=v.get('frozen_at'),how=v.get('frozen_how'),at=v['computed_at'],g=v['guards'])
+            b['pick']=dict(s=v['side'],c=v['conf'],pa=round(100*v['p_a'],1),lock=v.get('frozen_at'),how=v.get('frozen_how'),at=v['computed_at'],g=v['guards'],f=v.get('flag'))
 live={e['url'] for e in D['events']}
 for u in [u for u in CSd['events'] if u not in live]: CSd['events'].pop(u)
 CSd['moves']={k:v for k,v in CSd['moves'].items() if k[:10]>=(NOW.date()-dt.timedelta(days=3)).isoformat()}

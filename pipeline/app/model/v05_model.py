@@ -1,4 +1,4 @@
-"""v0.5-fit + blend70 pick engine, ported into the GitHub pipeline (no AI step).
+"""v0.5-fit + blend pick engine (pick of record flagb from Nov 30, 2026; blend70 before, logged as p_blend70), ported into the GitHub pipeline (no AI step).
 Same maths as the analyst's backtest/tools/v05fit.py (pick of record = LIVE.json pick_of_record, blend70):
   z    = sum_r w_r (row_a - row_b) + w_age (age_a - age_b) + w_n (log1p n_a - log1p n_b)   (16 stats-proxy rows, 1-10, pre-fight)
   P(a) = logistic(a_market * logit(no-vig market P(a)) + b_ratings * z)                      (blend.json / weight file)
@@ -15,7 +15,9 @@ DRMAP={'Striking offence':'str_off','Striking defence':'str_def','Wrestling offe
 G_NEAR=58; G1_OUT=730; G1_ACTIVE=365; G2_A=365; G2_B=730; G3_FAV=65.0
 LIVE=json.load(open(HERE+'/LIVE.json')); VW=json.load(open(HERE+'/'+LIVE['file'])); W=dict(zip(VW['cols'],VW['w']))
 MODE=LIVE.get('pick_of_record','blend70')
-BL=VW.get(MODE) or json.load(open(HERE+'/blend.json'))['shadows'][MODE]
+B70=json.load(open(HERE+'/blend.json'))['shadows']['blend70']   # previous pick of record, kept as the comparison shadow
+FB=json.load(open(HERE+'/flagb.json')) if MODE=='flagb' else None   # flagb (Nov 30, 2026): blend + stats-model fav-more term, refit weekly by fit_flagb.py
+BL=FB if MODE=='flagb' else (VW.get(MODE) or json.load(open(HERE+'/blend.json'))['shadows'][MODE])
 REF=json.load(open(HERE+'/v05_ref.json')); RW={k:np.array(v) for k,v in REF['rw'].items()}; REACH={k:np.array(v) for k,v in REF['reach'].items()}; RALL=np.array(REF['reach_all'])
 _FE=_DR=None
 def libs():
@@ -42,7 +44,12 @@ def proxy(name,d,div):
     return dict(rows=o,age=v.get('age'),n=n,layoff=v.get('layoff'))
 def lg(p): p=min(max(p,1e-4),1-1e-4); return math.log(p/(1-p))
 def sig(z): return 1/(1+math.exp(-z))
-def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None):
+def flag_term(est_a,p_mkt_a):
+    """max(0,g)*s: g = odds-free stats estimate P(fav) - no-vig P(fav) (fractions), s=+1 if a is the market favourite else -1."""
+    if est_a is None or p_mkt_a is None or p_mkt_a==0.5: return 0.0
+    fa=p_mkt_a>0.5; g=(est_a/100-p_mkt_a) if fa else (p_mkt_a-est_a/100)
+    return max(0.0,g)*(1 if fa else -1)
+def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None):
     """mirror_* = UFCStats names (None = debut); d = fight date; p_mkt_a = no-vig market P(a) or None.
     Returns dict(p_a, side, conf, guards, z) or None when there is nothing to score."""
     div=div_of(wc); P={}
@@ -53,7 +60,8 @@ def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None):
     z=sum(W.get('d_'+r,0.0)*(P['a']['rows'][r]-P['b']['rows'][r]) for r in ROWS)
     if W.get('d_age') and P['a']['age'] and P['b']['age']: z+=W['d_age']*(P['a']['age']-P['b']['age'])
     if W.get('d_logn'): z+=W['d_logn']*(math.log1p(P['a']['n'])-math.log1p(P['b']['n']))
-    pl=sig(BL['a_market']*lg(p_mkt_a if p_mkt_a is not None else 0.5)+BL['b_ratings']*z)
+    m_=lg(p_mkt_a if p_mkt_a is not None else 0.5); p70=sig(B70['a_market']*m_+B70['b_ratings']*z)
+    pl=sig(BL['a_market']*m_+BL['b_ratings']*z+(BL['c_flag']*flag_term(est_a,p_mkt_a) if MODE=='flagb' else 0.0))
     fav=None if p_mkt_a is None or p_mkt_a==0.5 else ('a' if p_mkt_a>0.5 else 'b')
     side='a' if pl>0.5 else 'b' if pl<0.5 else (fav or 'a'); conf=int(round(100*max(pl,1-pl)))
     mp=lambda s:None if p_mkt_a is None else round(100*(p_mkt_a if s=='a' else 1-p_mkt_a),1)
@@ -70,4 +78,4 @@ def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None):
         cap=60 if l2>=G2_B else 70
         if conf>cap: conf=cap; fired.append('G2')
     p_side=pl if side=='a' else 1-pl
-    return dict(side=side,conf=int(round(conf)),p_a=round(pl,4),z=round(z,4),guards=fired,mode=MODE,weights=LIVE['file'],p_model=round(p_side,4))
+    return dict(side=side,conf=int(round(conf)),p_a=round(pl,4),z=round(z,4),guards=fired,mode=MODE,weights=LIVE['file']+(' + '+FB['version'] if FB else ''),p_model=round(p_side,4),p_blend70=round(p70,4))

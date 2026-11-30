@@ -32,11 +32,11 @@ def compact(page=True):
             fights]+([] if page else [f.get('img') or 0,f.get('lk') or 0]))
     cards=[]
     for e in d['events']:
-        def pk(b):   # model pick (picks.py): [side 0/1, conf, locked-at epoch or 0, guards]
+        def pk(b):   # model pick (picks.py): [side 0/1, conf, locked-at epoch or 0, guards, flag side or -1]
             p_=b.get('pick')
             if not p_: return 0
             lk=int(_dt.datetime.fromisoformat(p_['lock']).timestamp()) if p_.get('lock') else 0
-            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or [])]
+            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1)]   # [4] flagged favourite 0/1, -1 none
         bs=[[b['sec'],b['wc'],IX.get(b['sa'],b['a']),IX.get(b['sb'],b['b']),b['ra'],b['rb'],b.get('est'),b.get('mkt'),
              (b['pick']['pa'] if b.get('pick') else None),b.get('mkt_books'),b.get('mkt_src')]+([] if page else [b.get('odds'),pk(b),b.get('alerts') or 0]) for b in e['bouts']]
         cards.append([e['title'],e['date'],e['venue'],e['times'].get('main-card'),e['times'].get('prelims-card'),e['times'].get('early-prelims'),bs,e.get('iso')]+([] if page else [e.get('gone') or 0,e.get('ts') or 0]))

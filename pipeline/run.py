@@ -72,6 +72,7 @@ if MODE=='full':   # weekly refit of the rating weights on past fights (Mondays,
         step('Refit Elo settings','fit_settings.py',fatal=False)   # K, new-fighter boost, decay, finish/split multipliers
         r=step('Refit weights','fit_weights.py','--rebuild',fatal=False)   # weights + rating scale settings (train <2022, test 2022+)
         step('Refit parlay calibration','parlay_calib.py',fatal=False)   # leg blend/penalties on the refreshed stats estimate (incl. age term)
+        step('Refit flagb pick blend','fit_flagb.py',fatal=False)   # pick-of-record coefficients (market, ratings z, stats-model fav-more term); stability + held-out gate
 step('Build data','build_app_data.py')
 step('Model picks','picks.py',fatal=False)   # score / lock / grade picks + late-news flags (no AI step)
 step('Build page','make_html.py')

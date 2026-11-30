@@ -17,8 +17,14 @@
    "file": "v05fit-2026-11-22.json",
    "at": "2026-11-23T03:00:00-06:00",
    "why": "pick_of_record ratings_only -> blend70 (tdizzy)"
+  },
+  {
+   "file": "v05fit-2026-11-22.json",
+   "at": "2026-11-30T14:25:00-06:00",
+   "why": "pick_of_record blend70 -> flagb (tdizzy, t333u): blend + odds-free stats-model favourite-more term (r8 flag_fm.py variant b; 2024+ log loss 0.5823 vs blend70 0.5874)"
   }
  ],
- "pick_of_record": "blend70",
- "pick_of_record_note": "blend70 (LIVE from 2026-11-23 on tdizzy's instruction; he replaced the under-20% odds rule with the fitted market blend): P(a) = logistic(a_m * market logit + b_r * ratings logit), 70% market / 30% v0.5-fit ratings by share of the standardised logit (studies/market-share). ratings_only, blend90, layered and v0.4.4 are logged as shadows."
+ "pick_of_record": "flagb",
+ "pick_of_record_note": "flagb (LIVE from 2026-11-30 on tdizzy's instruction): P(a) = logistic(a_m * market logit + b_r * ratings z + c * max(0, g) * s), g = odds-free stats estimate (gap+age) P(fav) minus no-vig P(fav), s = +1 toward the market favourite. Coefficients in flagb.json (site: pipeline/app/model/flagb.json), fitted 2019-2023, refit weekly (Monday) by pipeline/app/fit_flagb.py with a stability gate. blend70 is logged as the comparison shadow.",
+ "flagb_file": "pipeline/app/model/flagb.json (repo donchakt/ufc-stats)"
 }

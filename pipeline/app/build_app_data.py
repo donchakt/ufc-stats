@@ -374,7 +374,7 @@ for e in events:
                 except Exception:
                     try: return float(f.get('age'))
                     except Exception: return None
-            b['est']=round(100*FO.winp(fa['rating']['ov'],fb['rating']['ov'],_ag(fa),_ag(fb),FIT))
+            _p=FO.winp(fa['rating']['ov'],fb['rating']['ov'],_ag(fa),_ag(fb),FIT); b['est']=round(100*_p); b['estx']=round(100*_p,1)   # estx: unrounded, for the picks flag
         mk=market(b['a'],b['b'])
         if mk:
             b['mkt']=round(100*mk[0]); b['mkt_books']=mk[1]; b['mkt_src']=mk[2]['url']

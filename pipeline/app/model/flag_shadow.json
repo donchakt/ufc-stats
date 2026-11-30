@@ -1,0 +1,15 @@
+{
+ "written": "2026-11-30",
+ "purpose": "SHADOW ONLY (not the pick of record). Variant (b) from /workspace/ufc-exp/r8/flag_fm.py: P(a)=logistic(a*market_logit + b*ratings_z + c*max(0,g)*s), g = stats-model P(fav) - no-vig P(fav), s=+1 if a is the market favourite else -1. refit_blend = same without the c term (fair comparator).",
+ "fitted_on": "2019-01-19..2026-11-21 (2019+, n=2723), ratings z out-of-fold yearly, stats model walk-forward gap+age",
+ "vb": {
+  "a": 1.0601,
+  "b": 0.1349,
+  "c": 2.0781
+ },
+ "refit_blend": {
+  "a": 1.0563,
+  "b": 0.2151
+ },
+ "flag_min_pts": 5
+}
