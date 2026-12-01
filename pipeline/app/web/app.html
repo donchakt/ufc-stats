@@ -14,8 +14,8 @@
 --red:#e21d2b;--red2:#ff4d58;--blue:#2f7bff;--blue2:#6aa2ff;--gold:#f2b23a;--gold2:#ffd27a;--win:#2fd27f;--loss:#ff5a62;
 --disp:"Oswald","Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background-color:#07070a;background:var(--bg);min-height:100%;min-height:100dvh}
-html,body{margin:0;background-color:#07070a;color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+html{background-color:#07070a;background:var(--bg);min-height:100%;min-height:100dvh;overflow-x:hidden}
+html,body{margin:0;background-color:#07070a;color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{background-color:#07070a;background:radial-gradient(1200px 600px at 50% -200px,#3a0a10 0,transparent 60%),var(--bg);min-height:100vh;min-height:100dvh;min-height:-webkit-fill-available}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:var(--blue2)}
@@ -26,13 +26,15 @@ a{color:var(--blue2)}
 .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{color:var(--red2)}.brand .mk{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:6px}
 .asof{font-size:10.5px;color:var(--mu2);text-align:right;line-height:1.25}
-main{max-width:920px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-inset-bottom));background-color:#07070a}
-/* Views stay in the DOM. Never fade a view to opacity 0 — on iOS swipe-back that shows a black frame. */
-.vpane.off{display:none!important}
-.vpane.fwd>.view{animation:vslide .28s ease}
-.vpane.btnback>.view{animation:vslideback .22s ease}
-@keyframes vslide{from{transform:translateX(18px)}to{transform:none}}
-@keyframes vslideback{from{transform:translateX(-16px)}to{transform:none}}
+main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:relative;overflow-x:hidden}
+/* Views stay in the DOM. Hidden panes stay painted (visibility, not display:none) so iOS swipe-back
+   can snapshot the outgoing view and the previous view can appear instantly without a black frame. */
+.vpane{padding:12px 14px calc(110px + env(safe-area-inset-bottom));background-color:#07070a;box-sizing:border-box}
+.vpane.off{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;z-index:0}
+.vpane.on{position:relative;z-index:1;visibility:visible}
+/* Forward slide only on drill-in (fight, parlay, fighter), never on tab roots — a transform on news cards was making the list shake. */
+.vpane.fwd.drill>.view{animation:vslide .22s ease}
+@keyframes vslide{from{transform:translateX(16px)}to{transform:none}}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* nav */
 .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;width:min(560px,calc(100% - 20px));display:flex;background:#16161ccc;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--ln2);border-radius:22px;padding:6px;box-shadow:0 10px 40px #000a}
@@ -254,7 +256,7 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .rpic .av{width:64px;height:64px;flex:none}
 .rgo{margin-left:auto;font-size:12px;font-weight:800;color:var(--gold2)}
 /* news */
-.nw{background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--cc,#555)}.vpane.fwd .nw{animation:vslide .35s ease}
+.nw{background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--cc,#555);contain:layout style}
 .nw .mt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.5px;color:var(--mu)}
 .nw .h{font-weight:700;font-size:15px;margin:8px 0 10px;line-height:1.35}
 .nw .fl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -347,7 +349,7 @@ const ini=n=>String(n).split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join
 const facesR=f=>f&&f.img?!/_R[_.]/.test(f.img.split('|')[0]):true;
 function photo(f,cls,side){const nm=f?(typeof f=='string'?f:f.name):'?';const o=typeof f=='object'&&f;let flip=false;
  if(o&&side){const r=facesR(o);flip=side=='l'?!r:r}
- const im=o&&o.img?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${UB+o.img.split('|')[0]}" data-alt="${FB+o.img.split('|')[0]}?itok=${o.img.split('|')[1]}" onload="this.parentNode.classList.add('ok')" onerror="imgErr(this)">`:'';
+ const im=o&&o.img?`<img alt="" width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${UB+o.img.split('|')[0]}" data-alt="${FB+o.img.split('|')[0]}?itok=${o.img.split('|')[1]}" onload="this.parentNode.classList.add('ok')" onerror="imgErr(this)">`:'';
  return `<div class="ph ${cls}${flip?' fl':''}"><span class="ini">${esc(ini(nm))}</span>${im}</div>`}
 function imgErr(e){if(e.dataset.alt){const a=e.dataset.alt;e.removeAttribute('data-alt');e.src=a}else{e.remove()}}
 function ring(v,size,col,lab,max){max=max||10;const sw=size>70?7:size>48?5:4,r=(size-sw)/2,c=2*Math.PI*r,p=v==null?0:Math.max(0,Math.min(1,v/max));
@@ -577,7 +579,7 @@ function newsDedup(items){const fold=s=>String(s||'').normalize('NFD').replace(/
  const norm=t=>fold(t).replace(/https?:\/\/\S+/g,' ').replace(/[^a-z0-9 +]+/g,' ').replace(/\s+/g,' ').trim();
  const sim=(a,b)=>{const na=norm(a),nb=norm(b);if(!na||!nb)return 0;if(na==nb)return 1;const ta=new Set(na.split(' ')),tb=new Set(nb.split(' '));let n=0;ta.forEach(x=>{if(tb.has(x))n++});return n/(ta.size+tb.size-n||1)};
  const out=[];for(const n of items||[]){const hit=out.find(k=>(canon(k[5])&&canon(k[5])==canon(n[5]))||sim(k[1],n[1])>=0.68);if(hit){if(n[6]&&hit[6]&&!String(hit[6]).split(/,\s*/).includes(n[6]))hit[6]+=', '+n[6];continue}out.push(n.slice())}return out}
-function news(){return '<div class="view">'+newsDedup(D.news).map((n,j)=>`<div class="nw" style="--cc:${catc(n[2])};animation-delay:${Math.min(j,8)*40}ms"><div class="mt"><span class="cat2">${esc(n[2])}</span><span>${esc(n[0])}</span><span>· ${esc(n[3])}</span></div><div class="h">${esc(n[1])}</div><div class="fl">${n[4].map(x=>typeof x=='number'?`<button type="button" class="fchip" data-f="${x}">${photo(F[x],'av')}${esc(F[x].name)} ${CH(F[x])}</button>`:`<span class="fchip x">${esc(x)}</span>`).join('')}<a href="${n[5]}" target="_blank" rel="noopener">${esc(n[6])} ↗</a></div></div>`).join('')+'<div class="foot">Recent headlines from UFC.com, MMA Fighting, MMA Mania, Sherdog and Bloody Elbow that name fighters in the app (refreshed daily). "Reported" and "Rumoured" items are not official.</div>'+footNote()+'</div>'}
+function news(){return '<div class="view">'+newsDedup(D.news).map(n=>`<div class="nw" style="--cc:${catc(n[2])}"><div class="mt"><span class="cat2">${esc(n[2])}</span><span>${esc(n[0])}</span><span>· ${esc(n[3])}</span></div><div class="h">${esc(n[1])}</div><div class="fl">${n[4].map(x=>typeof x=='number'?`<button type="button" class="fchip" data-f="${x}">${photo(F[x],'av')}${esc(F[x].name)} ${CH(F[x])}</button>`:`<span class="fchip x">${esc(x)}</span>`).join('')}<a href="${n[5]}" target="_blank" rel="noopener">${esc(n[6])} ↗</a></div></div>`).join('')+'<div class="foot">Recent headlines from UFC.com, MMA Fighting, MMA Mania, Sherdog and Bloody Elbow that name fighters in the app (refreshed daily). "Reported" and "Rumoured" items are not official.</div>'+footNote()+'</div>'}
 /* search & compare */
 let q='',ca=null,cb=null,qa='',qb='';
 const li=(i,attr)=>`<button type="button" class="li" ${attr}="${i}">${photo(F[i],'av')}<div class="tx"><div class="n">${esc(F[i].name)}</div><div class="sub">${esc([F[i].div,F[i].rec,F[i].rank&&F[i].div&&F[i].rank.replace("Women's ",'W ').endsWith(' · '+F[i].div)?F[i].rank.split(' · ')[0]:F[i].rank].filter(Boolean).join(' · '))}</div></div>${CH(F[i])}</button>`;
@@ -629,14 +631,20 @@ function parseRoute(hs){hs=hs||'';const out={tab:'events',stack:[]};const [path,
 const snap=()=>({tab,stack,openDiv,q,ca,cb,y:scrollY});
 function saveY(){try{history.replaceState(snap(),'',location.hash||routeOf(tab,stack))}catch(e){}}
 function syncURL(){try{history.replaceState(snap(),'',routeOf(tab,stack))}catch(e){}}
-function go(st,t){saveY();if(t)tab=t;stack=st;history.pushState(snap(),'',routeOf(tab,stack));render('fwd')}
+let backFromBtn=false,curPane=null,yT,fwdTimer=0,fwdRaf=0;
+function cancelFwd(){if(fwdTimer){clearTimeout(fwdTimer);fwdTimer=0}if(fwdRaf){cancelAnimationFrame(fwdRaf);fwdRaf=0}}
+function go(st,t){saveY();if(t)tab=t;stack=st;history.pushState(snap(),'',routeOf(tab,stack));
+ const k=viewKey(tab,stack);if(!paneOf(k))makePane(k,viewHTML());
+ cancelFwd();
+ /* Leave the outgoing view on screen for two frames + 50ms so iOS Safari can snapshot it for swipe-back. */
+ const run=()=>{fwdTimer=0;fwdRaf=0;render('fwd')};
+ fwdRaf=requestAnimationFrame(()=>{fwdRaf=requestAnimationFrame(()=>{fwdTimer=setTimeout(run,50)})})}
 function push(v){go([...stack,v])}
 function applyState(s){tab=s.tab||'events';stack=s.stack||[];if(s.openDiv!=null)openDiv=s.openDiv;if(s.q!=null)q=s.q;if('ca' in s)ca=s.ca;if('cb' in s)cb=s.cb}
-let backFromBtn=false,curPane=null,yT;
-addEventListener('popstate',e=>{const s=e.state||(()=>{const r=parseRoute(location.hash);return {tab:r.tab,stack:r.stack}})();applyState(s);const btn=backFromBtn;backFromBtn=false;render('back',s&&s.y!=null?s.y:null,btn)});
+addEventListener('popstate',e=>{cancelFwd();const s=e.state||(()=>{const r=parseRoute(location.hash);return {tab:r.tab,stack:r.stack}})();applyState(s);backFromBtn=false;render('back',s&&s.y!=null?s.y:null)});
 function tabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" data-t="${k}" class="${tab==k?'on':''}" aria-label="${l}"${tab==k?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
  $$('#tabs button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==tab){if(stack.length)history.go(-stack.length);else scrollTo({top:0,behavior:'smooth'})}else go([],t)})}
-$('#back').onclick=()=>{backFromBtn=true;history.back()};
+$('#back').onclick=()=>{cancelFwd();backFromBtn=true;history.back()};
 /* Keep visited views in the DOM and show the previous one immediately on popstate.
    Never wipe #main or fade opacity to 0 on back — that is the iOS swipe black flash. */
 function viewKey(t,st){return (t||'events')+'|'+(st||[]).map(v=>v.join(':')).join('|')}
@@ -650,18 +658,20 @@ function prunePanes(){const keep=new Set([viewKey(tab,[])]);for(let i=1;i<=stack
  const all=[...$('#main').querySelectorAll(':scope > .vpane')];
  all.filter(el=>!keep.has(el.dataset.k)).sort((a,b)=>(+b.dataset.ts||0)-(+a.dataset.ts||0)).slice(8).forEach(el=>{if(el!==curPane)el.remove()});
  if(curPane)curPane.dataset.ts=String(Date.now())}
-function activate(p,mode,y){if(curPane&&curPane!==p){stashY();curPane.classList.remove('on','fwd','btnback');curPane.classList.add('off');curPane.setAttribute('aria-hidden','true');curPane.inert=true}
- p.classList.remove('off','fwd','btnback');p.classList.add('on');if(mode==='fwd')p.classList.add('fwd');if(mode==='btnback')p.classList.add('btnback');
+function activate(p,mode,y){const want=y!=null?y:(mode==='back')?(+p.dataset.y||0):0;
+ if(curPane&&curPane!==p){stashY();curPane.classList.remove('on','fwd','drill');curPane.classList.add('off');curPane.setAttribute('aria-hidden','true');curPane.inert=true}
+ p.classList.remove('off','fwd','drill');p.classList.add('on');
+ if(mode==='fwd'&&stack.length)p.classList.add('fwd','drill');
  p.removeAttribute('aria-hidden');p.inert=false;if(!p.parentNode)$('#main').appendChild(p);curPane=p;
- const top=y!=null?y:(mode==='back'||mode==='btnback')?(+p.dataset.y||0):0;scrollTo({top:top});prunePanes();
- p.addEventListener('animationend',ev=>{if(ev.target===p.querySelector('.view'))p.classList.remove('fwd','btnback')})}
+ scrollTo({top:want});prunePanes();
+ p.addEventListener('animationend',ev=>{if(ev.target===p.querySelector('.view'))p.classList.remove('fwd','drill')})}
 function makePane(k,html){const p=document.createElement('div');p.className='vpane off';p.dataset.k=k;p.setAttribute('aria-hidden','true');p.inert=true;p.innerHTML=html;$('#main').appendChild(p);wire(p);return p}
-function render(mode,y,btn){mode=mode||'in';chrome();const k=viewKey(tab,stack);let p=paneOf(k);const back=mode==='back';const show=back&&btn?'btnback':mode;
- if(back&&p){activate(p,show,p.dataset.y!=null&&p.dataset.y!==''?+p.dataset.y:y);tick();return}
+function render(mode,y){mode=mode||'in';chrome();const k=viewKey(tab,stack);let p=paneOf(k);const back=mode==='back';
+ if(back&&p){activate(p,'back',p.dataset.y!=null&&p.dataset.y!==''?+p.dataset.y:y);tick();return}
  if((mode==='in'||mode==='swap')&&p){p.innerHTML=viewHTML();activate(p,'in',mode==='swap'?0:(y!=null?y:scrollY));wire(p);tick();return}
- if(p){activate(p,mode==='fwd'?'fwd':(back?show:'boot'),(back||mode==='in')?y:0);tick();return}
+ if(p){activate(p,mode==='fwd'?'fwd':(back?'back':'boot'),(back||mode==='in')?y:0);tick();return}
  if(mode==='swap'&&curPane){curPane.remove();curPane=null}
- p=makePane(k,viewHTML());activate(p,mode==='fwd'?'fwd':(back?show:'boot'),back?y:0);tick()}
+ p=makePane(k,viewHTML());activate(p,mode==='fwd'?'fwd':(back?'back':'boot'),back?y:0);tick()}
 function wire(root){root=root||curPane||$('#main');const Q=s=>root.querySelectorAll(s),Q1=s=>root.querySelector(s);
  Q('[data-f]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();push(['f',+e.dataset.f])});
  Q('[data-c]').forEach(e=>e.onclick=()=>push(['e',+e.dataset.c]));
