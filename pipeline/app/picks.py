@@ -1,5 +1,5 @@
 """Model picks, frozen before each fight and graded after it - fully automatic (no AI step), run by run.py after build_app_data.py.
-* Every upcoming bout with a betting market gets a v0.5-fit pick (pick of record = model/LIVE.json mode: flagb from Nov 30, 2026) (model/v05_model.py) on each run.
+* Every upcoming bout with a betting market gets a v0.5-fit pick (pick of record = model/LIVE.json mode: flagb5h TRIAL from Nov 30, 2026; flagb5 is logged as a shadow) (model/v05_model.py) on each run.
 * Freeze: once the card's first fight is <=24h away the pick is locked with a timestamp (frozen_how='24h'). A bout first seen
   inside the 24h window is locked at its first scoring. If a card starts without a locked pick, the last pick computed before the
   start is locked (frozen_how='last-run'). Locked picks never change.
@@ -7,7 +7,7 @@
   that never happened (no result 3+ days after the card) are void and never counted.
 * Track record = only locked picks on cards from START (Dec 5, 2026) on, graded after the fact. Nothing earlier, no backfill.
 * Flag (Nov 30, 2026): market favourite that the odds-free stats estimate backs by >=5 pts more than the no-vig line; computed with the
-  pick, so it refreshes with each odds run and locks with the pick. Shadow-only variant (b) + refit blend logged in 'shadow' (model/flag_shadow.json).
+  pick, so it refreshes with each odds run and locks with the pick. Shadows logged in 'shadow' (model/flag_shadow.json): blend70, variant (b), refit blend, and flagb5 (the pre-trial pick of record).
 * Late-news flags: replacement / withdrawn bouts (diff against card_state.json), reported missed weight / withdrawal headlines
   from the news feeds the pipeline already fetches, and line moves of 8+ points of no-vig implied probability since open.
 Writes picks.json (committed history) + card_state.json, and annotates app-data.json (bout 'pick'/'alerts', event 'gone',
@@ -16,7 +16,7 @@ import os,sys,json,re,math,datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,HERE+'/model')
 PF=HERE+'/picks.json'; CS=HERE+'/card_state.json'; AD=HERE+'/app-data.json'
 START='2026-12-05'; LOCK_H=24; MOVE_PTS=8.0
-BACKTEST='Backtest (held-out fights Jan 2024 - Nov 2026, n=971, not live): model picked 70.2% of winners; the betting favourite won 70.2%.'
+BACKTEST='Backtest (held-out fights Jan 2024 - Nov 2026, n=971, not live): trial model flagb5h picked 70.8% of winners (log loss 0.5784) vs previous flagb5 70.2% (0.5811); the betting favourite won 70.2%.'
 NOW=dt.datetime.fromtimestamp(int(os.environ['PICKS_NOW'])).astimezone() if os.environ.get('PICKS_NOW') else dt.datetime.now().astimezone();   # PICKS_NOW: tests only
 NT=int(NOW.timestamp()); TODAY=NOW.date().isoformat()
 def load(p,d):
@@ -68,13 +68,15 @@ def five_of(e,b):
     return int(h is b)
 def shadow(pm_a,z,est_a,r):
     """Comparison shadows (never the pick of record): b70 = old blend70; rb = plain refit blend (no flag term); vb = flagb formula
-    with the fixed study fit (model/flag_shadow.json). Pick of record = r['p_a'] (LIVE.json mode)."""
-    if not SH or z is None or pm_a in (None,0,100): return dict(b70=r.get('p_blend70'))
-    if est_a is None: return dict(b70=r.get('p_blend70'))
+    with the fixed study fit (model/flag_shadow.json); flagb5 = pre-trial pick of record (no e_hit). Pick of record = r['p_a'] (LIVE.json mode)."""
+    out=dict(b70=r.get('p_blend70'),flagb5=r.get('p_flagb5'),hit_d=r.get('hit_d'))
+    if not SH or z is None or pm_a in (None,0,100): return out
+    if est_a is None: return out
     lg=lambda p:math.log(p/(1-p)); sg=lambda x:1/(1+math.exp(-x)); m=lg(pm_a/100)
     fav_a=pm_a>=50; g=(est_a-pm_a)/100 if fav_a else (pm_a-est_a)/100; sgn=1 if fav_a else -1
     V,B=SH['vb'],SH['refit_blend']
-    return dict(b70=r.get('p_blend70'),vb=round(sg(V['a']*m+V['b']*z+V['c']*max(0.0,g)*sgn),4),rb=round(sg(B['a']*m+B['b']*z),4))
+    out.update(vb=round(sg(V['a']*m+V['b']*z+V['c']*max(0.0,g)*sgn),4),rb=round(sg(B['a']*m+B['b']*z),4))
+    return out
 def age_at(s,d):
     f=F.get(s) or {}
     try: b=dt.date.fromisoformat(f['dob']); return (d-b).days/365.25

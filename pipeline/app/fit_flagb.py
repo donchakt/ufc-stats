@@ -1,6 +1,7 @@
-"""Weekly (Monday) refit of the flagb pick-of-record coefficients (Nov 30, 2026; tdizzy).
-P(a) = logistic(a_market * logit(no-vig P(a)) + b_ratings * z + c_flag * max(0, g) * s + d_five * five * s)
+"""Weekly (Monday) refit of the flagb5 base coefficients (Nov 30, 2026; tdizzy).
+P(a) = logistic(a_market * logit(no-vig P(a)) + b_ratings * z + c_flag * max(0, g) * s + d_five * five * s [+ e_hit * hit_d if the live mode is flagb5h])
   five = 1 for a scheduled 5-round bout (r9, Nov 30, 2026: favourites underperform the line in 5-rounders; fitted, not hand-set).
+  e_hit is the flagb5h TRIAL term (r34, Nov 30, 2026). It is frozen from the 2019-23 fit and is NOT refit here.
   z = v0.5-fit ratings logit, g = odds-free stats estimate P(fav) - no-vig P(fav), s = +1 toward the market favourite.
   The stats estimate never sees odds; this term only compares it with the line afterwards.
 Data: model/flagb_hist.csv (2019 - Nov 21, 2026: walk-forward stats estimate, out-of-fold ratings z, vig-free close; built by
@@ -48,8 +49,10 @@ def main():
     entry=dict(at=now,n_fit=int(tr.sum()),n_window=int(W.sum()),window=f"{w0}..{asof}",candidate=[round(float(v),4) for v in cand],current=cur.round(4).tolist(),
                ll_candidate=round(ll_c,4),ll_current=round(ll_o,4),cd_on_expanding_refits=[[round(c,3),round(d,3)] for c,d in sg],gate=gate,promoted=promote)
     if promote:
+        ver=('flagb5h-' if J.get('e_hit') is not None or str(J.get('version','')).startswith('flagb5h') else 'flagb-')+now[:10]
         J.update(a_market=round(float(cand[0]),4),b_ratings=round(float(cand[1]),4),c_flag=round(float(cand[2]),4),d_five=round(float(cand[3]),4),fitted=now,
-                 fitted_on=f"{min(d)}..{max(d[tr])} (n={int(tr.sum())}; held-out {w0}..{asof} passed the gate)",version='flagb-'+now[:10])
+                 fitted_on=f"{min(d)}..{max(d[tr])} (n={int(tr.sum())}; held-out {w0}..{asof} passed the gate)",version=ver)
+        # e_hit (flagb5h trial) is frozen; do not overwrite it
     J.setdefault('history',[]).append(entry); json.dump(J,open(FJ,'w'),indent=1)
     print(json.dumps(entry)); print('FLAGB_PROMOTED='+('1' if promote else '0'))
 if __name__=='__main__': main()

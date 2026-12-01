@@ -1,11 +1,11 @@
 {
  "mode": "flagb",
- "formula": "P(a)=logistic(a_market*logit(no-vig P(a)) + b_ratings*z + c_flag*max(0,g)*s + d_five*five*s); g=(stats est P(fav)-no-vig P(fav)) as a fraction, s=+1 if a is the market favourite else -1, five=1 for a scheduled 5-round bout. Stats estimate = odds-free gap+age model; it never sees odds, the term compares afterwards.",
+ "formula": "P(a)=logistic(a_market*logit(no-vig P(a)) + b_ratings*z + c_flag*max(0,g)*s + d_five*five*s + e_hit*hit_d); g=(stats est P(fav)-no-vig P(fav)) as a fraction, s=+1 if a is the market favourite else -1, five=1 for a scheduled 5-round bout. hit_d = shrunk clean-hittability_A - hittability_B (KD absorbed per 100 sig. head strikes absorbed; both sides valid at >=80 prior head absorbed, else 0). Stats estimate = odds-free gap+age model; it never sees odds, the term compares afterwards. flagb5h is a TRIAL (tdizzy 2026-11-30): flagb5 coefficients frozen, e_hit fitted on 2019-23 only. flagb5 is logged as a shadow.",
  "a_market": 1.0546,
  "b_ratings": 0.2208,
  "c_flag": 1.7284,
  "fitted_on": "2019-01-01..2023-12-31 (n=1752, model/flagb_hist.csv via fit_flagb.design)",
- "validated": "r9 (/workspace/ufc-exp/r9): 2022-23 val log loss -0.0018 vs flagb refit; forward CV 2021-23 -0.0017; 2024+ once (n=971): 0.5811 vs live flagb 0.5823 (diff -0.0012 [-0.0044,+0.0021]), acc 70.2% vs 70.0%; market 0.5850/70.2%.",
+ "validated": "r34 F_HIT + clean-feature refit (/workspace/ufc-exp/r34): 2022-23 val log loss -0.0021 vs flagb5; 2024+ once (n=971): 0.5784 vs live flagb5 0.5811 (acc 70.75% vs 70.24%, 2.16% picks changed). Market 0.5850/70.2%.",
  "stability": {
   "2019-2021": {
    "coef": [
@@ -48,8 +48,8 @@
    ]
   }
  },
- "fitted": "2026-11-30T14:25:00-06:00",
- "version": "flagb5-2026-11-30",
+ "fitted": "2026-11-30T21:12:15-06:00",
+ "version": "flagb5h-2026-11-30",
  "flag_min_pts": 5,
  "history": [
   {
@@ -63,7 +63,26 @@
     "fitted_on": "2019-01-01..2023-12-31 (n=1752, walk-forward stats est, out-of-fold ratings z)",
     "validated": "2024+ once (n=971): log loss 0.5823 vs blend70 0.5874 (diff -0.0050 [-0.0091,-0.0010]), vs refit blend -0.0012 [-0.0027,+0.0004]; acc 70.0% vs 69.7%. /workspace/ufc-exp/r8/flag_fm.json"
    }
+  },
+  {
+   "at": "2026-11-30T21:12:15-06:00",
+   "why": "r34 (tdizzy pt407u): TRIAL add-on e_hit (clean-hittability differential). flagb5 weights frozen. Backup /workspace/ufc-analyst/app/backups/2026-11-30-before-hitt. flagb5 kept as shadow.",
+   "previous": {
+    "a_market": 1.0546,
+    "b_ratings": 0.2208,
+    "c_flag": 1.7284,
+    "d_five": -0.3276,
+    "e_hit": null,
+    "version": "flagb5-2026-11-30",
+    "fitted_on": "2019-01-01..2023-12-31 (n=1752, model/flagb_hist.csv via fit_flagb.design)",
+    "validated": "r9 (/workspace/ufc-exp/r9): 2022-23 val log loss -0.0018 vs flagb refit; forward CV 2021-23 -0.0017; 2024+ once (n=971): 0.5811 vs live flagb 0.5823 (diff -0.0012 [-0.0044,+0.0021]), acc 70.2% vs 70.0%; market 0.5850/70.2%."
+   }
   }
  ],
- "d_five": -0.3276
+ "d_five": -0.3276,
+ "e_hit": 0.21939,
+ "e_hit_fitted_on": "2019-01-01..2023-12-31 (n=1752, frozen flagb5 logit offset, L2 1e-4; /workspace/ufc-exp/r34/verify_flagb5h.py)",
+ "e_hit_note": "Fitted add-on only; a_market/b_ratings/c_flag/d_five stay at the frozen flagb5 values (also 2019-23). r34 reported e_hit=0.21349 / 2024+ log loss 0.5787; the live term uses 0.21939 / 0.5784 because r34 double-counted two event-title aliases (Noche UFC 2023 and 2025) and leaked those cards' outcomes into the pre-fight feature. The live term is strictly pre-fight (current fight excluded, aliases de-duplicated). 2024+ accuracy 70.75% vs flagb5 70.24%, 2.16% of picks change. CI on dll includes 0; this is a trial.",
+ "trial": true,
+ "trial_started": "2026-11-30T21:12:15-06:00"
 }
