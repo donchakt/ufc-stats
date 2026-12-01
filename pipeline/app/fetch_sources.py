@@ -3,7 +3,8 @@ into app/cache/. Public pages only, ~0.5 s between requests, identifying user ag
 Listing pages (events, rankings) and event pages are always re-downloaded; athlete pages are re-downloaded when older
 than MAX_AGE_H hours (default 20) or with --refresh.  Writes cache/fetch_report.json for the health check.
 Exit code 2 = a critical source (events listing / rankings) failed or looks broken; the cached copy is kept untouched."""
-import re,os,sys,time,glob,json,subprocess
+import re,os,sys,time,glob,json,subprocess,datetime as dt
+import rankings_parse as RK
 C=os.path.dirname(os.path.abspath(__file__))+'/cache/'
 os.makedirs(C+'ath',exist_ok=True)
 REF='--refresh' in sys.argv
@@ -32,21 +33,64 @@ def same_person_name(a,b):
     if ''.join(A)==''.join(B) or ''.join(A)==''.join(reversed(B)) or ''.join(sorted(A))==''.join(sorted(B)): return True
     return False
 def rk_ok(t):
-    cuts=[m.start() for m in re.finditer('<div class="view-content"',t)]; t=t[:cuts[1]] if len(cuts)>1 else t
-    n=len(re.findall(r'views-field-title[^>]*>\s*<a href="(?:https://www\.ufc\.com)?/athlete/',t))
-    if n<150: print('rankings page parsed only',n,'ranked fighters (expected ~190) - keeping the last good copy')
-    return n>=150
+    parsed=RK.parse_rankings(t)
+    ok,reasons=RK.quality_ok(parsed)
+    n=sum(len(p['list']) for p in parsed)
+    if not ok:
+        print('rankings page rejected:','; '.join(reasons),f'(parsed {len(parsed)} divisions, {n} listed fighters) - keeping the last good copy' if os.path.exists(C+'rankings.html') else '')
+    else:
+        print('rankings page ok:',len(parsed),'divisions,',n,'listed fighters, champs:',
+              ', '.join(p['div']+': '+(p['champ'] or '—') for p in parsed if not p['is_p4p']))
+    return ok
 def crit(msg): REP['critical'].append(msg); print('CRITICAL',msg)
-# listing pages: validate before replacing the cached copy
-for url,name,check in (('https://www.ufc.com/events','events.html',lambda t:len(set(re.findall(r'href="/event/([^"#?]+)"',t)))>=3),
-                       ('https://www.ufc.com/rankings','rankings.html',lambda t:t.count('view-grouping-header')>=10 and rk_ok(t))):
-    tmp=C+name+'.new'
-    if get(url,tmp,True):
-        if check(open(tmp).read()): os.replace(tmp,C+name)
-        else: crit(f'{url} downloaded but its layout no longer matches the scraper (selectors broke?) - kept the last good copy'); os.remove(tmp)
-    else: crit(f'{url} could not be downloaded - kept the last good copy')
+# listing pages: validate before replacing the cached copy.
+# Rankings are always re-downloaded on a full run. A bad or failed download is retried, then the
+# last good cache is kept and flagged (never silently served if it is older than STALE_DAYS).
+def fetch_listing(url,name,check,retries=3):
+    tmp=C+name+'.new'; last_err=None
+    for i in range(retries):
+        if get(url,tmp,True):
+            if check(open(tmp).read()):
+                os.replace(tmp,C+name); return True
+            last_err=f'{url} downloaded but its layout no longer matches the scraper (selectors broke?)'
+            os.remove(tmp)
+        else:
+            last_err=f'{url} could not be downloaded'
+        print('retry',i+1,'of',retries,'for',url,flush=True)
+        time.sleep(2+3*i)
+    if os.path.exists(C+name):
+        REP.setdefault('warnings',[]).append(last_err+' - kept the last good copy')
+        print('WARNING',last_err,'- kept the last good copy',flush=True)
+    else:
+        crit((last_err or url+' failed')+' - no cached copy either')
+    return False
+
+fetch_listing('https://www.ufc.com/events','events.html',lambda t:len(set(re.findall(r'href="/event/([^"#?]+)"',t)))>=3)
+rk_fresh=fetch_listing('https://www.ufc.com/rankings','rankings.html',lambda t:t.count('view-grouping-header')>=10 and rk_ok(t),retries=4)
+# record freshness so the build / health check / app can flag a stale cache instead of serving it quietly
+rk_path=C+'rankings.html'
+rk_age=RK.cache_age_days(rk_path)
+rk_meta=dict(fetched_ok=bool(rk_fresh),used_cache=not rk_fresh,age_days=None if rk_age is None else round(rk_age,2),
+             stale=RK.stale_flag(rk_age,rk_fresh),checked=dt.datetime.now().isoformat(timespec='seconds'),
+             source='https://www.ufc.com/rankings',stale_after_days=RK.STALE_DAYS)
+if rk_fresh:
+    rk_meta['fetched_at']=rk_meta['checked']
+elif os.path.exists(rk_path):
+    rk_meta['fetched_at']=dt.datetime.fromtimestamp(os.path.getmtime(rk_path)).isoformat(timespec='seconds')
+    if rk_meta['stale']:
+        msg=f'UFC.com rankings cache is {rk_meta["age_days"]} days old (limit {RK.STALE_DAYS}) - retry failed, serving cached rankings with a stale flag'
+        REP.setdefault('warnings',[]).append(msg); print('WARNING',msg,flush=True)
+    else:
+        msg=f'UFC.com rankings kept from cache ({rk_meta["age_days"]} days old); refresh failed this run'
+        REP.setdefault('warnings',[]).append(msg); print('WARNING',msg,flush=True)
+else:
+    rk_meta['fetched_at']=None
+RK.save_meta(C+'rankings_meta.json',rk_meta)
+REP['rankings']=rk_meta
 if not os.path.exists(C+'events.html') or not os.path.exists(C+'rankings.html'):
     json.dump(REP,open(C+'fetch_report.json','w'),indent=1); sys.exit(2)
+# Do not abort a full run just because rankings are stale: the rest of the app should still update,
+# and the stale flag is shown in the build log, health issue, and the rankings tab.
 t=open(C+'events.html').read()
 slugs=sorted(set(re.findall(r'href="/event/([^"#?]+)"',t)))
 REP['counts']['event_links']=len(slugs)

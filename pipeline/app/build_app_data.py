@@ -10,7 +10,7 @@ Sources (public only):
   - Wikipedia Dana White's Contender Series season pages (fetch_dwcs.py -> cache/dwcs.json) -> DWCS bouts on
     fighter previous-fight lists only. Never used for last6, ufc counts, stats, ratings, picks, or hittability.
 Usage: python3 fetch_sources.py && python3 fetch_dwcs.py && python3 build_app_data.py   (then run make_html.py and refresh the Page)"""
-import csv,re,os,json,glob,html,unicodedata,datetime as dt,collections,news_dedup
+import csv,re,os,json,glob,html,unicodedata,datetime as dt,collections,news_dedup,rankings_parse as RK
 HERE=os.path.dirname(os.path.abspath(__file__)); C=HERE+'/cache/'
 ROOT=UFC_ROOT+''; M=ROOT+'sources/featherweight/ufcstats-mirror/'
 SUP=ROOT+'sources/ufcstats-supplement/event-pages-2026-10.csv'
@@ -65,22 +65,16 @@ def parse_event(path):
 EVS=[parse_event(f) for f in glob.glob(C+'ufc-*.html')]
 EVS=[e for e in EVS if e['when']]
 upcoming=sorted([e for e in EVS if e['when']>NOW-dt.timedelta(hours=12)],key=lambda e:e['when'])
-# ---------------- rankings ----------------
-rk=open(C+'rankings.html').read(); cuts=[m.start() for m in re.finditer('<div class="view-content"',rk)]
-rk=rk[:cuts[1]] if len(cuts)>1 else rk
-RANK={}; RLISTS=[]
-for g in re.split(r'<div class="view-grouping">',rk)[1:]:
-    h=clean(re.search(r'view-grouping-header">(.*?)</div>',g,re.S).group(1))
-    ch=re.search(r'<h5>\s*<a href="(?:https://www\.ufc\.com)?/athlete/([^"]+)"',g)
-    lst=re.findall(r'views-field-title[^>]*>\s*<a href="(?:https://www\.ufc\.com)?/athlete/([^"]+)"',g)
-    rows=re.findall(r'views-field-weight-class-rank">\s*([^<]*?)\s*<',g)
-    nums=[(rows[i].strip() if i<len(rows) and rows[i].strip().isdigit() else str(i+1)) for i in range(len(lst))]   # official numbers (ties share one)
-    if 'Pound-for-Pound' in h:
-        RLISTS.append((h.replace(' Top Rank',''),None,lst,nums)); continue
-    RLISTS.append((h,ch.group(1) if ch else None,lst,nums))
-    if ch: RANK.setdefault(ch.group(1),[]).append((h,'C'))
-    for i,s in enumerate(lst):
-        RANK.setdefault(s,[]).append((h,'#'+nums[i]))
+# ---------------- rankings (official UFC.com /rankings, refreshed every full pipeline run) ----------------
+rk_html=open(C+'rankings.html').read()
+PARSED=RK.parse_rankings(rk_html)
+def _rlists(parsed):
+    return [(p['div'], None if p['is_p4p'] else p['champ'], p['list'], p['nums']) for p in parsed]
+RLISTS=_rlists(PARSED); RANK=RK.rank_map(PARSED)
+_rk_ok,_rk_reasons=RK.quality_ok(PARSED)
+if not _rk_ok: print('RANKINGS QUALITY','; '.join(_rk_reasons))
+for p in PARSED:
+    print('RANK',p['div'],'C='+(p['champ'] or '—'),'n='+str(len(p['list'])))
 # ---------------- athlete pages ----------------
 def athlete(slug):
     p=C+'ath/'+slug+'.html'
@@ -217,6 +211,10 @@ for e in upcoming:
             if s and s not in seen: seen.append(s)
 card_slugs=list(seen)
 ranked=[s for s in dict.fromkeys(sorted(RANK.keys()|set(x for _,c,l,_n in RLISTS for x in ([c] if c else [])+l))) if s not in seen]
+for s in list(ranked):   # also load a known alias if that athlete page actually exists
+    alt=RK.SLUG_ALIAS.get(s)
+    if alt and alt not in seen and alt not in ranked and os.path.exists(C+"ath/"+alt+".html"):
+        ranked.append(alt)
 # active roster (fetch_sources.py -> cache/roster.json): UFCStats name -> UFC.com slug (None = no UFC.com profile found)
 try: ROSTER=json.load(open(C+'roster.json'))
 except Exception: ROSTER={}
@@ -293,8 +291,7 @@ for s in card_slugs+ranked+roster+['@'+n for n in nopage]:
     a['stats']=st
     a['last6']=[[f['date'].isoformat(),f['opp'],f['res'],short_m(f['meth']),f['rd'],f['tm'],short_ev(f['ev'])] for f in allf[:6]]
     if s in RANK:
-        rr=[r for r in RANK[s] if r[0]==a['div'].replace(' Division','')] or RANK[s]
-        a['rank']=('Champion' if rr[0][1]=='C' else rr[0][1])+' · '+rr[0][0]
+        a['rank']=RK.rank_label(RANK[s],a.get('div'))
     a['card']=s in card_slugs
     a['mirror']=mn
     if mn: USED_M.add(mn)
@@ -336,6 +333,24 @@ for e in sorted(EVS,key=lambda e:e['when']):
     if not (NOW-dt.timedelta(days=45)<e['when']<NOW): continue
     rb=[dict(a=b['names'][0],b=b['names'][1],sa=b['slugs'][0],sb=b['slugs'][1],out=b['out'],meth=b['meth']) for b in e['bouts'] if len(b['out'])==2 and any(b['out'])]
     if rb: results.append(dict(iso=e['when'].date().isoformat(),ts=int(e['when'].timestamp()),url=e['url'],title=e['title'],bouts=rb))
+# ---------------- resolve ranking slugs, title-fight champ check, then ratings ----------------
+PARSED,RK_UNRESOLVED,RK_ALIASED=RK.resolve_lists(PARSED,F)
+_title_evs=[dict(iso=e['when'].date().isoformat(),bouts=e['bouts']) for e in EVS if e.get('when') and e['when']<=NOW]
+RK_TITLE=RK.check_titles(PARSED,RK.title_winners(None,_title_evs),F)
+RLISTS=_rlists(PARSED); RANK=RK.rank_map(PARSED)
+for s_,a in F.items():   # re-apply official rank now that aliases and title fallbacks are in
+    if s_ in RANK:
+        a['rank']=RK.rank_label(RANK[s_],a.get('div'))
+    else:
+        a['rank']=None
+if RK_ALIASED:
+    print('RANK ALIAS','; '.join(f'{d}: {a}->{b}' for d,a,b in RK_ALIASED))
+if RK_UNRESOLVED:
+    print('RANK UNRESOLVED','; '.join(f'{d}: {s} ({n})' for d,s,n in RK_UNRESOLVED))
+    for d,s,n in RK_UNRESOLVED:
+        gaps.append((s,f'{n or s}: ranked on UFC.com ({d}) but no matching fighter profile (name/slug mismatch)'))
+if RK_TITLE:
+    print('RANK TITLE','; '.join(RK_TITLE))
 # ---------------- ratings, odds, win probabilities, rankings, news ----------------
 import ratings as RT
 CUT=NOW.date().isoformat()
@@ -408,6 +423,16 @@ for e in events:
             b['mkt']=round(100*mk[0]); b['mkt_books']=mk[1]; b['mkt_src']=mk[2]['url']
             b['odds']=[mk[3]['med'],mk[4]['med'],mk[3]['best'],mk[3]['book'],mk[4]['best'],mk[4]['book'],mk[1],mk[3].get('open'),mk[4].get('open'),round(100*mk[0],1)]
 rankings=[dict(div=h,champ=c,list=l,nums=n_) for h,c,l,n_ in RLISTS]
+_rk_meta=RK.load_meta(C+'rankings_meta.json')
+_rk_warns=list(_rk_meta.get('warnings') or [])+_rk_reasons+RK_TITLE+[f'{d}: no app profile for {s}'+(' ('+n+')' if n else '') for d,s,n in RK_UNRESOLVED]
+_rk_ok2,_=RK.quality_ok(PARSED)
+rank_meta=dict(fetched_at=_rk_meta.get('fetched_at'),checked=_rk_meta.get('checked'),
+    fetched_ok=_rk_meta.get('fetched_ok',True),used_cache=_rk_meta.get('used_cache',False),
+    age_days=_rk_meta.get('age_days'),stale=bool(_rk_meta.get('stale') or (not _rk_ok2)),
+    stale_after_days=RK.STALE_DAYS,source=_rk_meta.get('source') or 'https://www.ufc.com/rankings',
+    warnings=_rk_warns)
+if _rk_warns or rank_meta['stale'] or _rk_meta.get('used_cache'):
+    print('RANK META stale=',rank_meta['stale'],'used_cache=',rank_meta['used_cache'],'warnings=',_rk_warns)
 NAME2SLUG={key(a['name']):s_ for s_,a in F.items()}
 news=[]
 _raw=json.load(open(HERE+'/news.json')) if os.path.exists(HERE+'/news.json') else []
@@ -415,7 +440,7 @@ for d_,h,cat,conf,names,url,src in news_dedup.dedup(_raw):
     news.append(dict(date=d_,h=h,cat=cat,conf=conf,f=[NAME2SLUG.get(key(n)) or n for n in names],url=url,src=src))
 out=dict(asof=NOW.strftime('%b %-d, %Y %-I:%M %p')+' CST',ts=int(NOW.timestamp()),odds_asof=OJ.get('asof'),mirror_end=MIRROR_END.isoformat(),
     sources=['UFC.com (events, rankings, athlete pages)','UFCStats.com (fight history and per-round stats; Greco1899 mirror to '+MIRROR_END.isoformat()+' + public event pages)',"Wikipedia (Dana White's Contender Series fight history, display only)"],
-    events=events,fighters=F,gaps=gaps,rankings=rankings,news=news,fit=FIT,results=results)
+    events=events,fighters=F,gaps=gaps,rankings=rankings,rank_meta=rank_meta,news=news,fit=FIT,results=results)
 json.dump(out,open(HERE+'/app-data.json','w'),default=str,ensure_ascii=False)
 print(len(events),'events',sum(len(e['bouts']) for e in events),'bouts',len(F),'fighters',sum(1 for f in F.values() if f['card']),'card fighters')
 for g in gaps: print('GAP',g)

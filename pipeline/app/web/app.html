@@ -255,6 +255,7 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .rpic{display:flex;align-items:center;gap:12px;padding:0 14px 12px 64px}
 .rpic .av{width:64px;height:64px;flex:none}
 .rgo{margin-left:auto;font-size:12px;font-weight:800;color:var(--gold2)}
+.rknote{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid #f2b23a55;background:#f2b23a14;color:var(--gold2);font-size:12.5px;line-height:1.45;font-weight:600}
 /* news */
 .nw{background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--cc,#555);contain:layout style}
 .nw .mt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.5px;color:var(--mu)}
@@ -569,7 +570,8 @@ function rankings(){const isW=n=>/women|^w /i.test(n||'');
   return `<div class="rlist">${rows.map(([n,x])=>`<details class="rrow${n=='C'?' ch':''}"><summary><span class="num ${n=='C'?'c':''}">${n}</span><span style="min-width:0"><div class="n">${esc(F[x].name)}</div><div class="sub">${esc(F[x].rec||'')}${F[x].rt&&F[x].rt[15]==1?' · <span style="color:#8fe8ff">Prospect</span>':''}</div></span>${CH(F[x])}</summary><div class="rpic">${photo(F[x],'av')}<button type="button" class="rgo" data-f="${x}">View profile ›</button></div></details>`).join('')}</div>`};
  const block=(r,i)=>{const cf=r[1]>=0?F[r[1]]:F[r[2][0]];const label=esc(r[0].replace('Pound-for-Pound','P4P').replace("Women's ","").replace("Men's ",""));
   return `<details class="rdiv"${openDiv==i?' open':''} data-d="${i}"><summary><span class="tg">${r[1]>=0?'C':'#1'}</span><span class="dn">${label}</span><span class="cn">${cf?esc(cf.name):''}</span></summary>${list(r)}</details>`};
- let h='<div class="view">',last=null;
+ const note=(()=>{const i=D.rkinfo||{},w=(i.warnings||[]).filter(Boolean);if(!i.stale&&!w.length)return '';const when=i.fetched_at?String(i.fetched_at).replace('T',' ').slice(0,16)+' CST':'unknown';return i.stale?`<div class="rknote">Official rankings last refreshed ${when} (older than ${i.stale_after_days||8} days). They normally update themselves on the daily refresh from UFC.com.</div>`:(w.length?`<div class="rknote">${w.slice(0,3).map(esc).join(' · ')}</div>`:'')})();
+ let h='<div class="view">'+note,last=null;
  D.rk.forEach((r,i)=>{const sec=isW(r[0])?'Women':'Men';if(sec!=last){h+=`<div class="rsec">${sec}</div>`;last=sec}h+=block(r,i)});
  return h+'<div class="foot" style="margin-top:12px">Official UFC.com rankings, men first, then women (T = tied at that number on UFC.com). Tap a division, then a fighter, to show their picture. Chips = our overall rating out of 10 (gold 8.5+, green 7.5+).</div>'+footNote()+'</div>'}
 /* news */

@@ -151,7 +151,9 @@ def compact(page=True):
         picked.extend(rest[:20-len(picked)])
         picked.sort(reverse=True)
     watch=[[i,tg,sc] for sc,_,i,tg,_ in picked[:20]]
-    out=dict(asof=d['asof'],ts=d.get('ts'),**({} if page else {'oasof':d.get('odds_asof'),'rec':d.get('record'),'watch':watch}),mirror_end=d['mirror_end'],fit=d['fit'],ev=EVN,f=rows,cards=cards,rk=rk,news=news)
+    info=d.get('rank_meta') or {}
+    rkinfo={k:info[k] for k in ('fetched_at','checked','fetched_ok','used_cache','age_days','stale','stale_after_days','warnings') if k in info} or None
+    out=dict(asof=d['asof'],ts=d.get('ts'),**({} if page else {'oasof':d.get('odds_asof'),'rec':d.get('record'),'watch':watch}),mirror_end=d['mirror_end'],fit=d['fit'],ev=EVN,f=rows,cards=cards,rk=rk,rkinfo=rkinfo,news=news)
     return out
 if __name__=='__main__':
     for p in (True,False):

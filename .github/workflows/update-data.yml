@@ -2,6 +2,10 @@ name: Update data
 
 # Keeps https://donchakt.github.io/ufc-stats/ current without anyone touching it.
 #   full = UFCStats fight data + UFC.com events/results/rankings/athletes + news + odds -> rebuild -> publish
+#          Official rankings are always re-downloaded from https://www.ufc.com/rankings on every full run
+#          (daily 11:37 UTC, Saturday 23:37 UTC, Sunday 06:37 UTC, and manual "full" dispatch). Odds-only
+#          runs do not touch rankings. A failed fetch is retried, then flagged if the cache is used or is
+#          older than 8 days; the app rankings tab and the data-health issue show the warning.
 #   odds = BestFightOdds lines only (rebuild + publish only when a line moved)
 # The bot's push triggers the normal GitHub Pages build (pages-build-deployment).
 # Every run also runs a health check and keeps one GitHub issue (label: data-health) listing anything that needs a fix.

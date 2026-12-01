@@ -24,13 +24,6 @@
      "sb": "islam-dulatov",
      "first": null
     },
-    "mario pinto|serghei spivac": {
-     "a": "Serghei Spivac",
-     "b": "Mario Pinto",
-     "sa": "serghei-spivac",
-     "sb": "mario-pinto",
-     "first": null
-    },
     "akbar abdullaev|mairon santos": {
      "a": "Mairon Santos",
      "b": "Akbar Abdullaev",
@@ -109,7 +102,16 @@
      "first": "2026-11-30"
     }
    },
-   "gone": {}
+   "gone": {
+    "mario pinto|serghei spivac": {
+     "a": "Serghei Spivac",
+     "b": "Mario Pinto",
+     "sa": "serghei-spivac",
+     "sb": "mario-pinto",
+     "first": null,
+     "on": "2026-12-01"
+    }
+   }
   },
   "https://www.ufc.com/event/ufc-335": {
    "first": "2026-11-29",

@@ -63,10 +63,18 @@ for s in sorted(near):
 for g in D.get('gaps',[]):
     s,msg=(g[0],g[1]) if isinstance(g,(list,tuple)) else (g,'')
     if s in near and 'debut' in msg: info.append(f'{msg} (UFC debut is expected to have no UFC stats)')
-# rankings
+# rankings (must refresh from UFC.com on every full run; stale or failed fetches are flagged, not silent)
+rkmeta=D.get('rank_meta') or (fr.get('rankings') or {})
+if rkmeta.get('stale') or (rkmeta.get('age_days') is not None and rkmeta['age_days']>rkmeta.get('stale_after_days',8)):
+    S['Rankings'].append(f"Official UFC.com rankings are stale: last successful fetch {rkmeta.get('fetched_at') or 'unknown'} ({rkmeta.get('age_days')} days old, limit {rkmeta.get('stale_after_days',8)}). The daily Update data workflow should have refreshed them.")
+elif rkmeta.get('used_cache') or rkmeta.get('fetched_ok') is False:
+    S['Rankings'].append(f"UFC.com rankings refresh failed this run and the cached copy was used (fetched {rkmeta.get('fetched_at') or 'unknown'}, {rkmeta.get('age_days')} days old). They will be retried on the next full run.")
+for w in rkmeta.get('warnings') or []:
+    if w not in (S['Rankings'] or []) and 'kept from cache' not in w:
+        S['Rankings'].append(w)
 for r in D.get('rankings',[]):
     if 'Pound' in r['div']: continue
-    if not r.get('champ'): info.append(f"{r['div']}: no champion listed (vacant?)")
+    if not r.get('champ'): S['Rankings'].append(f"{r['div']}: no champion listed (parse miss or vacant title)")
     if len(r.get('list',[]))<15: S['Rankings'].append(f"{r['div']}: only {len(r.get('list',[]))} ranked fighters parsed (expected 15)")
 if len(D.get('rankings',[]))<10: S['Rankings'].append(f"only {len(D.get('rankings',[]))} ranking divisions parsed")
 n=sum(len(v) for v in S.values())
