@@ -438,9 +438,12 @@ news=[]
 _raw=json.load(open(HERE+'/news.json')) if os.path.exists(HERE+'/news.json') else []
 for d_,h,cat,conf,names,url,src in news_dedup.dedup(_raw):
     news.append(dict(date=d_,h=h,cat=cat,conf=conf,f=[NAME2SLUG.get(key(n)) or n for n in names],url=url,src=src))
+# Display-only hittability matchup (same pre-fight hit_shrunk values as flagb5h). Does not change picks or the stats estimate.
+import hit_matchup as HM
+hit_meta=HM.annotate(events,F,ROSTER,CUT)
 out=dict(asof=NOW.strftime('%b %-d, %Y %-I:%M %p')+' CST',ts=int(NOW.timestamp()),odds_asof=OJ.get('asof'),mirror_end=MIRROR_END.isoformat(),
     sources=['UFC.com (events, rankings, athlete pages)','UFCStats.com (fight history and per-round stats; Greco1899 mirror to '+MIRROR_END.isoformat()+' + public event pages)',"Wikipedia (Dana White's Contender Series fight history, display only)"],
-    events=events,fighters=F,gaps=gaps,rankings=rankings,rank_meta=rank_meta,news=news,fit=FIT,results=results)
+    events=events,fighters=F,gaps=gaps,rankings=rankings,rank_meta=rank_meta,hit=hit_meta,news=news,fit=FIT,results=results)
 json.dump(out,open(HERE+'/app-data.json','w'),default=str,ensure_ascii=False)
 print(len(events),'events',sum(len(e['bouts']) for e in events),'bouts',len(F),'fighters',sum(1 for f in F.values() if f['card']),'card fighters')
 for g in gaps: print('GAP',g)

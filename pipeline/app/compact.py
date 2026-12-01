@@ -51,8 +51,18 @@ def compact(page=True):
             if not p_: return 0
             lk=int(_dt.datetime.fromisoformat(p_['lock']).timestamp()) if p_.get('lock') else 0
             return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1)]   # [4] flagged favourite 0/1, -1 none
+        def hitpack(b):
+            """[a, b, pool_of, p_solid, p_hittable, p95] for the fight-detail hittability card. 0 if missing."""
+            h=b.get('hit')
+            if not h: return 0
+            def side(s):
+                x=h.get(s) or {}
+                if not x.get('valid'):
+                    return [None,0,x.get('head') or 0,0]
+                return [x.get('hit'),x.get('label') or 0,x.get('head') or 0,1]
+            return [side('a'),side('b'),h.get('pool_of') or 0,h.get('p_solid'),h.get('p_hittable'),h.get('p95')]
         bs=[[b['sec'],b['wc'],IX.get(b['sa'],b['a']),IX.get(b['sb'],b['b']),b['ra'],b['rb'],b.get('est'),b.get('mkt'),
-             (b['pick']['pa'] if b.get('pick') else None),b.get('mkt_books'),b.get('mkt_src')]+([] if page else [b.get('odds'),pk(b),b.get('alerts') or 0]) for b in e['bouts']]
+             (b['pick']['pa'] if b.get('pick') else None),b.get('mkt_books'),b.get('mkt_src')]+([] if page else [b.get('odds'),pk(b),b.get('alerts') or 0,hitpack(b)]) for b in e['bouts']]
         cards.append([e['title'],e['date'],e['venue'],e['times'].get('main-card'),e['times'].get('prelims-card'),e['times'].get('early-prelims'),bs,e.get('iso')]+([] if page else [e.get('gone') or 0,e.get('ts') or 0]))
     rk=[]
     for r in d['rankings']:
@@ -153,7 +163,9 @@ def compact(page=True):
     watch=[[i,tg,sc] for sc,_,i,tg,_ in picked[:20]]
     info=d.get('rank_meta') or {}
     rkinfo={k:info[k] for k in ('fetched_at','checked','fetched_ok','used_cache','age_days','stale','stale_after_days','warnings') if k in info} or None
-    out=dict(asof=d['asof'],ts=d.get('ts'),**({} if page else {'oasof':d.get('odds_asof'),'rec':d.get('record'),'watch':watch}),mirror_end=d['mirror_end'],fit=d['fit'],ev=EVN,f=rows,cards=cards,rk=rk,rkinfo=rkinfo,news=news)
+    hm=d.get('hit') or {}
+    hit=None if page else dict(min_head=hm.get('min_head'),asof=hm.get('asof')) if hm else None
+    out=dict(asof=d['asof'],ts=d.get('ts'),**({} if page else {'oasof':d.get('odds_asof'),'rec':d.get('record'),'watch':watch}),mirror_end=d['mirror_end'],fit=d['fit'],ev=EVN,f=rows,cards=cards,rk=rk,rkinfo=rkinfo,news=news,**({} if not hit else {'hit':hit}))
     return out
 if __name__=='__main__':
     for p in (True,False):
