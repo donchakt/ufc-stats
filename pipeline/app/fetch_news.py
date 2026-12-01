@@ -3,6 +3,7 @@ Keeps headlines from the last NEWS_DAYS days that name a fighter in the app (car
 keywords, and merges hand-curated items from news_manual.json (kept NEWS_DAYS days). Headlines + links only; nothing rehosted.
 Writes cache/news_report.json (feed status) for the health check. Never fails the run: on total failure the old news.json stays."""
 import re,os,json,html,time,subprocess,datetime as dt,email.utils,unicodedata
+import news_dedup
 HERE=os.path.dirname(os.path.abspath(__file__)); C=HERE+'/cache/'; os.makedirs(C+'news',exist_ok=True)
 UA='Mozilla/5.0 (compatible; ufc-stats-fan-app/1.0; +https://github.com/donchakt/ufc-stats)'
 FEEDS=[('UFC.com','https://www.ufc.com/rss/news'),('MMA Fighting','https://www.mmafighting.com/rss/current.xml'),
@@ -50,7 +51,9 @@ man=json.load(open(HERE+'/news_manual.json')) if os.path.exists(HERE+'/news_manu
 man=[m for m in man if (TODAY-dt.date.fromisoformat(m[0])).days<=DAYS and m[5] not in seen]
 auto=[x for c,x in out if c][:30]; auto+= [x for c,x in out if not c][:max(0,40-len(auto))]
 news=sorted(man+auto,key=lambda x:x[0],reverse=True)
-rep['_kept']=len(news); rep['_auto']=len(auto); rep['_manual']=len(man)
+before=len(news)
+news=news_dedup.dedup(news)
+rep['_kept']=len(news); rep['_auto']=len(auto); rep['_manual']=len(man); rep['_dedup_removed']=before-len(news)
 json.dump(rep,open(C+'news_report.json','w'),indent=1)
 if news: json.dump(news,open(HERE+'/news.json','w'),ensure_ascii=False,indent=0)
 print('news',rep)

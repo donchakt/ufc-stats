@@ -10,7 +10,7 @@ Sources (public only):
   - Wikipedia Dana White's Contender Series season pages (fetch_dwcs.py -> cache/dwcs.json) -> DWCS bouts on
     fighter previous-fight lists only. Never used for last6, ufc counts, stats, ratings, picks, or hittability.
 Usage: python3 fetch_sources.py && python3 fetch_dwcs.py && python3 build_app_data.py   (then run make_html.py and refresh the Page)"""
-import csv,re,os,json,glob,html,unicodedata,datetime as dt,collections
+import csv,re,os,json,glob,html,unicodedata,datetime as dt,collections,news_dedup
 HERE=os.path.dirname(os.path.abspath(__file__)); C=HERE+'/cache/'
 ROOT=UFC_ROOT+''; M=ROOT+'sources/featherweight/ufcstats-mirror/'
 SUP=ROOT+'sources/ufcstats-supplement/event-pages-2026-10.csv'
@@ -410,7 +410,8 @@ for e in events:
 rankings=[dict(div=h,champ=c,list=l,nums=n_) for h,c,l,n_ in RLISTS]
 NAME2SLUG={key(a['name']):s_ for s_,a in F.items()}
 news=[]
-for d_,h,cat,conf,names,url,src in json.load(open(HERE+'/news.json')):
+_raw=json.load(open(HERE+'/news.json')) if os.path.exists(HERE+'/news.json') else []
+for d_,h,cat,conf,names,url,src in news_dedup.dedup(_raw):
     news.append(dict(date=d_,h=h,cat=cat,conf=conf,f=[NAME2SLUG.get(key(n)) or n for n in names],url=url,src=src))
 out=dict(asof=NOW.strftime('%b %-d, %Y %-I:%M %p')+' CST',ts=int(NOW.timestamp()),odds_asof=OJ.get('asof'),mirror_end=MIRROR_END.isoformat(),
     sources=['UFC.com (events, rankings, athlete pages)','UFCStats.com (fight history and per-round stats; Greco1899 mirror to '+MIRROR_END.isoformat()+' + public event pages)',"Wikipedia (Dana White's Contender Series fight history, display only)"],

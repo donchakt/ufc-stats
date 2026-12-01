@@ -60,14 +60,36 @@ def compact(page=True):
         keep=[(IX[x],nums[i] if i<len(nums) else str(i+1)) for i,x in enumerate(r['list']) if x in IX]
         rk.append([r['div'],IX.get(r['champ'],-1) if r['champ'] else -1,[k for k,_ in keep],[int(n) if str(n).isdigit() else n for _,n in keep]])
     news=[[n['date'],n['h'],n['cat'],n['conf'],[IX.get(x,x) for x in n['f']],n['url'],n['src']] for n in d['news']]
-    # Fighters to watch: active fighters (last fight within 2 years) on a hot run, from their own fight lists.
-    # score = win streak + finish streak + 1 per currently ranked opponent beaten in the streak; halved if idle over a year.
+    # Fighters to watch (20): rising title-shot contenders, never current or interim champions.
+    # Chosen automatically each week from official rankings + recent form, win streaks, quality wins
+    # and an upward form trend in each fighter's own last-6 list. Display only; not a model input.
     T=_dt.date.today(); watch=[]
+    champ=set()
+    for r in d.get('rankings') or []:
+        if r.get('champ'): champ.add(r['champ'])
+    def is_champ(s_,f):
+        rk=str(f.get('rank') or '')
+        if s_ in champ: return True
+        return bool(_re.search(r'\b((interim\s+)?champion)\b', rk, _re.I))
+    def rank_n(f):
+        rk=str(f.get('rank') or '')
+        if is_champ('',f): return None
+        m=_re.search(r'#(\d+)', rk)
+        return int(m.group(1)) if m else None
+    # upcoming-card bonus
+    on_card=set()
+    for e in d.get('events') or []:
+        for b in e.get('bouts') or []:
+            for k in ('sa','sb'):
+                if b.get(k): on_card.add(b[k])
+    by_div={}
     for s_ in slugs:
-        f=F[s_]; L=[x for x in f.get('last6',[]) if x[2]!='NC']
+        f=F[s_]
+        if is_champ(s_,f): continue
+        L=[x for x in f.get('last6',[]) if x[2]!='NC']
         if not L or not f.get('rating'): continue
         days=(T-_dt.date.fromisoformat(L[0][0])).days
-        if days>730: continue
+        if days>547: continue   # idle 18+ months: not a current riser
         ws=0; fin=0; ko=0; q=0; fin_on=ko_on=True
         for x in L:
             if x[2]!='W': break
@@ -78,13 +100,57 @@ def compact(page=True):
             else: ko_on=False
             o_=oix(x[1])
             if o_!='' and F[slugs[o_]].get('rank'): q+=1
-        if not (ws>=3 or fin>=3 or (q>=1 and fin>=2)): continue
-        sc=(ws+fin+q)*(0.5 if days>365 else 1)
+        last3=L[:3]; prev3=L[3:6]
+        w3=sum(1 for x in last3 if x[2]=='W')
+        p3=sum(1 for x in prev3 if x[2]=='W')
+        trend=w3-(p3 if prev3 else 1)   # recent form vs earlier form
+        rn=rank_n(f)
+        last_w=L[0][2]=='W'
+        # must look like a title-path or fast-rising fighter
+        rising_unranked=(rn is None and ws>=3 and days<=365)
+        in_mix=(rn is not None and (ws>=2 or w3>=2 or (last_w and rn<=8)))
+        if not (rising_unranked or in_mix): continue
+        sc=0.0
+        sc+=1.2*min(ws,6)
+        sc+=0.8*fin
+        sc+=1.5*q
+        sc+=2.0 if w3==3 else (0.8 if w3==2 else 0)
+        sc+=1.2*trend
+        sc+=0.5 if last_w else -2.0
+        if rn==1: sc+=7
+        elif rn in (2,3): sc+=6
+        elif rn in (4,5): sc+=5
+        elif rn is not None and rn<=8: sc+=3.5
+        elif rn is not None: sc+=2
+        elif rising_unranked: sc+=2.5
+        if s_ in on_card: sc+=1
+        if days>365: sc*=0.5
+        elif days>270: sc*=0.75
         allw=ws==len(L) and len(L)>=6
-        tag=f'{ko} KOs in a row' if ko>=3 else f'{fin} finishes in a row' if fin>=3 else f"{ws}{'+' if allw else ''}W streak"
-        if q and ko<3 and fin<3: tag+=f' · {q} ranked'
-        watch.append((round(sc,1),-days,IX[s_],tag))
-    watch=[[i,t,sc] for sc,_,i,t in sorted(watch,reverse=True)[:10]]
+        tag=(f'{ko} KOs in a row' if ko>=3 else f'{fin} finishes in a row' if fin>=3
+             else f"{ws}{'+' if allw else ''}W streak" if ws>=3
+             else (f'#{rn}' if rn else 'Rising'))
+        if rn and ws>=3: tag=f'#{rn} · {tag}' if not tag.startswith('#') else tag
+        elif rn and ws<3: tag=f'#{rn}'+(f' · {w3}/3' if w3 else '')
+        if q and 'ranked' not in tag and ko<3 and fin<3 and ws>=3: tag+=f' · {q} ranked'
+        div=(f.get('div') or 'Unknown').replace(' Division','')
+        by_div.setdefault(div,[]).append((round(sc,2),-days,IX[s_],tag,div))
+    # soft cap of 3 per division so the strip is not one weight class, then top 20
+    picked=[]
+    for _div,drows in by_div.items():
+        drows.sort(reverse=True)
+        picked.extend(drows[:3])
+    picked.sort(reverse=True)
+    if len(picked)<20:
+        rest=[]
+        have={i for _,_,i,_,_ in picked}
+        for drows in by_div.values():
+            for row in drows:
+                if row[2] not in have: rest.append(row)
+        rest.sort(reverse=True)
+        picked.extend(rest[:20-len(picked)])
+        picked.sort(reverse=True)
+    watch=[[i,tg,sc] for sc,_,i,tg,_ in picked[:20]]
     out=dict(asof=d['asof'],ts=d.get('ts'),**({} if page else {'oasof':d.get('odds_asof'),'rec':d.get('record'),'watch':watch}),mirror_end=d['mirror_end'],fit=d['fit'],ev=EVN,f=rows,cards=cards,rk=rk,news=news)
     return out
 if __name__=='__main__':
