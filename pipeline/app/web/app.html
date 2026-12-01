@@ -12,7 +12,8 @@
 <style>
 :root{--bg:#07070a;--bg2:#0d0d12;--p1:#131319;--p2:#1a1a22;--p3:#24242e;--ln:#ffffff14;--ln2:#ffffff22;--tx:#f5f5f7;--mu:#a7a7b4;--mu2:#7a7a88;
 --red:#e21d2b;--red2:#ff4d58;--blue:#2f7bff;--blue2:#6aa2ff;--gold:#f2b23a;--gold2:#ffd27a;--win:#2fd27f;--loss:#ff5a62;
---disp:"Oswald","Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+--disp:"Oswald","Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--tabs-gap:10px;--tabs-h:64px;--page-end:calc(var(--tabs-gap) + var(--tabs-h) + 6px + env(safe-area-inset-bottom, 0px))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background-color:#07070a;background:var(--bg);min-height:100%;min-height:100dvh;overflow-x:hidden}
 html,body{margin:0;background-color:#07070a;color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
@@ -26,18 +27,18 @@ a{color:var(--blue2)}
 .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{color:var(--red2)}.brand .mk{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:6px}
 .asof{font-size:10.5px;color:var(--mu2);text-align:right;line-height:1.25}
-main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:relative;overflow-x:clip}
+main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:relative;overflow-x:clip;overflow-y:clip}
 /* Views stay in the DOM. Hidden panes stay painted (visibility, not display:none) so iOS swipe-back
    can snapshot the outgoing view and the previous view can appear instantly without a black frame. */
-.vpane{padding:12px 14px calc(110px + env(safe-area-inset-bottom));background-color:#07070a;box-sizing:border-box}
-.vpane.off{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;z-index:0}
+.vpane{padding:12px 14px var(--page-end);background-color:#07070a;box-sizing:border-box}
+.vpane.off{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;overflow:clip;visibility:hidden;pointer-events:none;z-index:0}
 .vpane.on{position:relative;z-index:1;visibility:visible}
 /* Forward slide only on drill-in (fight, parlay, fighter), never on tab roots — a transform on news cards was making the list shake. */
 .vpane.fwd.drill>.view{animation:vslide .22s ease}
 @keyframes vslide{from{transform:translateX(16px)}to{transform:none}}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* nav */
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;width:min(560px,calc(100% - 20px));display:flex;background:#16161ccc;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--ln2);border-radius:22px;padding:6px;box-shadow:0 10px 40px #000a}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabs-gap) + env(safe-area-inset-bottom, 0px));z-index:30;width:min(560px,calc(100% - 20px));display:flex;background:#16161ccc;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--ln2);border-radius:22px;padding:6px;box-shadow:0 10px 40px #000a}
 .tabs button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border-radius:16px;color:var(--mu2);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
 .tabs svg{width:23px;height:23px;transition:transform .25s}
 .tabs button.on{color:#fff;background:linear-gradient(180deg,#e21d2b33,#e21d2b14)}.tabs button.on svg{transform:translateY(-1px) scale(1.06);color:var(--red2)}
@@ -232,7 +233,7 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .hitc .hb{padding:0 16px;overflow:hidden;overflow:clip}.hitc .mb2 .h{overflow:hidden;overflow:clip}
 .hitc .ed{padding:8px 16px 2px;font-size:11.5px;font-weight:700;color:var(--gold2)}
 .hitc .ex{padding:4px 16px 12px;font-size:11px;color:var(--mu2);line-height:1.45}
-.fnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:0 0 14px}.fnav button{font:inherit;color:#fff;background:linear-gradient(180deg,#22222b,#15151b);border:1px solid var(--ln2);border-radius:14px;padding:9px 12px;cursor:pointer;text-align:left;min-width:0}.fnav button.nx{text-align:right}.fnav button b{display:block;font-family:var(--disp);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}.fnav button small{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fnav button:disabled{opacity:.35;cursor:default}.fnav button:disabled b{color:var(--mu)}.fnav .pos{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mu);text-transform:uppercase;text-align:center;line-height:1.3}
+.fnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:0 0 14px}.fnav.b{margin-bottom:0}.fnav button{font:inherit;color:#fff;background:linear-gradient(180deg,#22222b,#15151b);border:1px solid var(--ln2);border-radius:14px;padding:9px 12px;cursor:pointer;text-align:left;min-width:0}.fnav button.nx{text-align:right}.fnav button b{display:block;font-family:var(--disp);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}.fnav button small{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fnav button:disabled{opacity:.35;cursor:default}.fnav button:disabled b{color:var(--mu)}.fnav .pos{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mu);text-transform:uppercase;text-align:center;line-height:1.3}
 .mrow .lb em small.df{display:block;letter-spacing:.02em;text-transform:none;color:var(--gold2);font-weight:700;font-size:10.5px}
 .rt-blk{display:flex;align-items:center;gap:16px;padding:16px}
 .parts3{display:flex;gap:10px;flex:1;justify-content:space-around}
