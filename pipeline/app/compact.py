@@ -20,11 +20,25 @@ def compact(page=True):
         for nm_ in (F[s_]['name'],F[s_].get('mirror')):
             if nm_: NM.setdefault(nrm(nm_),IX[s_])
     def oix(n): return NM.get(nrm(n),'')
+    # Register UFC event names first so adding DWCS labels does not reshuffle existing indices.
+    for s_ in slugs:
+        for x in (F[s_].get('last6') or []):
+            ev(x[6])
+    def disp_fights(f,keep):
+        """UFC last6 plus DWCS bouts for the profile list. Watch / badges still use last6 only."""
+        rows=[]
+        for x in (f.get('last6') or [])[:keep]:
+            rows.append((x[0],x,''))
+        for x in (f.get('dwcs') or []):
+            rows.append((x[0],x,'DWCS'))
+        rows.sort(key=lambda r:r[0],reverse=True)
+        # Always keep every DWCS bout (tagged), even if it's older than the last 6 UFC fights.
+        return rows
     rows=[]
     for s in slugs:
         f=F[s]; st=f.get('stats') or {}; r=f.get('rating')
         keep=6 if (f['card'] or not page) else 3
-        fights=';'.join('|'.join(str(v) for v in [x[0],x[1],x[2],x[3],x[4],x[5],ev(x[6])]+([] if page else [oix(x[1])])) for x in f['last6'][:keep])
+        fights=';'.join('|'.join(str(v) for v in [x[0],x[1],x[2],x[3],x[4],x[5],ev(x[6])]+([] if page else [oix(x[1])])+([org] if org else [])) for _,x,org in disp_fights(f,keep))
         rows.append([s,f['name'],f.get('nick') or 0,f['div'].replace(' Division','').replace("Women's ","W ") or 0,f.get('rec') or 0,
             f.get('stance') or 0,num(f.get('ht')) or 0,num(f.get('reach')) or 0,f.get('dob') or f.get('age') or 0,f.get('rank') or 0,f['ufc'],
             [num(st.get(k)) for k in SK] if st else 0,[f.get('ko'),f.get('sub'),f.get('dec'),f.get('r1')] if f.get('ko') is not None else 0,

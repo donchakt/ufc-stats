@@ -1,5 +1,6 @@
 # UFC Stats app
 - `fetch_sources.py` – pulls public UFC.com pages (events, upcoming/completed event pages, rankings, athlete pages) into `cache/` (`--refresh` to re-download).
+- `fetch_dwcs.py` – pulls public Wikipedia Dana White's Contender Series season pages (2017 onward, plus Brazil) into `cache/dwcs.json`. Display only: previous-fight lists in the app, never model features.
 - `build_app_data.py` – builds `app-data.json` (all upcoming-card fighters + current UFC.com top-15/champions) from the cache + UFCStats mirror + supplement.
 - `compact.py` – tuple-packs the data; `make_html.py` – writes the offline single-file app `ufc-stats-app.html` (all 225 fighters).
 - Page (canvas) = card fighters only (90) for size; its source is saved as `page-source.canvas.tsx`. Weekly refresh: fetch --refresh -> build -> make_html -> rewrite the Page data arrays (EV/FD/CARDS) from `compact.compact(True)`.

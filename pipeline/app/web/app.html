@@ -46,6 +46,9 @@ main{max-width:920px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-
 .b-belt{color:#1a1204;background:linear-gradient(135deg,#ffe08a,#f2b23a 45%,#b07a12);box-shadow:0 0 18px #f2b23a55}
 .b-rank{color:var(--gold2);background:#f2b23a1f;border:1px solid #f2b23a55}
 .b-pro{color:#8fe8ff;background:#22c5ff1c;border:1px solid #22c5ff55}.b-small{color:var(--mu);background:#ffffff0d;border:1px solid var(--ln2)}
+.b-dwcs{color:#1a1204;background:linear-gradient(135deg,#ffe08a,#f2b23a 70%);border:1px solid #f2b23a99;font-size:10px;padding:2px 7px;letter-spacing:.08em;vertical-align:1px}
+.fight.dwcs{background:#f2b23a0c;box-shadow:inset 3px 0 0 #f2b23a}
+.form6 i.dwcs{box-shadow:inset 0 0 0 1.5px #f2b23a}
 /* photos */
 .ph{position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#ffffff18,#ffffff05 70%);flex:none}
 .ph .ini{font-family:var(--disp);font-weight:700;color:#ffffffcc;letter-spacing:.03em}
@@ -327,7 +330,7 @@ const CM=i=>Math.round(i*2.54);
 function physChips(f){const c=(l,v,x)=>`<span class="pchip"><small>${l}</small><b>${v}</b>${x?`<em>${x}</em>`:''}</span>`;
  return `<div class="pchips">${c('Age',f.age!=null?f.age:'—')}${c('Height',f.ht?ft(f.ht):'—',f.ht?CM(f.ht)+' cm':'')}${c('Reach',f.reach?f.reach+'"':'—',f.reach?CM(f.reach)+' cm':'')}${f.stance?c('Stance',esc(f.stance)):''}</div>`}
 const F_OK=i=>i>=0&&i<D.f.length;const F=D.f.map(r=>({slug:r[0],name:r[1],nick:r[2]||null,div:r[3]||null,rec:r[4]||null,stance:r[5]||null,ht:r[6]||null,reach:r[7]||null,dob:typeof r[8]=='string'?r[8]:null,age:typeof r[8]=='string'?AGE(r[8]):(r[8]||null),rank:r[9]||null,ufc:r[10],st:r[11]||null,w:r[12]||null,rt:r[13]||null,sub:r[13]&&r[13][16]?r[13][16].map((a,i)=>a.map((v,j)=>[SUBL[i][j],v])):null,img:r[15]||null,lk:r[16]||null,
- fights:r[14]?r[14].split(';').map(s=>{const x=s.split('|');return {d:x[0],o:x[1],r:x[2],m:x[3],rd:+x[4],t:x[5],e:D.ev[+x[6]],oi:x[7]!=null&&x[7]!==''&&F_OK(+x[7])?+x[7]:null}}):[]}));
+ fights:r[14]?r[14].split(';').map(s=>{const x=s.split('|');return {d:x[0],o:x[1],r:x[2],m:x[3],rd:+x[4],t:x[5],e:D.ev[+x[6]],oi:x[7]!=null&&x[7]!==''&&x[7]!=='DWCS'&&F_OK(+x[7])?+x[7]:null,dwcs:x[7]==='DWCS'||x[8]==='DWCS'}}):[]}));
 const BY={};F.forEach((f,i)=>{BY[f.slug]=i});
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -583,7 +586,7 @@ function pleg(ci,bi,s,any){const c=D.cards[ci],b=c[6][bi];if(!b||typeof b[2]!='n
  const pS=b[6]!=null?(s?100-b[6]:b[6])/100:null;const mk=o&&o[9]!=null?o[9]:b[7];const pM=mk!=null?(s?100-mk:mk)/100:null;
  if(pS==null&&pM==null)return null;const agree=pS!=null&&pM!=null&&pS>.5&&pM>.5;if(!any&&!agree)return null;
  const bl=pS!=null&&pM!=null?P.w_model*pS+(1-P.w_model)*pM:(pS!=null?pS:pM);const gap=pS!=null&&pM!=null?Math.abs(pS-pM):0;
- const ev=new Date(c[7]+'T12:00:00');const lay=f=>f.fights&&f.fights[0]?Math.round((ev-new Date(f.fights[0].d+'T12:00:00'))/864e5):null;
+ const ev=new Date(c[7]+'T12:00:00');const ufcF=f=>(f.fights||[]).filter(x=>!x.dwcs);const lay=f=>{const L=ufcF(f);return L[0]?Math.round((ev-new Date(L[0].d+'T12:00:00'))/864e5):null};
  const lm=lay(me),lo=lay(op);let pen=0;const fl=[],why=[];
  if(lm!=null&&lm>=P.layoff_days){pen+=P.pen_layoff;fl.push('Layoff');why.push(`${esc(me.name)} has been out ${(lm/365).toFixed(1)} years (−${Math.round(P.pen_layoff*100)} pts)`)}
  if(lo!=null&&lo>=P.layoff_days){pen+=P.pen_layoff_opp;fl.push('Opp. layoff');why.push(`Opponent out ${(lo/365).toFixed(1)} years: less certain read (−${Math.round(P.pen_layoff_opp*100)} pts)`)}
@@ -594,8 +597,8 @@ function pleg(ci,bi,s,any){const c=D.cards[ci],b=c[6][bi];if(!b||typeof b[2]!='n
  const a=me.st,z=op.st;let sty=0;const sx=[];
  if(a&&z){const sd=(a[0]-a[2])-(z[0]-z[2]);sty+=clip(sd/3,-1,1)*.4;if(Math.abs(sd)>=.8)sx.push(sd>0?`Striking differential edge: ${(a[0]-a[2]).toFixed(1)} vs ${(z[0]-z[2]).toFixed(1)} per min`:`Opponent has the better striking differential (${(z[0]-z[2]).toFixed(1)} vs ${(a[0]-a[2]).toFixed(1)})`);
   if(a[4]!=null&&z[6]!=null&&z[4]!=null&&a[6]!=null){const te=a[4]*(1-z[6]/100)-z[4]*(1-a[6]/100);sty+=clip(te/1.5,-1,1)*.3;if(Math.abs(te)>=.5)sx.push(te>0?`Takedown edge: ${a[4]} TD/15 min vs ${z[6]}% opponent TDD`:`Opponent's wrestling is a threat: ${z[4]} TD/15 vs ${a[6]}% TDD`)}}
- const w3=f=>(f.fights||[]).slice(0,3).filter(x=>x.r=='W').length;const fe=w3(me)-w3(op);sty+=fe/3*.3;
- if(me.fights&&me.fights.length>=3&&w3(me)==3)sx.push(`Won last 3`);else if(me.fights&&me.fights[0]&&me.fights[0].r=='L')sx.push('Coming off a loss');
+ const w3=f=>ufcF(f).slice(0,3).filter(x=>x.r=='W').length;const fe=w3(me)-w3(op);sty+=fe/3*.3;
+ const u0=ufcF(me);if(u0.length>=3&&w3(me)==3)sx.push(`Won last 3`);else if(u0[0]&&u0[0].r=='L')sx.push('Coming off a loss');
  const adj=clip(bl-pen,.01,.99);const L={ci,bi,s,f:s?b[3]:b[2],op:s?b[2]:b[3],pS,pM,bl,adj,gap,agree,ag:gap<P.tight?'tight':'loose',risk:fl.some(x=>/ayoff|hin|Debut/.test(x)),fl,why,sx,sty,five:bi==0,
   dec:o?(+DEC(o[s?1:0])):null};
  L.h=phist(L);L.score=L.h?(L.h.w+20*L.adj)/(L.h.n+20):L.adj;return L}
@@ -644,7 +647,7 @@ function profile(i){const f=F[i];const rec=(f.rec||'').split('-');const r=f.rt;
  if(r)rb+=`<div style="padding:0 16px 14px">${[['Striking',1],['Wrestling',2],['Grappling',3],['Defence',4],['Cardio / durability',5]].map(([l,k])=>{const row=`<div class="srow" style="padding:5px 0"><div class="lb"><span>${l}</span><b style="color:${rcol(r[k])}">${r[k].toFixed(1)}</b></div><div class="bar"><i style="--w:${r[k]*10}%"></i></div></div>`;const sb=f.sub&&f.sub[k-1];return sb?`<details class="ad"><summary>${row}</summary><div class="subs">${sb.map(([a,v])=>`<div class="sbr2"><span>${esc(a)}</span><div class="bar"><i style="--w:${v*10}%"></i></div><b style="color:${rcol(v)}">${v.toFixed(1)}</b></div>`).join('')}</div></details>`:row}).join('')}<div class="ds" style="margin-top:6px">Tap an area for its sub-scores (opponent-adjusted, recent fights weighted more; 5.5 = UFC average, 9.5+ = truly elite).</div></div><div class="note">Overall = ${WP("RES",40)}% results vs. quality of opposition + ${WP("SKILL",30)}% skill (stats adjusted for opponent strength) + ${WP("RANK",30)}% UFC ranking (unranked: implied from results)${D.fit.settings&&D.fit.settings.BMAX<0.01?'':', plus a résumé bonus for wins over top-level opponents'}. The scale settings (results, ranking, unranked cap) are fitted the same way. Weights fitted on ${D.fit.wfit?D.fit.wfit.n_all.toLocaleString():"past"} UFC fights and checked on held-out 2022+ fights.${r[15]==1?' Prospect: few UFC fights, so the pro record is used as a light prior.':''}</div>`;
  h+=`<div class="card">${accRow('Rating',r?ring(r[0],52,rcol(r[0]),'OVR'):ring(null,52,'#555'),'Rating breakdown',r?`Results ${r[10].toFixed(1)} · Skill ${r[11].toFixed(1)} · Ranking ${r[12].toFixed(1)}`:'Not rated yet (debut)',rb)}`;
  if(f.fights.length){const w=f.fights.filter(x=>x.r=='W').length,l=f.fights.filter(x=>x.r=='L').length;
-  h+=accRow('Form',disc(w+'-'+l,'W-L'),'Last '+f.fights.length+' fights',`<span class="form6 sm">${f.fights.map(x=>`<i class="${x.r}">${x.r}</i>`).join('')}</span>`,f.fights.map(x=>`<div class="fight"><div class="res ${x.r}">${x.r}</div><div style="min-width:0"><div class="o">vs ${x.oi!=null&&x.oi!==i?`<button type="button" class="ol" data-f="${x.oi}">${esc(x.o)}</button>`:esc(x.o)}</div><div class="sub">${esc(x.e)} · <span style="white-space:nowrap">${x.d}</span></div></div><div class="m">${esc(x.m)}<span>${x.rd?'R'+x.rd+' · '+x.t:''}</span></div></div>`).join(''))}
+  h+=accRow('Form',disc(w+'-'+l,'W-L'),'Last '+f.fights.length+' fights'+(f.fights.some(x=>x.dwcs)?' (incl. Contender Series)':''),`<span class="form6 sm">${f.fights.map(x=>`<i class="${x.r}${x.dwcs?' dwcs':''}">${x.r}</i>`).join('')}</span>`,f.fights.map(x=>`<div class="fight${x.dwcs?' dwcs':''}"><div class="res ${x.r}">${x.r}</div><div style="min-width:0"><div class="o">vs ${x.oi!=null&&x.oi!==i?`<button type="button" class="ol" data-f="${x.oi}">${esc(x.o)}</button>`:esc(x.o)}</div><div class="sub">${x.dwcs?'<span class="badge b-dwcs" title="Dana White\'s Contender Series">DWCS</span> ':''}${esc(x.e)} · <span style="white-space:nowrap">${x.d}</span></div></div><div class="m">${esc(x.m)}<span>${x.rd?'R'+x.rd+' · '+x.t:''}</span></div></div>`).join(''))}
  else h+='<div class="note" style="padding:14px 16px;border-top:1px solid var(--ln)">No UFC fights on record yet (UFC debut).</div>';
  h+='</div>';
  h+=`<div class="h2">Stats</div>${catCards(f)}<div class="foot">Tap a row to open it. ${f.st?`Averages from ${f.ufc} UFC fight${f.ufc==1?'':'s'}${f.ufc<3?' (small sample)':''}. `:''}Gold diamond = ${esc(f.div||'division')} average; percentile vs. fighters in this division in the app. Age from date of birth (UFCStats) as of today; height and reach from UFC.com.</div>`;

@@ -53,6 +53,7 @@ backup()
 if MODE=='full':
     step('UFCStats data','update_mirror.py',fatal=False)
     step('UFC.com pages','fetch_sources.py')          # exit 2 = events/rankings failed or layout changed -> abort
+    step('DWCS results','fetch_dwcs.py',fatal=False)  # Wikipedia season pages; display-only fight history
     step('News feeds','fetch_news.py',fatal=False)
     step('Odds','refresh_odds.py',fatal=False)          # odds failure: keep last odds, still publish the rest, flag it
     if REPORT['steps']['Odds']['exit']: REPORT['problems'].append('odds not refreshed this run (kept the last good odds)')

@@ -7,7 +7,9 @@ Sources (public only):
     per-round stats for career averages (UFCStats definitions), stance, nickname fallback
   - UFCStats public event pages supplement (sources/ufcstats-supplement/event-pages-2026-10.csv) -> landed totals
     for UFC 333 + Vegas 123 (counts/minutes only; no attempts, so they are left out of % stats)
-Usage: python3 fetch_sources.py && python3 build_app_data.py   (then run make_html.py and refresh the Page)"""
+  - Wikipedia Dana White's Contender Series season pages (fetch_dwcs.py -> cache/dwcs.json) -> DWCS bouts on
+    fighter previous-fight lists only. Never used for last6, ufc counts, stats, ratings, picks, or hittability.
+Usage: python3 fetch_sources.py && python3 fetch_dwcs.py && python3 build_app_data.py   (then run make_html.py and refresh the Page)"""
 import csv,re,os,json,glob,html,unicodedata,datetime as dt,collections
 HERE=os.path.dirname(os.path.abspath(__file__)); C=HERE+'/cache/'
 ROOT=UFC_ROOT+''; M=ROOT+'sources/featherweight/ufcstats-mirror/'
@@ -297,6 +299,30 @@ for s in card_slugs+ranked+roster+['@'+n for n in nopage]:
     a['mirror']=mn
     if mn: USED_M.add(mn)
     F[s]=a
+# DWCS bouts are display-only. Attached after last6/ufc/stats so they cannot leak into those fields
+# or into ratings / the stats estimate / picks (those run on the UFC-only fields below).
+try: DWCS_BOUTS=json.load(open(C+'dwcs.json')).get('bouts') or []
+except Exception: DWCS_BOUTS=[]
+def dwcs_for(a):
+    nms=[x for x in (a.get('name'),a.get('mirror')) if x]
+    if not nms or not DWCS_BOUTS: return []
+    out=[]; seen=set()
+    for b in DWCS_BOUTS:
+        if not b.get('date'): continue
+        hit=None
+        for side,res,opp in ((b['a'],b['res_a'],b['b']),(b['b'],b['res_b'],b['a'])):
+            if any(same_person_name(side,n) for n in nms):
+                hit=(res,opp); break
+        if not hit: continue
+        k=(b['date'],hit[1],hit[0],b.get('event'))
+        if k in seen: continue
+        seen.add(k)
+        out.append([b['date'],hit[1],hit[0],b.get('meth') or '',b.get('rd') or 0,b.get('tm') or '',b.get('event') or 'DWCS'])
+    out.sort(key=lambda x:x[0],reverse=True)
+    return out
+for _s,_a in F.items():
+    _a['dwcs']=dwcs_for(_a)
+print('DWCS',sum(1 for a in F.values() if a.get('dwcs')),'fighters',sum(len(a.get('dwcs') or []) for a in F.values()),'bouts (display only)')
 events=[]
 for e in upcoming:
     bs=[]
@@ -387,7 +413,7 @@ news=[]
 for d_,h,cat,conf,names,url,src in json.load(open(HERE+'/news.json')):
     news.append(dict(date=d_,h=h,cat=cat,conf=conf,f=[NAME2SLUG.get(key(n)) or n for n in names],url=url,src=src))
 out=dict(asof=NOW.strftime('%b %-d, %Y %-I:%M %p')+' CST',ts=int(NOW.timestamp()),odds_asof=OJ.get('asof'),mirror_end=MIRROR_END.isoformat(),
-    sources=['UFC.com (events, rankings, athlete pages)','UFCStats.com (fight history and per-round stats; Greco1899 mirror to '+MIRROR_END.isoformat()+' + public event pages)'],
+    sources=['UFC.com (events, rankings, athlete pages)','UFCStats.com (fight history and per-round stats; Greco1899 mirror to '+MIRROR_END.isoformat()+' + public event pages)',"Wikipedia (Dana White's Contender Series fight history, display only)"],
     events=events,fighters=F,gaps=gaps,rankings=rankings,news=news,fit=FIT,results=results)
 json.dump(out,open(HERE+'/app-data.json','w'),default=str,ensure_ascii=False)
 print(len(events),'events',sum(len(e['bouts']) for e in events),'bouts',len(F),'fighters',sum(1 for f in F.values() if f['card']),'card fighters')

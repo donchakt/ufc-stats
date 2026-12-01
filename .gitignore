@@ -2,6 +2,7 @@
 pipeline/app/cache/*
 !pipeline/app/cache/odds.json
 !pipeline/app/cache/roster.json
+!pipeline/app/cache/dwcs.json
 !pipeline/app/cache/bfo/
 pipeline/app/cache/bfo/*
 !pipeline/app/cache/bfo/open.json
