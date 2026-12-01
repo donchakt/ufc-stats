@@ -12,22 +12,22 @@
    "sb": "shara-magomedov",
    "side": "a",
    "pick": "Israel Adesanya",
-   "conf": 53,
-   "p_a": 0.5318,
-   "mkt_a": 59.1,
+   "conf": 54,
+   "p_a": 0.5351,
+   "mkt_a": 59.4,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 41.3,
    "flag": null,
-   "flag_gap": -17.8,
+   "flag_gap": -18.1,
    "z": 0.3027,
    "five": 1,
    "shadow": {
-    "b70": 0.62,
-    "vb": 0.6061,
-    "rb": 0.6116
+    "b70": 0.6226,
+    "vb": 0.6093,
+    "rb": 0.6147
    }
   },
   "2026-12-05|ian machado garry|yaroslav amosov": {
@@ -41,21 +41,21 @@
    "side": "a",
    "pick": "Ian Machado Garry",
    "conf": 67,
-   "p_a": 0.6735,
-   "mkt_a": 61.3,
+   "p_a": 0.6705,
+   "mkt_a": 60.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 69.4,
    "flag": "a",
-   "flag_gap": 8.1,
+   "flag_gap": 8.6,
    "z": 0.4479,
    "five": 0,
    "shadow": {
-    "b70": 0.6569,
-    "vb": 0.6718,
-    "rb": 0.6416
+    "b70": 0.6527,
+    "vb": 0.6692,
+    "rb": 0.6364
    }
   },
   "2026-12-05|islam dulatov|levan chokheli": {
@@ -68,22 +68,22 @@
    "sb": "islam-dulatov",
    "side": "b",
    "pick": "Islam Dulatov",
-   "conf": 63,
-   "p_a": 0.3728,
-   "mkt_a": 39.0,
+   "conf": 62,
+   "p_a": 0.378,
+   "mkt_a": 39.5,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 50.9,
    "flag": null,
-   "flag_gap": -11.9,
+   "flag_gap": -11.4,
    "z": -0.22,
    "five": 0,
    "shadow": {
-    "b70": 0.374,
-    "vb": 0.3766,
-    "rb": 0.3729
+    "b70": 0.3784,
+    "vb": 0.3819,
+    "rb": 0.3781
    }
   },
   "2026-12-05|mario pinto|serghei spivac": {
@@ -101,7 +101,7 @@
    "mkt_a": 27.0,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 22.2,
    "flag": null,
@@ -124,20 +124,20 @@
    "sb": "akbar-abdullaev",
    "side": "b",
    "pick": "Akbar Abdullaev",
-   "conf": 69,
-   "p_a": 0.3133,
+   "conf": 68,
+   "p_a": 0.3165,
    "mkt_a": 28.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
    "flag_gap": null,
-   "z": 0.8154,
+   "z": 0.8832,
    "five": 0,
    "shadow": {
-    "b70": 0.409
+    "b70": 0.4179
    }
   },
   "2026-12-05|ion cutelaba|magomed tuchalov": {
@@ -155,7 +155,7 @@
    "mkt_a": 61.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 55.4,
    "flag": null,
@@ -179,21 +179,21 @@
    "side": "a",
    "pick": "Luke Riley",
    "conf": 60,
-   "p_a": 0.5976,
-   "mkt_a": 55.3,
+   "p_a": 0.5964,
+   "mkt_a": 55.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 60.3,
    "flag": "a",
-   "flag_gap": 5.0,
+   "flag_gap": 5.2,
    "z": 0.3838,
    "five": 0,
    "shadow": {
-    "b70": 0.5978,
-    "vb": 0.5942,
-    "rb": 0.5762
+    "b70": 0.5961,
+    "vb": 0.5931,
+    "rb": 0.5741
    }
   },
   "2026-12-05|bruno silva|jafel filho": {
@@ -211,7 +211,7 @@
    "mkt_a": 45.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 44.3,
    "flag": null,
@@ -235,11 +235,11 @@
    "side": "a",
    "pick": "Uran Satybaldiev",
    "conf": 55,
-   "p_a": 0.5503,
-   "mkt_a": 55.1,
+   "p_a": 0.5535,
+   "mkt_a": 55.4,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
@@ -247,7 +247,7 @@
    "z": -0.0627,
    "five": 0,
    "shadow": {
-    "b70": 0.5367
+    "b70": 0.5394
    }
   },
   "2026-12-05|junyong park|marco tulio": {
@@ -257,7 +257,7 @@
    "a": "Marco Tulio",
    "b": "JunYong Park",
    "sa": "marco-tulio",
-   "sb": "jun-yong-park",
+   "sb": "junyong-park",
    "side": "a",
    "pick": "Marco Tulio",
    "conf": 62,
@@ -265,7 +265,7 @@
    "mkt_a": 61.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 48.9,
    "flag": null,
@@ -289,21 +289,21 @@
    "side": "a",
    "pick": "Pavel Andrusca",
    "conf": 58,
-   "p_a": 0.5777,
-   "mkt_a": 55.6,
+   "p_a": 0.5765,
+   "mkt_a": 55.4,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 62.1,
    "flag": "a",
-   "flag_gap": 6.5,
+   "flag_gap": 6.7,
    "z": -0.164,
    "five": 0,
    "shadow": {
-    "b70": 0.5275,
-    "vb": 0.587,
-    "rb": 0.5504
+    "b70": 0.5258,
+    "vb": 0.5859,
+    "rb": 0.5483
    }
   },
   "2026-12-05|matthieu duclos|modestino rodrigues": {
@@ -317,19 +317,19 @@
    "side": "b",
    "pick": "Matthieu Duclos",
    "conf": 54,
-   "p_a": 0.4628,
-   "mkt_a": 44.7,
+   "p_a": 0.458,
+   "mkt_a": 44.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
    "flag_gap": null,
-   "z": 0.3416,
+   "z": 0.2737,
    "five": 0,
    "shadow": {
-    "b70": 0.4992
+    "b70": 0.4891
    }
   },
   "2026-12-05|abdul hussein|hecher sosa": {
@@ -343,21 +343,21 @@
    "side": "a",
    "pick": "Abdul Hussein",
    "conf": 63,
-   "p_a": 0.6254,
-   "mkt_a": 61.0,
+   "p_a": 0.6316,
+   "mkt_a": 61.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 53.6,
    "flag": null,
-   "flag_gap": -7.4,
+   "flag_gap": -8.0,
    "z": 0.1848,
    "five": 0,
    "shadow": {
-    "b70": 0.6215,
-    "vb": 0.6223,
-    "rb": 0.6253
+    "b70": 0.6268,
+    "vb": 0.6285,
+    "rb": 0.6316
    }
   },
   "2026-12-05|elves brener|mateusz rebecki": {
@@ -370,22 +370,22 @@
    "sb": "elves-brener",
    "side": "a",
    "pick": "Mateusz Rębecki",
-   "conf": 56,
-   "p_a": 0.5554,
-   "mkt_a": 54.7,
+   "conf": 55,
+   "p_a": 0.5536,
+   "mkt_a": 54.4,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 58.0,
    "flag": null,
-   "flag_gap": 3.3,
+   "flag_gap": 3.6,
    "z": -0.1505,
    "five": 0,
    "shadow": {
-    "b70": 0.5213,
-    "vb": 0.5617,
-    "rb": 0.5416
+    "b70": 0.5187,
+    "vb": 0.5601,
+    "rb": 0.5384
    }
   },
   "2026-12-12|charles oliveira|diego lopes": {
@@ -403,7 +403,7 @@
    "mkt_a": 57.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 46.2,
    "flag": null,
@@ -431,7 +431,7 @@
    "mkt_a": 36.6,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 39.8,
    "flag": null,
@@ -459,7 +459,7 @@
    "mkt_a": 43.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 40.0,
    "flag": null,
@@ -487,7 +487,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 69.2,
    "flag": null,
@@ -515,7 +515,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5-2026-11-30",
-   "computed_at": "2026-11-30T15:17:59-06:00",
+   "computed_at": "2026-11-30T18:28:18-06:00",
    "result": null,
    "est_a": 41.8,
    "flag": null,
@@ -566,5 +566,5 @@
   "backtest": "Backtest (held-out fights Jan 2024 - Nov 2026, n=971, not live): model picked 70.2% of winners; the betting favourite won 70.2%.",
   "pending": 0
  },
- "updated": "2026-11-30T15:17:59-06:00"
+ "updated": "2026-11-30T18:28:18-06:00"
 }
