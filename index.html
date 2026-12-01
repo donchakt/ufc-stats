@@ -15,7 +15,7 @@
 --disp:"Oswald","Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background-color:#07070a;background:var(--bg);min-height:100%;min-height:100dvh;overflow-x:hidden}
-html,body{margin:0;background-color:#07070a;color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;overflow-x:hidden}
+html,body{margin:0;background-color:#07070a;color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
 body{background-color:#07070a;background:radial-gradient(1200px 600px at 50% -200px,#3a0a10 0,transparent 60%),var(--bg);min-height:100vh;min-height:100dvh;min-height:-webkit-fill-available}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:var(--blue2)}
@@ -26,7 +26,7 @@ a{color:var(--blue2)}
 .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{color:var(--red2)}.brand .mk{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:6px}
 .asof{font-size:10.5px;color:var(--mu2);text-align:right;line-height:1.25}
-main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:relative;overflow-x:hidden}
+main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:relative;overflow-x:clip}
 /* Views stay in the DOM. Hidden panes stay painted (visibility, not display:none) so iOS swipe-back
    can snapshot the outgoing view and the previous view can appear instantly without a black frame. */
 .vpane{padding:12px 14px calc(110px + env(safe-area-inset-bottom));background-color:#07070a;box-sizing:border-box}
@@ -43,7 +43,7 @@ main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:r
 .tabs button.on{color:#fff;background:linear-gradient(180deg,#e21d2b33,#e21d2b14)}.tabs button.on svg{transform:translateY(-1px) scale(1.06);color:var(--red2)}
 .tabs button.on::after{content:"";position:absolute;top:2px;width:22px;height:3px;border-radius:3px;background:var(--red2);box-shadow:0 0 12px var(--red2)}
 /* common */
-.card{background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);border-radius:20px;overflow:hidden;margin-bottom:12px}
+.card{background:linear-gradient(180deg,var(--p1),#101015);border:1px solid var(--ln);border-radius:20px;overflow:hidden;overflow:clip;margin-bottom:12px}
 .h2{font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:20px 4px 9px;display:flex;align-items:center;gap:8px}
 .h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red)}
 .sub{color:var(--mu);font-size:12.5px}.mu2{color:var(--mu2)}
@@ -139,7 +139,7 @@ main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:r
 .mini{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;color:var(--mu);font-weight:700;font-variant-numeric:tabular-nums}
 .mini .sb{flex:1;height:6px;border-radius:6px;overflow:hidden;display:flex;background:#ffffff14}.mini .sb i{display:block;height:100%}
 /* tale of the tape */
-.tot{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--ln2);background:linear-gradient(100deg,#4a0910,#130709 45%,#071022 55%,#0b2a5c);margin-bottom:14px}
+.tot{position:relative;overflow:hidden;overflow:clip;border-radius:26px;border:1px solid var(--ln2);background:linear-gradient(100deg,#4a0910,#130709 45%,#071022 55%,#0b2a5c);margin-bottom:14px}
 .tot .fo{height:290px}
 .tot .wc{position:relative;text-align:center;font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--gold2);text-transform:uppercase;padding-top:14px}
 .rings{display:flex;justify-content:space-between;padding:0 16px 14px;position:relative}
@@ -185,7 +185,7 @@ details.at .subm{background:#ffffff05}details.at .subm .mrow{padding:6px 16px 6p
 .mb2 .h i{position:absolute;top:0;bottom:0;width:var(--w);animation:gw 1s cubic-bezier(.2,.8,.2,1) both}
 .mb2 .h.l i{right:0;background:linear-gradient(270deg,#e21d2b,#7a0b12);border-radius:8px 2px 2px 8px}
 .mb2 .h.r i{left:0;background:linear-gradient(90deg,#2f7bff,#123d8f);border-radius:2px 8px 8px 2px}
-.mb2 .h i.g{box-shadow:0 0 14px var(--gl);filter:brightness(1.25)}
+.mb2 .h i.g{box-shadow:0 0 14px var(--gl)}
 .mb2 .h.l i.g{--gl:#ff3341}.mb2 .h.r i.g{--gl:#3f8cff}
 
 /* category cards */
@@ -220,7 +220,7 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-width:100%}.pchip{display:flex;flex-direction:column;align-items:flex-start;background:#0009;border:1px solid #ffffff1f;border-radius:12px;padding:5px 10px 6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:58px}.pchip small{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--mu);text-transform:uppercase}.pchip b{font-family:var(--disp);font-size:19px;font-weight:700;line-height:1.1}.pchip em{font-style:normal;font-size:10px;color:var(--mu2)}
 .csum{font-family:var(--disp);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}.csum .vs2{color:var(--mu2);font-size:12px;margin:0 5px}
 .form6.sm{padding:4px 0 0;gap:4px}.form6.sm i{padding:2px 0;font-size:12px;border-radius:6px;max-width:30px}
-.phh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px 4px}.phh b{font-family:var(--disp);font-size:15px;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}.phh span{font-size:10.5px;color:var(--mu2)}.phys .mrow:first-of-type{border-top:0}
+.phh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px 4px;flex-wrap:wrap;min-width:0}.phh b{font-family:var(--disp);font-size:15px;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase;min-width:0}.phh span{font-size:10.5px;color:var(--mu2);min-width:0;text-align:right}.phys .mrow:first-of-type{border-top:0}
 /* hittability matchup (fight detail) — no fade/slide; bars reuse existing .mb2 fill */
 .hitc{margin:0 0 14px}.hitc .phh b{letter-spacing:.08em}
 .hitc .hu{padding:0 16px 2px;font-size:11px;color:var(--mu);font-weight:600}
@@ -229,7 +229,7 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .hitc .hs b{display:block;font-family:var(--disp);font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .hitc .hs em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-top:5px}
 .hitc .hs em.solid{color:#4fd67a}.hitc .hs em.avg{color:var(--mu)}.hitc .hs em.thin{color:#ff7a82}.hitc .hs em.na{color:var(--mu2);letter-spacing:.02em;text-transform:none;font-weight:700}
-.hitc .hb{padding:0 16px}
+.hitc .hb{padding:0 16px;overflow:hidden;overflow:clip}.hitc .mb2 .h{overflow:hidden;overflow:clip}
 .hitc .ed{padding:8px 16px 2px;font-size:11.5px;font-weight:700;color:var(--gold2)}
 .hitc .ex{padding:4px 16px 12px;font-size:11px;color:var(--mu2);line-height:1.45}
 .fnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:0 0 14px}.fnav button{font:inherit;color:#fff;background:linear-gradient(180deg,#22222b,#15151b);border:1px solid var(--ln2);border-radius:14px;padding:9px 12px;cursor:pointer;text-align:left;min-width:0}.fnav button.nx{text-align:right}.fnav button b{display:block;font-family:var(--disp);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}.fnav button small{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fnav button:disabled{opacity:.35;cursor:default}.fnav button:disabled b{color:var(--mu)}.fnav .pos{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mu);text-transform:uppercase;text-align:center;line-height:1.3}
