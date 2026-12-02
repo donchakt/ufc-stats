@@ -58,14 +58,31 @@ def flag_of(est_a,pm_a):
     if est_a is None or pm_a is None or pm_a==50: return None,None
     fav='a' if pm_a>50 else 'b'; g=(est_a-pm_a) if fav=='a' else (pm_a-est_a)
     return (fav if g>=FLAG_PTS else None),round(g,1)
-def five_of(e,b):
-    """1 for a scheduled 5-round bout (r9 d_five term): title bouts, and the headliner (bout whose surnames are in the event title;
-    falls back to the first listed bout). The feed has no rounds field, so non-headline title fights rely on 'Title' in the weight class."""
-    if 'title' in str(b.get('wc','')).lower(): return 1
+ROUNDS_OVR=load(HERE+'/rounds_override.json',{})   # optional manual correction {"<iso>|<name a>|<name b>": 5 or 3}; never needed for the normal flow
+def headliner_of(e,b):
     t=e.get('title','').split(':')[-1].lower(); sur=lambda n:str(n).split()[-1].lower() if n else '#'
     head=[x for x in e['bouts'] if sur(x.get('a')) in t and sur(x.get('b')) in t]
     h=head[0] if head else (e['bouts'][0] if e['bouts'] else None)
-    return int(h is b)
+    return h is b
+def rounds_of(e,b):
+    """Scheduled 5 rounds (1) or not (0), plus where that came from. The 5-round term (r9) was fitted on the real scheduled format (UFCStats '5 Rnd'),
+    so live uses the real schedule when a public source shows it, in this order:
+      1. rounds_override.json (manual, normally empty)
+      2. BestFightOdds totals: an 'Over/Under 3.5 or 4.5 rounds' line only exists on 5-round bouts (b['rl'] >= 3.5, from refresh_odds.py; every run)
+      3. remembered from an earlier run (picks.json 'rounds': once a bout was seen as 5 rounds it stays 5 even if the totals are pulled)
+      4. fallback heuristic: 'Title' in the weight class, or the headliner (bout whose surnames are in the event title; else the first listed bout)
+      5. else 3. Non-title 5-round co-mains are only caught by 2 or 3, which is why rounds are looked up each run."""
+    k=e['iso']+'|'+pair(b); RM=ST.setdefault('rounds',{})
+    ov=ROUNDS_OVR.get(k)
+    if ov in (3,5): return int(ov==5),'override'
+    rl=b.get('rl')
+    if rl and rl>=3.5:
+        RM[k]=dict(five=1,src=f'bfo-total-{rl:g}',seen=TODAY); return 1,f'bfo-total-{rl:g}'
+    if RM.get(k,{}).get('five')==1: return 1,RM[k]['src']+' (remembered)'
+    if 'title' in str(b.get('wc','')).lower(): return 1,'title'
+    if headliner_of(e,b): return 1,'main-event'
+    return 0,'default-3'
+def five_of(e,b): return rounds_of(e,b)[0]
 def shadow(pm_a,z,est_a,r):
     """Comparison shadows (never the pick of record): b70 = old blend70; rb = plain refit blend (no flag term); vb = flagb formula
     with the fixed study fit (model/flag_shadow.json); flagb5 = pre-trial pick of record (no e_hit). Pick of record = r['p_a'] (LIVE.json mode)."""
@@ -99,13 +116,13 @@ for e in D['events']:
         fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
         est_a=b.get('estf',b.get('estx',b.get('est'))); fl,gap=flag_of(est_a,pm)   # flag input = gap+age estimate (estf) that flagb5 was fitted on
         try:
-            r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d),est_a=est_a,five=five_of(e,b))
+            r=VM.score(fa.get('mirror'),fb.get('mirror'),d,b['wc'],pm/100,age_at(b.get('sa'),d),age_at(b.get('sb'),d),est_a=est_a,five=rounds_of(e,b)[0])
         except Exception as ex:
             print('score failed',b['a'],b['b'],repr(ex)); continue
         if not r: continue
         v=dict(ev=e['title'],ev_iso=e['iso'],ev_ts=ts,a=b['a'],b=b['b'],sa=b.get('sa'),sb=b.get('sb'),side=r['side'],pick=b[r['side']],conf=r['conf'],
                p_a=r['p_a'],mkt_a=round(pm,1),guards=r['guards'],model=r['weights'],computed_at=NOW.isoformat(timespec='seconds'),result=None,
-               est_a=est_a,flag=fl,flag_gap=gap,z=r.get('z'),five=five_of(e,b),shadow=shadow(pm,r.get('z'),est_a,r))
+               est_a=est_a,flag=fl,flag_gap=gap,z=r.get('z'),five=rounds_of(e,b)[0],five_src=rounds_of(e,b)[1],shadow=shadow(pm,r.get('z'),est_a,r))
         if ts-NT<=LOCK_H*3600: v.update(frozen_at=v['computed_at'],frozen_how='24h'); nlocked+=1
         P[k]=v; nscored+=1
     for k in [k for k,v in P.items() if v.get('ev_ts')==ts and not v.get('frozen_at') and k not in keys and NT<ts]: P.pop(k)   # bout left the card before lock

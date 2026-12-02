@@ -54,12 +54,19 @@ for e in ok:
         for bk, side, m, o in re.findall(r'data-li="\[(\d+),(\d),(\d+)\]"><span[^>]*>([+-]\d+)</span>', r):
             s = mu.setdefault(m, {}).setdefault(side, {'name': html.unescape(nm.group(2)).strip(), 'slug': nm.group(1), 'o': {}})
             s['o'][books.get(bk, 'Book ' + bk)] = int(o)
+    # scheduled length: BestFightOdds only posts 'Over/Under 3½ / 4½ rounds' totals on bouts scheduled for 5 rounds (3-round bouts top out at 2½),
+    # so any total of 3½+ means a 5-round bout (r43 follow-up, Dec 2, 2026). It is positive evidence only: a 5-rounder can also carry only a 1½/2½ line.
+    rl = {}
+    for r in re.findall(r'<tr class="pr"[^>]*>(.*?)</tr>', tb, re.S):
+        lb = re.search(r'(?:Over|Under) (\d)(?:&amp;#189;|&#189;|\u00bd) rounds', r); mm = re.search(r'data-li="\[\d+,(\d+),\d+,\d+\]"', r)
+        if lb and mm: rl[mm.group(1)] = max(rl.get(mm.group(1), 0), int(lb.group(1)) + 0.5)
     for m, sd in mu.items():
         if set(sd) != {'1', '2'}: continue
         both = sorted(set(sd['1']['o']) & set(sd['2']['o']))
         if not both: continue
         nv = sorted(imp(sd['1']['o'][k]) / (imp(sd['1']['o'][k]) + imp(sd['2']['o'][k])) for k in both)
         row = dict(mu=int(m), event=title, url='https://www.bestfightodds.com/events/' + e, n=len(both), p1=round(stx.median(nv), 4))
+        if m in rl: row['rl'] = rl[m]
         for s in '12':
             o = sd[s]['o']; bk = max(o, key=lambda k: (dec(o[k]), -list(o).index(k)))
             row['f' + s] = dict(name=sd[s]['name'], slug=sd[s]['slug'], med=amer(stx.median(dec(v) for v in o.values())),

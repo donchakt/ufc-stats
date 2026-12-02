@@ -421,6 +421,7 @@ for e in events:
         mk=market(b['a'],b['b'])
         if mk:
             b['mkt']=round(100*mk[0]); b['mkt_books']=mk[1]; b['mkt_src']=mk[2]['url']
+            if mk[2].get('rl'): b['rl']=mk[2]['rl']   # highest 'Over/Under N½ rounds' total posted: 3.5+ = scheduled for 5 rounds (picks.py rounds_of)
             b['odds']=[mk[3]['med'],mk[4]['med'],mk[3]['best'],mk[3]['book'],mk[4]['best'],mk[4]['book'],mk[1],mk[3].get('open'),mk[4].get('open'),round(100*mk[0],1)]
 rankings=[dict(div=h,champ=c,list=l,nums=n_) for h,c,l,n_ in RLISTS]
 _rk_meta=RK.load_meta(C+'rankings_meta.json')

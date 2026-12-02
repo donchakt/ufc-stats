@@ -100,16 +100,18 @@
      "sa": "anvarbek-daniyalbekov",
      "sb": "robert-bryczek",
      "first": "2026-11-30"
-    },
+    }
+   },
+   "gone": {
     "mario pinto|serghei spivac": {
      "a": "Serghei Spivac",
      "b": "Mario Pinto",
      "sa": "serghei-spivac",
      "sb": "mario-pinto",
-     "first": "2026-12-01"
+     "first": "2026-12-01",
+     "on": "2026-12-02"
     }
-   },
-   "gone": {}
+   }
   },
   "https://www.ufc.com/event/ufc-335": {
    "first": "2026-11-29",
