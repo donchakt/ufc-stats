@@ -100,18 +100,16 @@
      "sa": "anvarbek-daniyalbekov",
      "sb": "robert-bryczek",
      "first": "2026-11-30"
-    }
-   },
-   "gone": {
+    },
     "mario pinto|serghei spivac": {
      "a": "Serghei Spivac",
      "b": "Mario Pinto",
      "sa": "serghei-spivac",
      "sb": "mario-pinto",
-     "first": null,
-     "on": "2026-12-01"
+     "first": "2026-12-01"
     }
-   }
+   },
+   "gone": {}
   },
   "https://www.ufc.com/event/ufc-335": {
    "first": "2026-11-29",
@@ -491,6 +489,7 @@
   "2026-12-05|matthieu duclos|modestino rodrigues": "2026-11-29",
   "2026-12-05|elves brener|mateusz rebecki": "2026-11-29",
   "2026-12-12|alex pereira|sergei pavlovich": "2026-11-29",
-  "2027-02-06|benoit saint denis|quillan salkilld": "2026-11-29"
+  "2027-02-06|benoit saint denis|quillan salkilld": "2026-11-29",
+  "2026-12-05|gabriel santos|luke riley": "2026-12-01"
  }
 }
