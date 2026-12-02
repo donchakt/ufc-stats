@@ -1,5 +1,5 @@
 {
-"asof": "Dec 2, 2026 2:35 AM CST",
+"asof": "Dec 2, 2026 3:30 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -45,7 +45,7 @@
 "name": "Sergei Pavlovich",
 "slug": "sergei-pavlovich-8961",
 "med": -200,
-"best": -170,
+"best": -163,
 "book": "Polymarket",
 "nb": 7,
 "open": -140
@@ -158,7 +158,7 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.5998,
+"p1": 0.5968,
 "rl": 2.5,
 "f1": {
 "name": "Islam Dulatov",
@@ -288,7 +288,7 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.4564,
+"p1": 0.4561,
 "rl": 2.5,
 "f1": {
 "name": "Bruno Silva",
@@ -366,7 +366,7 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.3894,
+"p1": 0.3903,
 "rl": 2.5,
 "f1": {
 "name": "Junyong Park",
@@ -495,11 +495,11 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 2,
-"p1": 0.6529,
+"p1": 0.6544,
 "f1": {
 "name": "Brandon Moreno",
 "slug": "brandon-moreno-6681",
-"med": -206,
+"med": -210,
 "best": -194,
 "book": "Polymarket",
 "nb": 2,
