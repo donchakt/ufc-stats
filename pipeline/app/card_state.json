@@ -171,6 +171,20 @@
      "sa": "roque-conceicao",
      "sb": "nilson-rojas",
      "first": null
+    },
+    "chase hooper|chris padilla": {
+     "a": "Chase Hooper",
+     "b": "Chris Padilla",
+     "sa": "chase-hooper",
+     "sb": "chris-padilla",
+     "first": "2026-12-02"
+    },
+    "chris gutierrez|cody haddon": {
+     "a": "Chris Gutierrez",
+     "b": "Cody Haddon",
+     "sa": "chris-gutierrez",
+     "sb": "cody-haddon",
+     "first": "2026-12-02"
     }
    },
    "gone": {}

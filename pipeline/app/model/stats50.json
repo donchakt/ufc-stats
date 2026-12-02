@@ -1,0 +1,152 @@
+{
+ "version": "stats50-2026-12-02",
+ "research": "/workspace/ufc-exp/r50 (STATE.md)",
+ "elo": {
+  "K": 66.86234123444139,
+  "NEWK": 11.999540049420677,
+  "DEBUT": 1699.9999313717544,
+  "RHO": 0.00039980409758008905,
+  "IDLE0": 0.5145243842089033,
+  "TAU": 2.423753609273716,
+  "FIN": 1.4223420271790217,
+  "SPLIT": 0.3394236382738151,
+  "EARLY": -0.36427590856700365,
+  "SD": 3.309654388645354,
+  "KD": 0.5952557660785887,
+  "DIVS": 0.0003998040975802608,
+  "DIVU": -13.758668755514362,
+  "DIVD": 9.11885357590248,
+  "WP": 0.2986407506706747,
+  "PA": 1.3752471073208767,
+  "PK": -0.902953961919841,
+  "PC": 4.997900276657287,
+  "PT": 0.9996002067549614,
+  "GLK": 1,
+  "RD0": 181.07951737883994,
+  "C": 0.2797427339795615,
+  "RDMIN": 94.64402221016393,
+  "DQ": 0.5
+ },
+ "selo": {
+  "sh_sig": [
+   1,
+   6
+  ],
+  "sh_head": [
+   1,
+   6
+  ],
+  "sh_ctrl": [
+   1,
+   99
+  ],
+  "sh_td": [
+   4,
+   99
+  ],
+  "sh_kd": [
+   4,
+   99
+  ],
+  "sh_dist": [
+   1,
+   6
+  ],
+  "sh_grd": [
+   1,
+   6
+  ],
+  "od_sig": [
+   0.2,
+   6
+  ],
+  "od_td": [
+   0.4,
+   99
+  ],
+  "od_head": [
+   0.2,
+   6
+  ],
+  "od_ctrl": [
+   0.2,
+   99
+  ]
+ },
+ "H": 1.5,
+ "lam": 0.01,
+ "train_from": 2008,
+ "features": [
+  "elo",
+  "age",
+  "age2",
+  "age33",
+  "age_x_lb",
+  "age_x_women",
+  "age_x_five",
+  "reach",
+  "height",
+  "south",
+  "switch",
+  "logn",
+  "debut",
+  "layoff_c",
+  "short",
+  "wcup",
+  "wcdn",
+  "wr",
+  "finr",
+  "streak",
+  "l3",
+  "w3",
+  "kol",
+  "kol2",
+  "finl",
+  "abs_car",
+  "kda_car",
+  "abs3",
+  "hab3",
+  "abs_last",
+  "war_last",
+  "slpm",
+  "sapm",
+  "acc",
+  "sdef",
+  "kd15",
+  "kda15",
+  "headab",
+  "td15",
+  "otd15",
+  "tdacc",
+  "tdd",
+  "ctrl",
+  "octrl",
+  "sub15",
+  "osub15",
+  "sl_adj",
+  "sa_adj",
+  "td_adj",
+  "otd_adj",
+  "ctrl_adj",
+  "net3",
+  "trend",
+  "five_x_elo",
+  "rd",
+  "sh_sig",
+  "sh_head",
+  "sh_ctrl",
+  "sh_td",
+  "sh_kd",
+  "sh_dist",
+  "sh_grd",
+  "off_sig",
+  "def_sig",
+  "off_td",
+  "def_td",
+  "off_head",
+  "def_head",
+  "off_ctrl",
+  "def_ctrl"
+ ],
+ "note": "Elo/selo hyperparameters fitted on 2008-2021 UFC fights (frozen); logistic weights refit on every run on all completed bouts since 2008. Market-free."
+}

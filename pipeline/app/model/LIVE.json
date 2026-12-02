@@ -37,10 +37,17 @@
    "file": "v05fit-2026-11-22.json",
    "at": "2026-11-30T21:12:15-06:00",
    "why": "pick_of_record flagb (flagb5) -> flagb5h TRIAL (tdizzy pt407u): added fitted clean-hittability differential e_hit=0.21939. 2024+ log loss 0.5784 vs flagb5 0.5811, acc 70.75% vs 70.24%. Backup /workspace/ufc-analyst/app/backups/2026-11-30-before-hitt. flagb5 kept as shadow."
+  },
+  {
+   "file": "v05fit-2026-11-22.json",
+   "at": "2026-12-02T17:45:00-06:00",
+   "why": "pick_of_record flagb5h -> flagr50 (tdizzy pt503u): r50 market-free stats model (Glicko-perf Elo + recency/opponent-adjusted stats + stat Elos, model/stats50.py) replaces the v0.5 ratings z and the gap+age flag input; coefficients refit 2019-23 (model/flagr50.json). 2024+ log loss 0.5734 vs flagb5h 0.5784, acc 71.2% vs 70.75%. flagb5h kept as shadow and as fallback for bouts without a p50. Backup /workspace/ufc-analyst/app/backups/2026-12-02-before-r50"
   }
  ],
- "pick_of_record": "flagb5h",
- "pick_of_record_note": "flagb5h TRIAL (LIVE from 2026-11-30 on tdizzy's instruction, pt407u): flagb5 + fitted clean-hittability differential e_hit=0.21939 P(a)=logistic(a_m*market logit + b_r*ratings z + c*max(0,g)*s + d_five*five*s + e_hit*hit_d). hit_d = shrunk (KD absorbed / 100 sig. head strikes absorbed)_A minus _B, both sides valid (>=80 prior head absorbed) else 0. flagb5 coefficients frozen (2019-23); e_hit fitted 2019-23 only, not in the weekly refit. flagb5 is logged as the comparison shadow (and blend70 still is). Revert: /workspace/ufc-analyst/app/backups/2026-11-30-before-hitt/REVERT.sh. Coefficients in flagb.json (site: pipeline/app/model/flagb.json).",
+ "pick_of_record": "flagr50",
+ "pick_of_record_note": "flagr50 (LIVE from 2026-12-02, tdizzy pt503u): P(a)=logistic(1.0445*market logit + 0.1893*logit(p50) + 1.4382*max(0,p50(fav)-novig(fav))*s - 0.3214*five*s + 0.2213*hit_d); p50 = r50 market-free stats model (model/stats50.py, rebuilt every pipeline run). Coefficients in model/flagr50.json, refit weekly through fit_flagb.py with the held-out gate. Fallback per bout: flagb5h (model/flagb.json) when p50 is missing. flagb5h logged as shadow. Revert: /workspace/ufc-analyst/app/backups/2026-12-02-before-r50/REVERT.sh.",
  "flagb_file": "pipeline/app/model/flagb.json (repo donchakt/ufc-stats)",
- "stats_estimate_note": "Shown stats estimate = gap+age + Sherdog pre-UFC record term (pipeline/app/model/sherdog_fit.json, records in model/sherdog_prior.json built on the box by /workspace/ufc-exp/r11/sd_prior.py). flagb5 flag input = gap+age only (estf)."
+ "stats_estimate_note": "Shown stats estimate = r50 display blend (model/flagr50.json 'display'): r50 stats model p50 + old gap+age+Sherdog estimate + hittability; market-free. p50 itself = flag/ratings input of flagr50. Old gap+age estimate kept as estf (flagb5h shadow + frozen FLIP43 shadow rule).",
+ "previous_pick_of_record": "flagb5h",
+ "flagr50_file": "pipeline/app/model/flagr50.json (repo donchakt/ufc-stats)"
 }

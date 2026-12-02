@@ -50,8 +50,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install fit libraries (weekly weight refit)
-        run: pip install --quiet numpy scipy
+      - name: Install fit libraries (weekly weight refit + r50 stats model every run)
+        run: pip install --quiet numpy scipy pandas
 
       - name: Pick mode
         id: mode

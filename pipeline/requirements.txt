@@ -1,4 +1,5 @@
 # Pipeline: standard library (Python 3.10+) + curl on PATH.
-# The weekly weight refit (app/fit_weights.py) also needs:
+# The weekly weight refit (app/fit_weights.py) and the r50 stats model (app/model/stats50.py, every run) also need:
 numpy
 scipy
+pandas

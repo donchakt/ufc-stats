@@ -48,3 +48,18 @@ Limits: Elo is cross-division (one number per fighter); rankings component is cu
 - Parlay leg weights fitted in `parlay_calib.py` (924 legs 2018-2021 -> 1,125 legs 2022+: log loss 0.5868 -> 0.5778);
   the fit puts 0% on the stats estimate (closing market already contains it).
 - UFCStats lists Patricio Freire's 2026 fights as "Patricio Pitbull"; `update_mirror.py` merges the names (NAME_FIX).
+
+## Dec 2, 2026: r50 stats model + flagr50 pick of record
+- `model/stats50.py` (+ `stats50.json`): market-free r50 stats model. Glicko-style performance Elo (hyperparameters fitted on
+  2008-2021 fights, frozen), recency-weighted side features (half-life 1.5 yr) and per-stat Elos -> 70 features -> L2 logistic
+  regression (no intercept, mirrored rows) refit on all completed UFC bouts since 2008 on every run. No betting prices are inputs.
+  Walk-forward 2024+ (n 971): log loss 0.6059 / 67.9% on its own (betting market 0.5850 / 70.2%; old shown estimate 0.6147 / 66.9%).
+- `stats50_step.py` (pipeline step after Build data, non-fatal): writes `p50` per bout and replaces the shown stats estimate with the
+  fitted display blend sig(.5901 lg p50 + .6397 lg old Sherdog-based estimate + .1936 chin term) (walk-forward 2024+: 0.5984 / 68.6%).
+  Bouts where a fighter has no UFC fights get no p50 and keep the old estimate. Old values are kept as `est_old`/`estf_old`.
+- Pick of record `flagr50` (`model/flagr50.json`): logistic(1.0445 lg market + .1893 lg p50 + 1.4382 max(0, p50 fav - market fav)
+  - .3214 five-round + .2213 chin term), fitted 2019-2023; untouched 2024+ (n 971): log loss 0.5734 / 71.2% vs
+  flagb5h 0.5784 / 70.8% vs market 0.5850 / 70.2% (gain -0.0051, 95% CI -0.0086..-0.0017). Falls back to flagb5h (kept as shadow, `shadow.flagb5h`) when p50 is missing.
+  Layoff guards unchanged. `fit_flagb.py` refits flagr50 weekly with a held-out last-365-day gate (no worse log loss, stable
+  signs on 3 expanding refits, bounded steps, >=150 fights); it is only promoted when all checks pass.
+- Backup + REVERT.sh: /workspace/ufc-analyst/app/backups/2026-12-02-before-r50/.

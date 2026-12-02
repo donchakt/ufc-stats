@@ -1,4 +1,10 @@
-"""v0.5-fit + blend pick engine (pick of record flagb5h TRIAL from Nov 30, 2026; flagb5 and blend70 logged as shadows), ported into the GitHub pipeline (no AI step).
+"""v0.5-fit + blend pick engine, ported into the GitHub pipeline (no AI step).
+Pick of record flagr50 from Dec 2, 2026 (tdizzy pt503u):
+  flagr50 P(a) = logistic(a_market * logit(no-vig P(a)) + b_stats * logit(p50_a) + c_flag * max(0,g50)*s + d_five * five * s + e_hit * hit_d)
+  p50 = r50 market-free stats model (model/stats50.py), g50 = p50(fav) - no-vig P(fav); coefficients model/flagr50.json.
+  If p50 is missing for a bout (UFC debutant side or stats-model failure) the pick falls back to flagb5h below (marked 'fallback').
+  flagb5h is always computed and logged as the comparison shadow (p_flagb5h).
+Earlier (pick of record flagb5h TRIAL from Nov 30, 2026; flagb5 and blend70 logged as shadows):
 Same maths as the analyst's backtest/tools/v05fit.py (pick of record = LIVE.json pick_of_record):
   z    = sum_r w_r (row_a - row_b) + w_age (age_a - age_b) + w_n (log1p n_a - log1p n_b)   (16 stats-proxy rows, 1-10, pre-fight)
   flagb5  P(a) = logistic(a_market * logit(no-vig P(a)) + b_ratings * z + c_flag * max(0,g)*s + d_five * five * s)
@@ -18,9 +24,10 @@ DRMAP={'Striking offence':'str_off','Striking defence':'str_def','Wrestling offe
 G_NEAR=58; G1_OUT=730; G1_ACTIVE=365; G2_A=365; G2_B=730; G3_FAV=65.0
 LIVE=json.load(open(HERE+'/LIVE.json')); VW=json.load(open(HERE+'/'+LIVE['file'])); W=dict(zip(VW['cols'],VW['w']))
 MODE=LIVE.get('pick_of_record','blend70')
-FLAGB_MODES=('flagb','flagb5','flagb5h')
+FLAGB_MODES=('flagb','flagb5','flagb5h','flagr50')   # flagr50 keeps flagb5h as shadow/fallback
 B70=json.load(open(HERE+'/blend.json'))['shadows']['blend70']   # earlier pick of record, kept as a comparison shadow
 FB=json.load(open(HERE+'/flagb.json')) if MODE in FLAGB_MODES else None   # flagb / flagb5 / flagb5h (Nov 30, 2026); e_hit is trial-only
+FR=json.load(open(HERE+'/flagr50.json')) if MODE=='flagr50' else None   # flagr50 (Dec 2, 2026)
 BL=FB if MODE in FLAGB_MODES else (VW.get(MODE) or json.load(open(HERE+'/blend.json'))['shadows'][MODE])
 REF=json.load(open(HERE+'/v05_ref.json')); RW={k:np.array(v) for k,v in REF['rw'].items()}; REACH={k:np.array(v) for k,v in REF['reach'].items()}; RALL=np.array(REF['reach_all'])
 _FE=_DR=None
@@ -61,7 +68,7 @@ def hit_term(mirror_a,mirror_b,d,wc):
     """hit_shrunk_A - hit_shrunk_B (r34 / flagb5h trial): 0 if either side is invalid."""
     try: return float(HIT.diff(mirror_a or '', mirror_b or '', d, wc))
     except Exception: return 0.0
-def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None,five=0):
+def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None,five=0,p50=None):
     """mirror_* = UFCStats names (None = debut); d = fight date; p_mkt_a = no-vig market P(a) or None.
     Returns dict(p_a, side, conf, guards, z) or None when there is nothing to score."""
     div=div_of(wc); P={}
@@ -77,8 +84,12 @@ def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None,five=0
     extra=0.0
     if MODE in FLAGB_MODES:
         extra=BL['c_flag']*flag_term(est_a,p_mkt_a)+BL.get('d_five',0.0)*five_term(five,p_mkt_a)
-        if MODE=='flagb5h': extra+=BL.get('e_hit',0.0)*hit_d
+        if MODE in ('flagb5h','flagr50'): extra+=BL.get('e_hit',0.0)*hit_d
     pl=sig(BL['a_market']*m_+BL['b_ratings']*z+extra)
+    p_fb5h=pl; used='flagb5h' if MODE=='flagr50' else MODE; z50=None
+    if MODE=='flagr50' and p50 is not None and p_mkt_a is not None:
+        z50=lg(p50/100)
+        pl=sig(FR['a_market']*m_+FR['b_stats']*z50+FR['c_flag']*flag_term(p50,p_mkt_a)+FR['d_five']*five_term(five,p_mkt_a)+FR['e_hit']*hit_d); used='flagr50'
     # flagb5 shadow (same four coefficients, no e_hit) so the trial can be compared fight by fight
     p5=sig(BL['a_market']*m_+BL['b_ratings']*z+(BL['c_flag']*flag_term(est_a,p_mkt_a)+BL.get('d_five',0.0)*five_term(five,p_mkt_a) if MODE in FLAGB_MODES else 0.0)) if MODE in FLAGB_MODES else p70
     fav=None if p_mkt_a is None or p_mkt_a==0.5 else ('a' if p_mkt_a>0.5 else 'b')
@@ -97,4 +108,5 @@ def score(mirror_a,mirror_b,d,wc,p_mkt_a,age_a=None,age_b=None,est_a=None,five=0
         cap=60 if l2>=G2_B else 70
         if conf>cap: conf=cap; fired.append('G2')
     p_side=pl if side=='a' else 1-pl
-    return dict(side=side,conf=int(round(conf)),p_a=round(pl,4),z=round(z,4),guards=fired,mode=MODE,weights=LIVE['file']+(' + '+FB['version'] if FB else ''),p_model=round(p_side,4),p_blend70=round(p70,4),p_flagb5=round(p5,4),hit_d=round(hit_d,4) if MODE in FLAGB_MODES else None)
+    wts=(FR['version']+' + stats50' if used=='flagr50' else LIVE['file']+(' + '+FB['version'] if FB else '')+(' (fallback: no p50)' if MODE=='flagr50' else ''))
+    return dict(side=side,conf=int(round(conf)),p_a=round(pl,4),z=round(z,4),guards=fired,mode=MODE,used=used,z50=None if z50 is None else round(z50,4),p_flagb5h=round(p_fb5h,4),weights=wts,p_model=round(p_side,4),p_blend70=round(p70,4),p_flagb5=round(p5,4),hit_d=round(hit_d,4) if MODE in FLAGB_MODES else None)

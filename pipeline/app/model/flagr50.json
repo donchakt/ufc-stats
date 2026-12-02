@@ -1,0 +1,20 @@
+{
+ "version": "flagr50-2026-12-02",
+ "mode": "flagr50",
+ "formula": "P(a)=logistic(a_market*logit(no-vig P(a)) + b_stats*logit(p50_a) + c_flag*max(0,g)*s + d_five*five*s + e_hit*hit_d); p50 = r50 market-free stats model (model/stats50.py, refit every run); g = p50(fav) - no-vig P(fav) as a fraction, s=+1 if a is the market favourite else -1; five = scheduled 5 rounds; hit_d = clean-hittability differential (as flagb5h). Fallback when p50 is missing (debutant side or stats model failure): flagb5h (model/flagb.json).",
+ "a_market": 1.0445,
+ "b_stats": 0.1893,
+ "c_flag": 1.4382,
+ "d_five": -0.3214,
+ "e_hit": 0.2213,
+ "fitted_on": "2019-01-01..2023-12-31 (n=1752 graded fights with closing odds, model/r50_hist.csv; p50 walk-forward)",
+ "validated": "r50 (/workspace/ufc-exp/r50 step3b): fit 2019-21 -> 2022-23 log loss 0.5957 (68.8%) vs flagb5h-structure refit 0.5980; fit 2019-23 -> 2024+ (n=971) 0.5734 / 71.2% vs live flagb5h 0.5784 / 70.75% (dll -0.0050, 95% CI about -0.0086..-0.0017). Market 0.5850 / 70.2%.",
+ "display": {
+  "note": "Shown stats estimate (app 'est') = logistic(w_p50*logit(p50) + w_sd*logit(old gap+age+Sherdog estimate) + w_hit*hit_d); market-free. Walk-forward 2024+ log loss 0.5984 / 68.6% vs old 0.6147 / 66.9%.",
+  "w_p50": 0.5901,
+  "w_sd": 0.6397,
+  "w_hit": 0.1936,
+  "fitted_on": "2019-01-19..2026-11-21 (n=2723, model/r50_hist.csv)"
+ },
+ "history": []
+}
