@@ -1,5 +1,5 @@
 {
-"asof": "Dec 2, 2026 5:43 PM CST",
+"asof": "Dec 2, 2026 5:47 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -545,7 +545,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 1,
-"p1": 0.2183,
+"p1": 0.2201,
 "f1": {
 "name": "Chris Ewert",
 "slug": "chris-ewert-23352",
@@ -557,8 +557,8 @@
 "f2": {
 "name": "Damian Pinas",
 "slug": "damian-pinas-19989",
-"med": -970,
-"best": -970,
+"med": -872,
+"best": -872,
 "book": "Kalshi",
 "nb": 1
 }
@@ -618,12 +618,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 1,
-"p1": 0.2375,
+"p1": 0.2177,
 "f1": {
 "name": "Junior Tafa",
 "slug": "junior-tafa-14832",
-"med": 317,
-"best": 317,
+"med": 355,
+"best": 355,
 "book": "Polymarket",
 "nb": 1,
 "open": 265
@@ -631,8 +631,8 @@
 "f2": {
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
-"med": -335,
-"best": -335,
+"med": -376,
+"best": -376,
 "book": "Polymarket",
 "nb": 1,
 "open": -325
