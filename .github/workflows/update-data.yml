@@ -6,7 +6,11 @@ name: Update data
 #          (daily 11:37 UTC, Saturday 23:37 UTC, Sunday 06:37 UTC, and manual "full" dispatch). Odds-only
 #          runs do not touch rankings. A failed fetch is retried, then flagged if the cache is used or is
 #          older than 8 days; the app rankings tab and the data-health issue show the warning.
-#   odds = BestFightOdds lines only (rebuild + publish only when a line moved)
+#   odds = BestFightOdds lines only (rebuild + publish only when a line moved).
+#          Also re-fetches UFC.com event pages for upcoming cards in the next 8 days and
+#          compares the parsed bout list (fighter pairs only) to the cached pages. If the
+#          card changed, this job upgrades to a full run ('odds -> full: card change detected').
+#          A UFC.com fetch failure is ignored and the odds run continues as before.
 # The bot's push triggers the normal GitHub Pages build (pages-build-deployment).
 # Every run also runs a health check and keeps one GitHub issue (label: data-health) listing anything that needs a fix.
 # Cron times are UTC (Saskatoon = UTC-6). GitHub may start scheduled runs late (often 5-30 min) at busy times.
@@ -86,7 +90,12 @@ jobs:
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -A index.html data.json manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png pipeline
           if git diff --cached --quiet; then echo "No changes to publish"; echo "pushed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -m "Data update ($(date '+%b %-d, %Y %-I:%M %p') CST, ${{ steps.mode.outputs.mode }})"
+          mode="${{ steps.mode.outputs.mode }}"
+          if [ -f pipeline/app/cache/run_report.json ]; then
+            note=$(jq -r '.mode_note // empty' pipeline/app/cache/run_report.json)
+            [ -n "$note" ] && mode="$note"
+          fi
+          git commit -m "Data update ($(date '+%b %-d, %Y %-I:%M %p') CST, $mode)"
           for i in 1 2 3; do
             if git pull --rebase --quiet; then
               if git push; then echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi

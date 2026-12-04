@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """UFC Stats app data pipeline (run by .github/workflows/update-data.yml, or by hand).
   python3 pipeline/run.py full   # UFCStats data + UFC.com events/rankings/athletes + news + odds -> rebuild -> publish
-  python3 pipeline/run.py odds   # BestFightOdds only; rebuild + publish only if the lines changed
+  python3 pipeline/run.py odds   # BestFightOdds only; also re-checks UFC.com event pages for cards in the next 8 days
+                                 # and upgrades this run to full if the parsed bout list changed
 Publishing = writing index.html + data.json at the repo root (the workflow commits them if they changed).
 Safety: every new build is checked against the last published data.json. If a critical source fails or the result looks
 broken (no events, an event with no bouts, fighter count down >20%, rankings missing ...), nothing is published, the
@@ -12,7 +13,8 @@ os.environ.setdefault('TZ','America/Regina');
 try: time.tzset()
 except AttributeError: pass
 MODE=(sys.argv[1:] or ['full'])[0]
-STATE=A+'/cache/run_report.json'; REPORT=dict(mode=MODE,started=dt.datetime.now().isoformat(timespec='seconds'),steps={},problems=[])
+STARTED=MODE
+STATE=A+'/cache/run_report.json'; REPORT=dict(mode=MODE,mode_started=STARTED,started=dt.datetime.now().isoformat(timespec='seconds'),steps={},problems=[])
 def step(name,script,*args,fatal=True,ok_codes=(0,)):
     t=time.time(); r=subprocess.run([sys.executable,A+'/'+script,*args],cwd=A,capture_output=True,text=True)
     out=(r.stdout+r.stderr).strip(); print(f'--- {name} ({time.time()-t:.0f}s, exit {r.returncode})\n'+out[-3000:],flush=True)
@@ -50,6 +52,23 @@ def validate():
         if ob>=10 and nb<0.3*ob: bad.append(f'bouts with odds dropped sharply ({ob} -> {nb})')
     return bad
 backup()
+if MODE not in ('full','odds'): sys.exit('mode must be full or odds')
+if MODE=='odds':
+    # Cheap UFC.com event-page check for late card changes (next 8 days). Fetch/parse failure
+    # must not fail the odds run. A real bout-list change upgrades this job to a full run.
+    r=step('Card check','check_card.py',fatal=False)
+    out=(r.stdout or '')+(r.stderr or '')
+    if 'CARD_CHANGED=1' in out:
+        print('odds -> full: card change detected',flush=True)
+        MODE='full'
+        REPORT['mode']='full'
+        REPORT['mode_note']='odds -> full: card change detected'
+        REPORT['card_check']='changed'
+    elif 'CARD_CHECK_FAILED=1' in out:
+        print('card check failed - continuing as odds',flush=True)
+        REPORT['card_check']='failed'
+    else:
+        REPORT['card_check']='unchanged'
 if MODE=='full':
     step('UFCStats data','update_mirror.py',fatal=False)
     step('UFC.com pages','fetch_sources.py')          # exit 2 = events/rankings failed or layout changed -> abort
@@ -64,8 +83,8 @@ elif MODE=='odds':
         if d.returncode!=10:
             REPORT['published']=False; save(); print('odds unchanged - nothing to publish'); sys.exit(0)
         print('odds unchanged, but model picks are due to lock - rebuilding')
-else: sys.exit('mode must be full or odds')
-if MODE=='full':   # weekly refit of the rating weights on past fights (Mondays, or if the last fit is over 8 days old)
+# weekly refit only on a scheduled/manual full run, not when an odds run was upgraded after a card change
+if MODE=='full' and STARTED=='full':   # weekly refit of the rating weights on past fights (Mondays, or if the last fit is over 8 days old)
     wf=A+'/weights_fit.json'
     try: age=(dt.datetime.now()-dt.datetime.fromisoformat(json.load(open(wf))['fitted'])).days
     except Exception: age=99

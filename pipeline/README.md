@@ -6,13 +6,14 @@ The site (`index.html` + `data.json` at the repo root) is rebuilt by GitHub Acti
 |---|---|---|
 | Daily ~5:37 AM | full | UFCStats fight data, UFC.com events/results/rankings/athlete pages, news feeds, odds → rebuild |
 | Sat ~5:37 PM, Sun ~12:37 AM | full | fight-night card changes and results |
-| Every 3 h (hourly Fri/Sat UTC) | odds | BestFightOdds lines; publishes only if a line moved |
+| Every 3 h (hourly Fri/Sat UTC) | odds | BestFightOdds lines; also re-checks UFC.com event pages for cards in the next 8 days and upgrades the run to full if the parsed bout list changed; publishes only if a line moved or the card changed |
 | Any time | either | Actions tab → *Update data* → *Run workflow* |
 
-`python3 pipeline/run.py full|odds` runs the same thing locally (stdlib Python + curl).
+`python3 pipeline/run.py full|odds` runs the same thing locally (stdlib Python + curl). An odds run that detects a late UFC.com card change (added, removed, or swapped fighter pairs on an event in the next 8 days) prints `odds -> full: card change detected` and continues as a full run in the same job. The check compares parsed bouts only, so title or rank noise on the page is ignored; if the UFC.com fetch fails, the odds run continues unchanged.
 
 Steps (all in `pipeline/app/`): `update_mirror.py` (UFCStats CSVs from the public Greco1899 scrape) → `fetch_sources.py`
-(UFC.com) → `fetch_news.py` (RSS headlines naming app fighters + `news_manual.json`) → `refresh_odds.py` (BestFightOdds)
+(UFC.com) → `fetch_news.py` (RSS headlines naming app fighters + `news_manual.json`) → `refresh_odds.py` (BestFightOdds).
+Odds runs first call `check_card.py` (public UFC.com event pages for cards in the next 8 days) and may escalate to full.
 → `build_app_data.py` (ratings via `ratings.py`/`elo.py`/`areas.py`, stats estimate via `fit_overall.py`) → `make_html.py`
 (`ufc-stats-app.html` + `data.json`). The page embeds its data (works offline) and re-checks `data.json` on load, reloading
 once if a newer build exists.
