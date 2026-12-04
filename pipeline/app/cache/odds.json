@@ -1,5 +1,5 @@
 {
-"asof": "Dec 4, 2026 3:39 PM CST",
+"asof": "Dec 4, 2026 4:32 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -210,7 +210,7 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.6324,
+"p1": 0.6386,
 "rl": 2.5,
 "f1": {
 "name": "Abdul Hussein",
@@ -224,7 +224,7 @@
 "f2": {
 "name": "Hecher Sosa",
 "slug": "hecher-sosa-16785",
-"med": 160,
+"med": 165,
 "best": 178,
 "book": "Polymarket",
 "nb": 7,
@@ -670,13 +670,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 4,
-"p1": 0.3242,
+"p1": 0.3293,
 "f1": {
 "name": "Chase Hooper",
 "slug": "chase-hooper-8425",
 "med": 195,
-"best": 203,
-"book": "Polymarket",
+"best": 195,
+"book": "BetRivers",
 "nb": 4,
 "open": 128
 },
@@ -684,7 +684,7 @@
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
 "med": -237,
-"best": -213,
+"best": -203,
 "book": "Polymarket",
 "nb": 4,
 "open": -150
