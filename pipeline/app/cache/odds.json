@@ -1,5 +1,5 @@
 {
-"asof": "Dec 4, 2026 1:18 AM CST",
+"asof": "Dec 4, 2026 1:33 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -469,7 +469,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 4,
-"p1": 0.6534,
+"p1": 0.655,
 "f1": {
 "name": "Brandon Moreno",
 "slug": "brandon-moreno-6681",
@@ -583,7 +583,7 @@
 "f2": {
 "name": "Michelle Montague",
 "slug": "michelle-montague-13411",
-"med": -138,
+"med": -137,
 "best": -127,
 "book": "Polymarket",
 "nb": 3,
@@ -620,11 +620,11 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 2,
-"p1": 0.3264,
+"p1": 0.3404,
 "f1": {
 "name": "Nilson Rojas",
 "slug": "nilson-rojas-22673",
-"med": 192,
+"med": 174,
 "best": 203,
 "book": "Polymarket",
 "nb": 2,
@@ -633,7 +633,7 @@
 "f2": {
 "name": "Roque Conceicao",
 "slug": "roque-conceicao-20065",
-"med": -241,
+"med": -246,
 "best": -213,
 "book": "Polymarket",
 "nb": 2,
@@ -645,12 +645,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 1,
-"p1": 0.3,
+"p1": 0.3065,
 "f1": {
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
-"med": 198,
-"best": 198,
+"med": 189,
+"best": 189,
 "book": "Kalshi",
 "nb": 1,
 "open": 224
@@ -695,11 +695,11 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 2,
-"p1": 0.2617,
+"p1": 0.2786,
 "f1": {
 "name": "Chris Gutierrez",
 "slug": "chris-gutierrez-4725",
-"med": 268,
+"med": 242,
 "best": 285,
 "book": "Polymarket",
 "nb": 2,
