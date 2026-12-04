@@ -375,18 +375,16 @@
      "sa": "smilla-sundell",
      "sb": "melissa-mullins",
      "first": null
-    }
-   },
-   "gone": {
+    },
     "jamall emmers|ramiro jimenez": {
      "a": "Jamall Emmers",
      "b": "Ramiro Jimenez",
      "sa": "jamall-emmers",
      "sb": "ramiro-jimenez",
-     "first": null,
-     "on": "2026-12-04"
+     "first": "2026-12-04"
     }
-   }
+   },
+   "gone": {}
   },
   "https://www.ufc.com/event/ufc-336": {
    "first": "2026-11-29",
