@@ -1,5 +1,5 @@
 {
-"asof": "Dec 5, 2026 1:02 AM CST",
+"asof": "Dec 5, 2026 1:52 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -392,7 +392,7 @@
 "event": "UFC Saudi Arabia",
 "url": "https://www.bestfightodds.com/events/ufc-saudi-arabia-4453",
 "n": 7,
-"p1": 0.5333,
+"p1": 0.5345,
 "rl": 2.5,
 "f1": {
 "name": "Matthieu Duclos",
@@ -406,7 +406,7 @@
 "f2": {
 "name": "Modestino Rodrigues",
 "slug": "modestino-rodrigues-23275",
-"med": 105,
+"med": 108,
 "best": 113,
 "book": "Polymarket",
 "nb": 7,
@@ -532,7 +532,7 @@
 "f2": {
 "name": "Damian Pinas",
 "slug": "damian-pinas-19989",
-"med": -566,
+"med": -662,
 "best": -525,
 "book": "Polymarket",
 "nb": 3,
