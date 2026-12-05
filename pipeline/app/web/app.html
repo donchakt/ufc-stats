@@ -206,6 +206,18 @@ details.cat .body{padding:0 0 8px;animation:vin .3s ease both}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 16px 12px}
 .kpi{background:#ffffff08;border:1px solid var(--ln);border-radius:14px;padding:9px 6px;text-align:center}
 .kpi b{display:block;font-family:var(--disp);font-size:22px;font-weight:700;line-height:1.1}.kpi span{font-size:10px;color:var(--mu);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* compact next-fight strip: only rendered when the fighter is booked on an upcoming card */
+.nf{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:10px 12px 10px 14px;border-radius:16px;text-align:left;color:var(--tx);background:var(--p1);border:1px solid var(--ln)}
+.nf:hover{background:#ffffff06}.nf .tx{flex:1;min-width:0}
+.nf .k{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.nf .n{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.nf .sub{font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf .nfp{display:flex;align-items:baseline;gap:8px;min-width:0;margin-top:2px;font-size:11.5px;font-weight:700}
+.nf .nfp .nums{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf .nfp b{color:var(--gold2);font-weight:800}
+.nf .nfp .mkt{color:var(--mu2);font-weight:600}
+.nf .nft{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;font-size:10.5px;color:var(--mu);font-weight:700}
+.nf .go{flex:none;font-size:22px;line-height:1;color:var(--mu);padding-left:2px}
 /* profile */
 .ph-hero{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--ln2);margin-bottom:14px;min-height:340px;background:linear-gradient(150deg,hsl(var(--hue) 70% 22%),#0c0c12 70%)}
 .ph-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07070af0 0,#07070a00 55%);pointer-events:none}
@@ -438,6 +450,12 @@ function mkt(b,mode){const o=b[11];if(!o||b[7]==null)return '';const pa=b[7];
  <div class="mkb"><span class="cw">${pa}%</span><div class="sb"><i class="sbr" style="--w:${pa}%"></i><i class="sbb"></i></div><span class="cb">${100-pa}%</span></div>
  <div class="mko">${side(o[0],o[7],0)}${side(o[1],o[8],1)}</div>
  <div class="mkf">Decimal odds from the median line · no-vig win % on the bar · Odds as of ${OAS()}</div></div>`}
+function todayISO(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Regina',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function nfDate(c){if(!c[7])return c[1]?esc(String(c[1]).replace(/, \d{4}/,''))+', CST':'';const d=new Date(c[7]+'T12:00:00-06:00');return d.toLocaleDateString('en-US',{timeZone:'America/Regina',weekday:'short',month:'short',day:'numeric'})+', CST'}
+function nextFight(i){const today=todayISO();for(let ci=0;ci<(D.cards||[]).length;ci++){const c=D.cards[ci];if(c[7]&&c[7]<today)continue;const bs=c[6]||[];for(let bi=0;bi<bs.length;bi++){const b=bs[bi];if(b[2]===i||b[3]===i)return [ci,bi,c,b]}}return null}
+function nextFightStrip(i){const hit=nextFight(i);if(!hit)return '';const [ci,bi,c,b]=hit,opp=b[2]===i?b[3]:b[2],five=bi===0||/title/i.test(b[1]||''),tag=[b[1]||'',five?'5 rds':''].filter(Boolean).join(' · '),k=b[12];
+ let pk='';if(k){const m=b[7]==null?null:(k[0]?100-b[7]:b[7]);pk=`<div class="nfp"><span class="nums">Pick <b>${esc(lastN(k[0]?b[3]:b[2]))} ${k[1]}%</b>${m!=null?` <span class="mkt">· market ${m}%</span>`:''}</span>${tag?`<span class="nft">${esc(tag)}</span>`:''}</div>`}else if(tag)pk=`<div class="nfp"><span class="nft">${esc(tag)}</span></div>`;
+ return `<button type="button" class="nf" data-m="${ci}-${bi}" aria-label="Next fight, versus ${esc(nameOf(opp))}"><div class="tx"><div class="k">Next fight · ${nfDate(c)}</div><div class="n">vs ${esc(nameOf(opp))}</div><div class="sub">${esc(c[0])}</div>${pk}</div><span class="go" aria-hidden="true">›</span></button>`}
 function bookedBout(a,b){for(let i=0;i<D.cards.length;i++)for(const x of D.cards[i][6])if((x[2]===a&&x[3]===b)||(x[2]===b&&x[3]===a))return [x,x[2]===b];return null}
 function flipB(x){const o=x[11];return Object.assign(x.slice(),{7:x[7]==null?null:100-x[7],11:o?[o[1],o[0],o[4],o[5],o[2],o[3],o[6],o[8],o[7],o[9]==null?null:100-o[9]]:o})}
 function probRow(lab,cls,pa,extra){return `<div class="pr"><div class="lb"><span class="src ${cls}">${lab}</span><span>${extra||''}</span></div><div class="row"><span class="cw">${pa}%</span><div class="sb"><i class="sbr" style="--w:${pa}%"></i><i class="sbb"></i></div><span class="cb">${100-pa}%</span></div></div>`}
@@ -581,6 +599,7 @@ const disc=(t,l)=>`<div class="ring" style="width:52px;height:52px;border-radius
 function profile(i){const f=F[i];const rec=(f.rec||'').split('-');const r=f.rt;
  let h=`<div class="view"><div class="ph-hero" style="--hue:${hueOf(f.div)}">${photo(f,'cut','r')}<div class="inf">${f.nick?`<div class="nick">"${esc(f.nick)}"</div>`:''}<div class="big">${esc(f.name)}</div><div class="bg">${badges(f)}<span class="badge b-small">${esc(f.div||'')}</span></div>
  <div class="wld">${rec.length>=2?`<div class="w"><b>${esc(rec[0])}</b><span>WINS</span></div><div class="l"><b>${esc(rec[1])}</b><span>LOSSES</span></div><div class="d"><b>${esc(rec[2]||0)}</b><span>DRAWS</span></div>`:''}</div>${physChips(f)}</div></div>`;
+ h+=nextFightStrip(i);
  let rb=`<div class="rt-blk">${RR(f,104,'OVERALL')}<div class="parts3">${r?[['Results',r[10],'#ff4d58',r[9]?'Elo '+r[9]:''],['Skill',r[11],'#6aa2ff','opp.-adjusted'],['Ranking',r[12],'#f2b23a',f.rank?'':'from results']].map(([l,v,c,s])=>`<div>${ring(v,58,c)}<div style="margin-top:5px">${l}</div><div style="font-weight:500;letter-spacing:0;text-transform:none;color:var(--mu2)">${s}</div></div>`).join(''):'<div class="sub">Not rated yet: no UFC fight data (debut).</div>'}</div></div>`;
  if(r)rb+=`<div style="padding:0 16px 14px">${[['Striking',1],['Wrestling',2],['Grappling',3],['Defence',4],['Cardio / durability',5]].map(([l,k])=>{const row=`<div class="srow" style="padding:5px 0"><div class="lb"><span>${l}</span><b style="color:${rcol(r[k])}">${r[k].toFixed(1)}</b></div><div class="bar"><i style="--w:${r[k]*10}%"></i></div></div>`;const sb=f.sub&&f.sub[k-1];return sb?`<details class="ad"><summary>${row}</summary><div class="subs">${sb.map(([a,v])=>`<div class="sbr2"><span>${esc(a)}</span><div class="bar"><i style="--w:${v*10}%"></i></div><b style="color:${rcol(v)}">${v.toFixed(1)}</b></div>`).join('')}</div></details>`:row}).join('')}<div class="ds" style="margin-top:6px">Tap an area for its sub-scores (opponent-adjusted, recent fights weighted more; 5.5 = UFC average, 9.5+ = truly elite).</div></div><div class="note">Overall = ${WP("RES",40)}% results vs. quality of opposition + ${WP("SKILL",30)}% skill (stats adjusted for opponent strength) + ${WP("RANK",30)}% UFC ranking (unranked: implied from results)${D.fit.settings&&D.fit.settings.BMAX<0.01?'':', plus a résumé bonus for wins over top-level opponents'}. The scale settings (results, ranking, unranked cap) are fitted the same way. Weights fitted on ${D.fit.wfit?D.fit.wfit.n_all.toLocaleString():"past"} UFC fights and checked on held-out 2022+ fights.${r[15]==1?' Prospect: few UFC fights, so the pro record is used as a light prior.':''}</div>`;
  h+=`<div class="card">${accRow('Rating',r?ring(r[0],52,rcol(r[0]),'OVR'):ring(null,52,'#555'),'Rating breakdown',r?`Results ${r[10].toFixed(1)} · Skill ${r[11].toFixed(1)} · Ranking ${r[12].toFixed(1)}`:'Not rated yet (debut)',rb)}`;
@@ -704,6 +723,8 @@ function render(mode,y){mode=mode||'in';chrome();const k=viewKey(tab,stack);let 
 function wire(root){root=root||curPane||$('#main');const Q=s=>root.querySelectorAll(s),Q1=s=>root.querySelector(s);
  Q('[data-f]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();push(['f',+e.dataset.f])});
  Q('[data-c]').forEach(e=>e.onclick=()=>push(['e',+e.dataset.c]));
+ Q('[data-m]').forEach(e=>e.onclick=()=>{const [c,b]=e.dataset.m.split('-').map(Number);if(D.cards[c]&&D.cards[c][6][b])push(['m',c,b])});
+
  Q('[data-pl]').forEach(e=>e.onclick=()=>push(['p',+e.dataset.pl]));
  Q('[data-pk]').forEach(e=>e.onclick=()=>{const [bi,s]=e.dataset.pk.split(',').map(Number),ci=stack[stack.length-1][1];const m=PSEL[ci]||(PSEL[ci]={});if(m[bi]===s)delete m[bi];else m[bi]=s;render('in',scrollY)});
  {const pi=Q1('#pbo');if(pi)pi.oninput=()=>{PBO[+pi.dataset.ci]=pi.value;const o=Q1('#pbv');if(o)o.innerHTML=pverdict(+o.dataset.p,parseFloat(pi.value.replace(',','.')))}}

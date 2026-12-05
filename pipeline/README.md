@@ -60,3 +60,6 @@ shown when n ≥ 40). Re-run it by hand only if the leg rule or rating model cha
   0.25-yr start only won by noise). Tested and rejected (held-out not better): extra gain for beating ELITE-rated opponents /
   smaller loss to them (elo.update EW/LS, kept neutral), résumé bonus with a fitted elite threshold (bonus still fits to 0;
   `FIT_Q=1` to retest). Weekly refits warm-start from the last accepted fit for stable ratings.
+
+## Next fight strip on fighter profiles (Dec 5, 2026)
+When a fighter is booked on an upcoming card the app already has (the same UFC.com card data used for Events, including after an odds-run card-change check), their profile shows one compact strip under the photo: opponent, event name, date (America/Regina, labelled CST), and the live model pick with its win % next to the market %, using the same numbers as the event/picks page. A weight-class or "5 rds" tag is included when it fits on that line. The strip links to the matchup. If the fighter is not booked, nothing is rendered (no empty state or "no upcoming fight" text). A replacement (for example Magomedov → Kopylov) drops the old fighter's strip and adds the new one on the next full or odds run. Built into `web/app.html` and published by `make_html.py` on every run; no manual weekly step and no change to the pick model or weights.
