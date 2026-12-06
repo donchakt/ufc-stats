@@ -18,7 +18,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": 54.1,
    "flag": null,
    "flag_gap": -5.0,
@@ -40,7 +40,10 @@
    "est_sd": 56.8,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|islam dulatov|levan chokheli": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -58,7 +61,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "L",
    "est_a": 49.4,
    "flag": null,
    "flag_gap": -8.8,
@@ -80,7 +83,10 @@
    "est_sd": 43.6,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|akbar abdullaev|mairon santos": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -98,7 +104,7 @@
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "L",
    "est_a": null,
    "flag": null,
    "flag_gap": null,
@@ -118,7 +124,10 @@
    "est_sd": null,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|ion cutelaba|magomed tuchalov": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -136,7 +145,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": 50.6,
    "flag": null,
    "flag_gap": -11.0,
@@ -158,7 +167,10 @@
    "est_sd": 64.6,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|gabriel santos|luke riley": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -176,7 +188,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": 60.3,
    "flag": "a",
    "flag_gap": 7.1,
@@ -198,7 +210,10 @@
    "est_sd": 65.9,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|bruno silva|jafel filho": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -216,7 +231,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": 36.7,
    "flag": "b",
    "flag_gap": 8.0,
@@ -238,7 +253,10 @@
    "est_sd": 37.9,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "b",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|ivan gnizditskiy|uran satybaldiev": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -256,7 +274,7 @@
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": null,
    "flag": null,
    "flag_gap": null,
@@ -276,7 +294,10 @@
    "est_sd": null,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|junyong park|marco tulio": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -294,7 +315,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "L",
    "est_a": 56.6,
    "flag": null,
    "flag_gap": -5.1,
@@ -316,7 +337,10 @@
    "est_sd": 53.7,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "b",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|mahammadali osmanli|pavel andrusca": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -334,7 +358,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": 66.6,
    "flag": "a",
    "flag_gap": 11.7,
@@ -356,7 +380,10 @@
    "est_sd": 71.6,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|matthieu duclos|modestino rodrigues": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -374,7 +401,7 @@
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": null,
    "flag": null,
    "flag_gap": null,
@@ -394,7 +421,10 @@
    "est_sd": null,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "b",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|abdul hussein|hecher sosa": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -412,7 +442,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": 60.5,
    "flag": null,
    "flag_gap": -2.5,
@@ -434,7 +464,10 @@
    "est_sd": 65.1,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-05|elves brener|mateusz rebecki": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -452,7 +485,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "L",
    "est_a": 62.1,
    "flag": "a",
    "flag_gap": 6.2,
@@ -474,7 +507,10 @@
    "est_sd": 61.2,
    "hit_d": -0.544,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "b",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-12|charles oliveira|diego lopes": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -487,32 +523,39 @@
    "side": "a",
    "pick": "Charles Oliveira",
    "conf": 51,
-   "p_a": 0.5067,
-   "mkt_a": 56.9,
+   "p_a": 0.5055,
+   "mkt_a": 56.8,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 33.7,
+   "est_a": 33.6,
    "flag": null,
    "flag_gap": -23.2,
-   "z": -0.6767,
+   "z": -0.6812,
    "five": 1,
    "five_src": "main-event",
    "shadow": {
-    "b70": 0.4978,
-    "flagb5": 0.4654,
-    "flagb5h": 0.5116,
+    "b70": 0.4969,
+    "flagb5": 0.4644,
+    "flagb5h": 0.5105,
     "hit_d": 0.842,
-    "vb": 0.5575,
-    "rb": 0.5479
+    "vb": 0.5564,
+    "rb": 0.5469
    },
    "used": "flagr50",
-   "p50": 33.7,
+   "p50": 33.6,
    "est_gapage": 46.2,
    "z_v05": -0.47,
    "est_sd": 47.7,
-   "hit_d": 0.842
+   "hit_d": 0.842,
+   "v44": {
+    "side": "b",
+    "conf": 73,
+    "src": "est",
+    "dis": true,
+    "asof": null
+   }
   },
   "2026-12-12|alex pereira|sergei pavlovich": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -525,16 +568,16 @@
    "side": "b",
    "pick": "Sergei Pavlovich",
    "conf": 71,
-   "p_a": 0.2901,
+   "p_a": 0.2896,
    "mkt_a": 36.6,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 29.0,
+   "est_a": 28.9,
    "flag": "b",
-   "flag_gap": 7.6,
-   "z": -0.8954,
+   "flag_gap": 7.7,
+   "z": -0.9002,
    "five": 0,
    "five_src": "default-3",
    "shadow": {
@@ -546,11 +589,18 @@
     "rb": 0.3321
    },
    "used": "flagr50",
-   "p50": 29.0,
+   "p50": 28.9,
    "est_gapage": 39.8,
    "z_v05": -0.5495,
    "est_sd": 37.7,
-   "hit_d": -0.1911
+   "hit_d": -0.1911,
+   "v44": {
+    "side": "a",
+    "conf": 55,
+    "src": "est",
+    "dis": true,
+    "asof": null
+   }
   },
   "2027-01-23|gabriel bonfim|sean brady": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -563,16 +613,16 @@
    "side": "b",
    "pick": "Gabriel Bonfim",
    "conf": 52,
-   "p_a": 0.4823,
+   "p_a": 0.4818,
    "mkt_a": 42.5,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 45.6,
+   "est_a": 45.3,
    "flag": null,
-   "flag_gap": -3.1,
-   "z": -0.1765,
+   "flag_gap": -2.8,
+   "z": -0.1886,
    "five": 1,
    "five_src": "main-event",
    "shadow": {
@@ -584,11 +634,18 @@
     "rb": 0.4075
    },
    "used": "flagr50",
-   "p50": 45.6,
+   "p50": 45.3,
    "est_gapage": 40.0,
    "z_v05": -0.2548,
    "est_sd": 37.9,
-   "hit_d": -0.194
+   "hit_d": -0.194,
+   "v44": {
+    "side": "a",
+    "conf": 75,
+    "src": "tables",
+    "dis": true,
+    "asof": null
+   }
   },
   "2027-02-06|benoit saint denis|quillan salkilld": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -601,16 +658,16 @@
    "side": "a",
    "pick": "Quillan Salkilld",
    "conf": 71,
-   "p_a": 0.7113,
+   "p_a": 0.7117,
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 72.0,
+   "est_a": 72.2,
    "flag": null,
-   "flag_gap": -1.1,
-   "z": 0.9445,
+   "flag_gap": -0.9,
+   "z": 0.9544,
    "five": 1,
    "five_src": "main-event",
    "shadow": {
@@ -622,11 +679,18 @@
     "rb": 0.7847
    },
    "used": "flagr50",
-   "p50": 72.0,
+   "p50": 72.2,
    "est_gapage": 69.2,
    "z_v05": 1.1029,
    "est_sd": 68.3,
-   "hit_d": 0.0
+   "hit_d": 0.0,
+   "v44": {
+    "side": "a",
+    "conf": 85,
+    "src": "est",
+    "dis": false,
+    "asof": null
+   }
   },
   "2027-02-06|bogdan guskov|robert whittaker": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -639,16 +703,16 @@
    "side": "b",
    "pick": "Robert Whittaker",
    "conf": 60,
-   "p_a": 0.4001,
+   "p_a": 0.4006,
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 38.5,
+   "est_a": 38.6,
    "flag": null,
-   "flag_gap": 4.8,
-   "z": -0.4684,
+   "flag_gap": 4.7,
+   "z": -0.4642,
    "five": 0,
    "five_src": "default-3",
    "shadow": {
@@ -660,11 +724,18 @@
     "rb": 0.3959
    },
    "used": "flagr50",
-   "p50": 38.5,
+   "p50": 38.6,
    "est_gapage": 41.8,
    "z_v05": -0.6414,
    "est_sd": 43.6,
-   "hit_d": 0.155
+   "hit_d": 0.155,
+   "v44": {
+    "side": "a",
+    "conf": 55,
+    "src": "est",
+    "dis": true,
+    "asof": null
+   }
   },
   "2026-12-05|anvarbek daniyalbekov|robert bryczek": {
    "ev": "UFC Fight Night: Adesanya vs Kopylov",
@@ -682,7 +753,7 @@
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "W",
    "est_a": null,
    "flag": null,
    "flag_gap": null,
@@ -702,7 +773,10 @@
    "est_sd": null,
    "hit_d": 0.0,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "a",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-12|brandon moreno|charles johnson": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -719,7 +793,7 @@
    "mkt_a": 66.9,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
    "est_a": 68.0,
    "flag": null,
@@ -740,7 +814,14 @@
    "est_gapage": 64.8,
    "z_v05": 0.6816,
    "est_sd": 63.9,
-   "hit_d": -0.3578
+   "hit_d": -0.3578,
+   "v44": {
+    "side": "a",
+    "conf": 83,
+    "src": "tables",
+    "dis": false,
+    "asof": null
+   }
   },
   "2026-12-12|ethyn ewing|kyler phillips": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -753,16 +834,16 @@
    "side": "b",
    "pick": "Ethyn Ewing",
    "conf": 72,
-   "p_a": 0.281,
+   "p_a": 0.2812,
    "mkt_a": 29.9,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 43.5,
+   "est_a": 43.6,
    "flag": null,
-   "flag_gap": -13.6,
-   "z": -0.2615,
+   "flag_gap": -13.7,
+   "z": -0.2574,
    "five": 0,
    "five_src": "default-3",
    "shadow": {
@@ -774,11 +855,18 @@
     "rb": 0.3091
    },
    "used": "flagr50",
-   "p50": 43.5,
+   "p50": 43.6,
    "est_gapage": 34.2,
    "z_v05": 0.4446,
    "est_sd": 38.3,
-   "hit_d": 0.0
+   "hit_d": 0.0,
+   "v44": {
+    "side": "b",
+    "conf": 70,
+    "src": "est",
+    "dis": false,
+    "asof": null
+   }
   },
   "2026-12-12|jacqueline cavalcanti|michelle montague": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -795,7 +883,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
    "est_a": 64.7,
    "flag": null,
@@ -816,7 +904,14 @@
    "est_gapage": 59.6,
    "z_v05": 0.759,
    "est_sd": 48.4,
-   "hit_d": 0.0
+   "hit_d": 0.0,
+   "v44": {
+    "side": "a",
+    "conf": 83,
+    "src": "est",
+    "dis": true,
+    "asof": null
+   }
   },
   "2026-12-12|junior tafa|quentin pasley": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -829,11 +924,11 @@
    "side": "a",
    "pick": "Quentin Pasley",
    "conf": 76,
-   "p_a": 0.7632,
-   "mkt_a": 74.2,
+   "p_a": 0.7622,
+   "mkt_a": 74.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
@@ -842,9 +937,9 @@
    "five": 0,
    "five_src": "default-3",
    "shadow": {
-    "b70": 0.7452,
-    "flagb5": 0.7632,
-    "flagb5h": 0.7632,
+    "b70": 0.7443,
+    "flagb5": 0.7622,
+    "flagb5h": 0.7622,
     "hit_d": 0.0
    },
    "used": "flagb5h",
@@ -865,16 +960,16 @@
    "side": "b",
    "pick": "Chris Padilla",
    "conf": 57,
-   "p_a": 0.4272,
+   "p_a": 0.4271,
    "mkt_a": 33.4,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 47.7,
+   "est_a": 47.6,
    "flag": null,
-   "flag_gap": -14.3,
-   "z": -0.0921,
+   "flag_gap": -14.2,
+   "z": -0.0961,
    "five": 0,
    "five_src": "default-3",
    "shadow": {
@@ -886,11 +981,18 @@
     "rb": 0.3249
    },
    "used": "flagr50",
-   "p50": 47.7,
+   "p50": 47.6,
    "est_gapage": 40.4,
    "z_v05": -0.0112,
    "est_sd": 40.4,
-   "hit_d": 2.0116
+   "hit_d": 2.0116,
+   "v44": {
+    "side": "b",
+    "conf": 85,
+    "src": "est",
+    "dis": false,
+    "asof": null
+   }
   },
   "2026-12-12|chris gutierrez|cody haddon": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -903,16 +1005,16 @@
    "side": "b",
    "pick": "Cody Haddon",
    "conf": 80,
-   "p_a": 0.2019,
+   "p_a": 0.2027,
    "mkt_a": 27.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
-   "est_a": 20.9,
+   "est_a": 21.1,
    "flag": "b",
-   "flag_gap": 6.2,
-   "z": -1.331,
+   "flag_gap": 6.0,
+   "z": -1.3189,
    "five": 0,
    "five_src": "default-3",
    "shadow": {
@@ -924,11 +1026,18 @@
     "rb": 0.2296
    },
    "used": "flagr50",
-   "p50": 20.9,
+   "p50": 21.1,
    "est_gapage": 36.8,
    "z_v05": -0.7686,
    "est_sd": 36.8,
-   "hit_d": 0.0
+   "hit_d": 0.0,
+   "v44": {
+    "side": "b",
+    "conf": 78,
+    "src": "est",
+    "dis": false,
+    "asof": null
+   }
   },
   "2026-12-12|nilson rojas|roque conceicao": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -941,11 +1050,11 @@
    "side": "a",
    "pick": "Roque Conceicao",
    "conf": 67,
-   "p_a": 0.6694,
-   "mkt_a": 66.3,
+   "p_a": 0.6673,
+   "mkt_a": 66.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
@@ -954,9 +1063,9 @@
    "five": 0,
    "five_src": "default-3",
    "shadow": {
-    "b70": 0.6407,
-    "flagb5": 0.6694,
-    "flagb5h": 0.6694,
+    "b70": 0.6389,
+    "flagb5": 0.6673,
+    "flagb5h": 0.6673,
     "hit_d": 0.0
    },
    "used": "flagb5h",
@@ -982,7 +1091,7 @@
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
    "computed_at": "2026-12-04T13:57:55-06:00",
-   "result": null,
+   "result": "L",
    "est_a": 43.5,
    "flag": null,
    "flag_gap": -17.8,
@@ -1004,7 +1113,10 @@
    "est_sd": 38.3,
    "hit_d": 0.0921,
    "frozen_at": "2026-12-04T13:57:55-06:00",
-   "frozen_how": "24h"
+   "frozen_how": "24h",
+   "winner": "b",
+   "graded_at": "2026-12-06T16:36:52-06:00",
+   "result_src": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   "2026-12-12|chris ewert|damian pinas": {
    "ev": "UFC 335: Oliveira vs Lopes",
@@ -1021,7 +1133,7 @@
    "mkt_a": 84.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
-   "computed_at": "2026-12-06T13:30:35-06:00",
+   "computed_at": "2026-12-06T16:36:52-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
@@ -1041,46 +1153,118 @@
    "z_v05": 1.1204,
    "est_sd": null,
    "hit_d": 0.0
+  },
+  "2026-12-12|john yannis|malcolm wellmaker": {
+   "ev": "UFC 335: Oliveira vs Lopes",
+   "ev_iso": "2026-12-12",
+   "ev_ts": 1797112800,
+   "a": "Malcolm Wellmaker",
+   "b": "John Yannis",
+   "sa": "malcolm-wellmaker",
+   "sb": "john-yannis",
+   "side": "a",
+   "pick": "Malcolm Wellmaker",
+   "conf": 60,
+   "p_a": 0.5966,
+   "mkt_a": 61.9,
+   "guards": [],
+   "model": "flagr50-2026-12-02 + stats50",
+   "computed_at": "2026-12-06T16:36:52-06:00",
+   "result": null,
+   "est_a": 35.2,
+   "flag": null,
+   "flag_gap": -26.7,
+   "z": -0.6103,
+   "five": 0,
+   "five_src": "default-3",
+   "shadow": {
+    "b70": 0.5487,
+    "flagb5": 0.6026,
+    "flagb5h": 0.6026,
+    "hit_d": 0.0,
+    "vb": 0.6121,
+    "rb": 0.6034
+   },
+   "used": "flagr50",
+   "p50": 35.2,
+   "est_gapage": 38.6,
+   "z_v05": -0.4321,
+   "est_sd": 38.6,
+   "hit_d": 0.0,
+   "v44": {
+    "side": "b",
+    "conf": 50,
+    "src": "est",
+    "dis": true,
+    "asof": null
+   }
   }
  },
  "record": {
   "start": "2026-12-05",
-  "w": 0,
-  "l": 0,
+  "w": 9,
+  "l": 5,
   "bands": [
    [
     "50-59%",
-    0,
-    0
+    4,
+    2
    ],
    [
     "60-69%",
-    0,
-    0
+    4,
+    2
    ],
    [
     "70%+",
-    0,
-    0
+    1,
+    1
    ]
   ],
   "with_fav": [
-   0,
-   0
+   9,
+   5
   ],
   "vs_fav": [
    0,
    0
   ],
   "fav": [
-   0,
-   0
+   9,
+   5
   ],
-  "last": null,
+  "last": "2026-12-06T16:36:52-06:00",
   "backtest": "Backtest (held-out fights Jan 2024 - Nov 2026, n=971, not live): model flagr50 (live from Dec 2, 2026) picked 71.2% of winners (log loss 0.5734) vs previous flagb5h 70.8% (0.5784); the betting favourite won 70.2%.",
-  "pending": 14
+  "pending": 0,
+  "v44": {
+   "n": 0,
+   "w": 0,
+   "l": 0,
+   "exp": 0.0,
+   "fav": [
+    0,
+    0
+   ],
+   "live": [
+    0,
+    0
+   ],
+   "est": 0,
+   "pending": 0
+  },
+  "flag": {
+   "n": 4,
+   "w": 3,
+   "l": 1,
+   "exp": 2.2,
+   "fav": [
+    3,
+    1
+   ],
+   "pending": 0
+  }
  },
- "updated": "2026-12-06T13:30:35-06:00",
+ "updated": "2026-12-06T16:36:52-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,

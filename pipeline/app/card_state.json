@@ -72,6 +72,13 @@
      "sa": "damian-pinas",
      "sb": "christopher-ewert",
      "first": "2026-12-04"
+    },
+    "john yannis|malcolm wellmaker": {
+     "a": "Malcolm Wellmaker",
+     "b": "John Yannis",
+     "sa": "malcolm-wellmaker",
+     "sb": "john-yannis",
+     "first": "2026-12-06"
     }
    },
    "gone": {
@@ -323,18 +330,16 @@
      "sa": "julien-leblanc",
      "sb": "vlasto-cepo",
      "first": null
-    }
-   },
-   "gone": {
+    },
     "gable steveson|terrance chatman": {
      "a": "Gable Steveson",
      "b": "Terrance Chatman",
      "sa": "gable-steveson",
      "sb": "terrance-chatman",
-     "first": null,
-     "on": "2026-12-06"
+     "first": "2026-12-06"
     }
-   }
+   },
+   "gone": {}
   },
   "https://www.ufc.com/event/ufc-fight-night-february-06-2027": {
    "first": "2026-11-29",
