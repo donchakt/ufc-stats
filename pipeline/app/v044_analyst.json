@@ -1,6 +1,6 @@
 {
  "cards": {},
- "note": "Written by ufc-analyst backtest/tools/publish_v044_app.py. tables = latest analyst 1-10 table per fighter profile; cards = real v0.4.4 results for cards not yet fought.",
+ "note": "Written by ufc-analyst backtest/tools/publish_v044_app.py. tables = latest 1-10 table per fighter profile (est=true if the heading contains prebuild); cards = real v0.4.4 results for cards not yet fought.",
  "tables": {
   "aaron-pico": {
    "asof": "2026-12-06",
@@ -130,6 +130,7 @@
   },
   "adam-livingston": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Adam Livingston",
    "rows": {
     "body work": 5.0,
@@ -184,6 +185,7 @@
   },
   "alden-coria": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Alden Coria",
    "rows": {
     "body work": 5.0,
@@ -265,6 +267,7 @@
   },
   "alex-pereira": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Alex Pereira",
    "rows": {
     "body work": 10.0,
@@ -504,6 +507,7 @@
   },
   "angela-hill": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Angela Hill",
    "rows": {
     "body work": 10.0,
@@ -531,6 +535,7 @@
   },
   "anna-melisano": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Anna Melisano",
    "rows": {
     "body work": 4.0,
@@ -664,6 +669,7 @@
   },
   "azamat-bekoev": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Azamat Bekoev",
    "rows": {
     "body work": 9.0,
@@ -743,6 +749,7 @@
   },
   "benoit-saint-denis": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "benoit-saint-denis",
    "rows": {
     "body work": 10.0,
@@ -823,6 +830,7 @@
   },
   "billy-quarantillo": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Billy Quarantillo",
    "rows": {
     "body work": 10.0,
@@ -850,6 +858,7 @@
   },
   "bo-hyun-park": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Bo Hyun Park",
    "rows": {
     "body work": 5.0,
@@ -877,6 +886,7 @@
   },
   "bo-meng": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Bo Meng",
    "rows": {
     "body work": 5.0,
@@ -904,6 +914,7 @@
   },
   "bo-nickal": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Bo Nickal",
    "rows": {
     "body work": 6.0,
@@ -931,6 +942,7 @@
   },
   "bogdan-guskov": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "bogdan-guskov",
    "rows": {
     "body work": 1.0,
@@ -1063,6 +1075,7 @@
   },
   "brunno-ferreira": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "brunno-ferreira",
    "rows": {
     "body work": 3.0,
@@ -1117,6 +1130,7 @@
   },
   "cam-nelson": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Cam Nelson",
    "rows": {
     "body work": 2.0,
@@ -1197,6 +1211,7 @@
   },
   "carlos-diego-ferreira": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Carlos Diego Ferreira",
    "rows": {
     "body work": 9.0,
@@ -1276,6 +1291,7 @@
   },
   "charles-oliveira": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Charles Oliveira",
    "rows": {
     "body work": 8.0,
@@ -1303,6 +1319,7 @@
   },
   "chase-hooper": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "chase-hooper",
    "rows": {
     "body work": 7.0,
@@ -1330,6 +1347,7 @@
   },
   "chidi-njokuani": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Chidi Njokuani",
    "rows": {
     "body work": 10.0,
@@ -1357,6 +1375,7 @@
   },
   "chris-curtis": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Chris Curtis",
    "rows": {
     "body work": 10.0,
@@ -1384,6 +1403,7 @@
   },
   "chris-gutierrez": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Chris Gutierrez",
    "rows": {
     "body work": 4.0,
@@ -1411,6 +1431,7 @@
   },
   "chris-padilla": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Chris Padilla",
    "rows": {
     "body work": 9.0,
@@ -1438,6 +1459,7 @@
   },
   "christopher-alvidrez": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Christopher Alvidrez",
    "rows": {
     "body work": 5.0,
@@ -1465,6 +1487,7 @@
   },
   "christopher-ewert": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Chris Ewert",
    "rows": {
     "body work": 5.0,
@@ -1518,6 +1541,7 @@
   },
   "cody-haddon": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Cody Haddon",
    "rows": {
     "body work": 10.0,
@@ -1571,6 +1595,7 @@
   },
   "dagiisuren-chagnaadorj": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Dagiisuren Chagnaadorj",
    "rows": {
     "body work": 5.0,
@@ -1624,6 +1649,7 @@
   },
   "damian-pinas": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Damian Pinas",
    "rows": {
     "body work": 7.0,
@@ -1651,6 +1677,7 @@
   },
   "damien-anderson": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Damien Anderson",
    "rows": {
     "body work": 2.0,
@@ -1757,6 +1784,7 @@
   },
   "daniil-donchenko": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Daniil Donchenko",
    "rows": {
     "body work": 10.0,
@@ -1970,6 +1998,7 @@
   },
   "elisha-ellison": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Elisha Ellison",
    "rows": {
     "body work": 7.0,
@@ -2024,6 +2053,7 @@
   },
   "eric-mcconico-jr": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Eric McConico Jr.",
    "rows": {
     "body work": 5.0,
@@ -2051,6 +2081,7 @@
   },
   "ethyn-ewing": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ethyn Ewing",
    "rows": {
     "body work": 9.0,
@@ -2078,6 +2109,7 @@
   },
   "ezra-elliott": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ezra Elliott",
    "rows": {
     "body work": 2.0,
@@ -2157,6 +2189,7 @@
   },
   "gable-steveson": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Gable Steveson",
    "rows": {
     "body work": 10.0,
@@ -2291,6 +2324,7 @@
   },
   "geoff-neal": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Geoff Neal",
    "rows": {
     "body work": 3.0,
@@ -2318,6 +2352,7 @@
   },
   "george-mangos": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "George Mangos",
    "rows": {
     "body work": 5.0,
@@ -2345,6 +2380,7 @@
   },
   "gilbert-urbina": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Gilbert Urbina",
    "rows": {
     "body work": 9.0,
@@ -2372,6 +2408,7 @@
   },
   "gokhan-saricam": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Gokhan Saricam",
    "rows": {
     "body work": 7.0,
@@ -2505,6 +2542,7 @@
   },
   "ignacio-bahamondes": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ignacio Bahamondes",
    "rows": {
     "body work": 10.0,
@@ -2771,6 +2809,7 @@
   },
   "jacqueline-cavalcanti": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Jacqueline Cavalcanti",
    "rows": {
     "body work": 9.0,
@@ -2905,6 +2944,7 @@
   },
   "jared-gordon": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Jared Gordon",
    "rows": {
     "body work": 8.0,
@@ -2932,6 +2972,7 @@
   },
   "javad-mahjoub": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Javad Mahjoub",
    "rows": {
     "body work": 6.0,
@@ -3037,6 +3078,7 @@
   },
   "jhonata-diniz": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Jhonata Diniz",
    "rows": {
     "body work": 1.0,
@@ -3143,6 +3185,7 @@
   },
   "joe-pyfer": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Joe Pyfer",
    "rows": {
     "body work": 7.0,
@@ -3170,6 +3213,7 @@
   },
   "john-garza": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "John Garza",
    "rows": {
     "body work": 10.0,
@@ -3224,6 +3268,7 @@
   },
   "john-yannis": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "John Yannis",
    "rows": {
     "body work": 9.0,
@@ -3278,6 +3323,7 @@
   },
   "jonathan-micallef": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Jonathan Micallef",
    "rows": {
     "body work": 9.0,
@@ -3332,6 +3378,7 @@
   },
   "joosang-yoo": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "JooSang Yoo",
    "rows": {
     "body work": 4.0,
@@ -3386,6 +3433,7 @@
   },
   "jose-montanha": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "José Montanha",
    "rows": {
     "body work": 5.0,
@@ -3518,6 +3566,7 @@
   },
   "julien-leblanc": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Julien Leblanc",
    "rows": {
     "body work": 6.0,
@@ -3545,6 +3594,7 @@
   },
   "junior-tafa": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Junior Tafa",
    "rows": {
     "body work": 5.0,
@@ -3599,6 +3649,7 @@
   },
   "kaan-ofli": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Kaan Ofli",
    "rows": {
     "body work": 8.0,
@@ -3626,6 +3677,7 @@
   },
   "kai-kamaka-iii": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Kai Kamaka III",
    "rows": {
     "body work": 10.0,
@@ -3706,6 +3758,7 @@
   },
   "karolina-kowalkiewicz": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Karolina Kowalkiewicz",
    "rows": {
     "body work": 10.0,
@@ -3760,6 +3813,7 @@
   },
   "kennedy-nzechukwu": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Kennedy Nzechukwu",
    "rows": {
     "body work": 7.0,
@@ -3840,6 +3894,7 @@
   },
   "king-green": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "king-green",
    "rows": {
     "body work": 10.0,
@@ -3893,6 +3948,7 @@
   },
   "kyler-phillips": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Kyler Phillips",
    "rows": {
     "body work": 8.0,
@@ -3947,6 +4003,7 @@
   },
   "lance-gibson-jr": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Lance Gibson Jr.",
    "rows": {
     "body work": 5.0,
@@ -4105,6 +4162,7 @@
   },
   "louie-sutherland": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Louie Sutherland",
    "rows": {
     "body work": 1.0,
@@ -4132,6 +4190,7 @@
   },
   "louis-lee-scott": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Louis Lee Scott",
    "rows": {
     "body work": 5.0,
@@ -4318,6 +4377,7 @@
   },
   "magomed-zaynukov": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "magomed-zaynukov",
    "rows": {
     "body work": 5.0,
@@ -4399,6 +4459,7 @@
   },
   "malcolm-wellmaker": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Malcolm Wellmaker",
    "rows": {
     "body work": 10.0,
@@ -4479,6 +4540,7 @@
   },
   "marc-andre-barriault": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Marc-Andre Barriault",
    "rows": {
     "body work": 9.0,
@@ -4560,6 +4622,7 @@
   },
   "marina-spasic": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Marina Spasić",
    "rows": {
     "body work": 5.0,
@@ -4614,6 +4677,7 @@
   },
   "marquel-mederos": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "MarQuel Mederos",
    "rows": {
     "body work": 8.0,
@@ -4641,6 +4705,7 @@
   },
   "martin-kozak": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Martin Kozak",
    "rows": {
     "body work": 5.0,
@@ -4668,6 +4733,7 @@
   },
   "marwan-rahiki": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Marwan Rahiki",
    "rows": {
     "body work": 10.0,
@@ -4749,6 +4815,7 @@
   },
   "melissa-mullins": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Melissa Mullins",
    "rows": {
     "body work": 4.0,
@@ -4828,6 +4895,7 @@
   },
   "michael-aljarouj": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Michael Aljarouj",
    "rows": {
     "body work": 2.0,
@@ -4855,6 +4923,7 @@
   },
   "michael-johnson": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Michael Johnson",
    "rows": {
     "body work": 10.0,
@@ -4908,6 +4977,7 @@
   },
   "michelle-montague": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Michelle Montague",
    "rows": {
     "body work": 2.0,
@@ -5252,6 +5322,7 @@
   },
   "nilson-rojas": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Nilson Rojas",
    "rows": {
     "body work": 9.0,
@@ -5306,6 +5377,7 @@
   },
   "niushiyue-ji": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Niushiyue Ji",
    "rows": {
     "body work": 5.0,
@@ -5569,6 +5641,7 @@
   },
   "piero-guaylupo": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Piero Guaylupo",
    "rows": {
     "body work": 5.0,
@@ -5623,6 +5696,7 @@
   },
   "quentin-pasley": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Quentin Pasley",
    "rows": {
     "body work": 5.0,
@@ -5650,6 +5724,7 @@
   },
   "quillan-salkilld": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Quillan Salkilld",
    "rows": {
     "body work": 8.0,
@@ -5677,6 +5752,7 @@
   },
   "rabindra-dhant": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Rabindra Dhant",
    "rows": {
     "body work": 5.0,
@@ -5730,6 +5806,7 @@
   },
   "ramiro-jimenez": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ramiro Jimenez",
    "rows": {
     "body work": 5.0,
@@ -5757,6 +5834,7 @@
   },
   "ramon-taveras": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ramon Taveras",
    "rows": {
     "body work": 3.0,
@@ -5861,6 +5939,7 @@
   },
   "rj-harris": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "RJ Harris",
    "rows": {
     "body work": 5.0,
@@ -5888,6 +5967,7 @@
   },
   "robert-valentin": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Robert Valentin",
    "rows": {
     "body work": 2.0,
@@ -5915,6 +5995,7 @@
   },
   "robert-whittaker": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Robert Whittaker",
    "rows": {
     "body work": 3.0,
@@ -5942,6 +6023,7 @@
   },
   "roberto-soldic": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Roberto Soldić",
    "rows": {
     "body work": 9.0,
@@ -6022,6 +6104,7 @@
   },
   "roman-puga": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Roman Puga",
    "rows": {
     "body work": 5.0,
@@ -6049,6 +6132,7 @@
   },
   "roque-conceicao": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Roque Conceicao",
    "rows": {
     "body work": 5.0,
@@ -6076,6 +6160,7 @@
   },
   "ryan-gandra": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ryan Gandra",
    "rows": {
     "body work": 6.0,
@@ -6103,6 +6188,7 @@
   },
   "ryan-kuse": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ryan Kuse",
    "rows": {
     "body work": 5.0,
@@ -6130,6 +6216,7 @@
   },
   "ryan-spann": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ryan Spann",
    "rows": {
     "body work": 5.0,
@@ -6157,6 +6244,7 @@
   },
   "ryo-tajima": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ryo Tajima",
    "rows": {
     "body work": 5.0,
@@ -6184,6 +6272,7 @@
   },
   "sam-hughes": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Sam Hughes",
    "rows": {
     "body work": 7.0,
@@ -6211,6 +6300,7 @@
   },
   "sam-patterson": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Sam Patterson",
    "rows": {
     "body work": 3.0,
@@ -6291,6 +6381,7 @@
   },
   "sean-clancy-jr": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Sean Clancy Jr.",
    "rows": {
     "body work": 5.0,
@@ -6345,6 +6436,7 @@
   },
   "sergei-pavlovich": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Sergei Pavlovich",
    "rows": {
     "body work": 4.0,
@@ -6399,6 +6491,7 @@
   },
   "serhiy-sidey": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Serhiy Sidey",
    "rows": {
     "body work": 9.0,
@@ -6453,6 +6546,7 @@
   },
   "shanelle-dyer": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Shanelle Dyer",
    "rows": {
     "body work": 10.0,
@@ -6534,6 +6628,7 @@
   },
   "smilla-sundell": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Smilla Sundell",
    "rows": {
     "body work": 5.0,
@@ -6613,6 +6708,7 @@
   },
   "steven-asplund": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Steven Asplund",
    "rows": {
     "body work": 4.0,
@@ -6719,6 +6815,7 @@
   },
   "tai-tuivasa": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Tai Tuivasa",
    "rows": {
     "body work": 5.0,
@@ -6772,6 +6869,7 @@
   },
   "takaya-suzuki": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Takaya Suzuki",
    "rows": {
     "body work": 5.0,
@@ -6852,6 +6950,7 @@
   },
   "tanner-boser": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Tanner Boser",
    "rows": {
     "body work": 8.0,
@@ -6932,6 +7031,7 @@
   },
   "terrance-chatman": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Terrance Chatman",
    "rows": {
     "body work": 4.0,
@@ -7064,6 +7164,7 @@
   },
   "tom-pagliarulo": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Tom Pagliarulo",
    "rows": {
     "body work": 5.0,
@@ -7091,6 +7192,7 @@
   },
   "toshiomi-kazama": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Toshiomi Kazama",
    "rows": {
     "body work": 2.0,
@@ -7118,6 +7220,7 @@
   },
   "tresean-gore": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Tresean Gore",
    "rows": {
     "body work": 3.0,
@@ -7145,6 +7248,7 @@
   },
   "treston-vines": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Treston Vines",
    "rows": {
     "body work": 5.0,
@@ -7172,6 +7276,7 @@
   },
   "ty-miller": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Ty Miller",
    "rows": {
     "body work": 5.0,
@@ -7252,6 +7357,7 @@
   },
   "vinicius-oliveira": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Vinicius Oliveira",
    "rows": {
     "body work": 10.0,
@@ -7306,6 +7412,7 @@
   },
   "vlasto-cepo": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Vlasto Čepo",
    "rows": {
     "body work": 7.0,
@@ -7387,6 +7494,7 @@
   },
   "yadier-del-valle": {
    "asof": "2026-12-06",
+   "est": true,
    "name": "Yadier del Valle",
    "rows": {
     "body work": 4.0,

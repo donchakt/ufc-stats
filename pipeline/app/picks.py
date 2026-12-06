@@ -12,7 +12,7 @@
   pick, so it refreshes with each odds run and locks with the pick. Shadows logged in 'shadow' (model/flag_shadow.json): blend70, variant (b), refit blend, and flagb5 (the pre-trial pick of record).
 * v0.4.4 'disagrees' tag (Dec 6, 2026, tdizzy pt527u; display + tracking only, picks of record unchanged): while a card has not started, every picked bout also gets
   what v0.4.4 would pick (model/v044_flag.py): the analyst's real card result if v044_analyst.json has one, else both fighters' analyst 1-10 profile tables, else
-  (non-debut bouts) the data-ratings estimate '(est.)'. Stored in the pick as 'v44' (side, conf, src, dis); the app shows a tag only when it differs from the pick.
+  a prebuild table (est.) if either fighter's latest table is auto-built, else (non-debut bouts) the data-ratings estimate '(est.)'. Real only when both tables are hand-scored. Stored in the pick as 'v44' (side, conf, src, dis); the app shows a tag only when it differs from the pick.
   Graded with the pick; record['v44'] / record['flag'] keep the disagree / stats-flag W-L next to the market's expected wins.
 * Late-news flags: replacement / withdrawn bouts (diff against card_state.json), reported missed weight / withdrawal headlines
   from the news feeds the pipeline already fetches, and line moves of 8+ points of no-vig implied probability since open.

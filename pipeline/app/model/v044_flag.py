@@ -193,7 +193,8 @@ class Flag:
             T={k:[ta['rows'][k],tb['rows'][k]] for k in ROWSET if k in ta['rows'] and k in tb['rows']}
             if ratings_edge(T,5 if five else 3)['usable']:
                 r=decide(T,five,p_mkt_a,ko_a,ko_b,fav_n if fav_n is not None else 99)
-                return dict(side=r['side'],conf=r['conf'],src='tables',asof=max([x for x in (ta.get('asof'),tb.get('asof')) if x],default=None))
+                src='est' if ta.get('est') or tb.get('est') else 'tables'   # prebuild tables stay estimated
+                return dict(side=r['side'],conf=r['conf'],src=src,asof=max([x for x in (ta.get('asof'),tb.get('asof')) if x],default=None))
         if rows_a and rows_b:
             T={DATA_NAMES[k]:[rows_a[k],rows_b[k]] for k in DATA_NAMES if k in rows_a and k in rows_b}
             r=decide(T,five,p_mkt_a,ko_a,ko_b,fav_n if fav_n is not None else 99)
