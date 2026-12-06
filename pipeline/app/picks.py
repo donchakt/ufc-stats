@@ -10,6 +10,10 @@
 * Track record = only locked picks on cards from START (Dec 5, 2026) on, graded after the fact. Nothing earlier, no backfill.
 * Flag (Nov 30, 2026): market favourite that the odds-free stats estimate backs by >=5 pts more than the no-vig line; computed with the
   pick, so it refreshes with each odds run and locks with the pick. Shadows logged in 'shadow' (model/flag_shadow.json): blend70, variant (b), refit blend, and flagb5 (the pre-trial pick of record).
+* v0.4.4 'disagrees' tag (Dec 6, 2026, tdizzy pt527u; display + tracking only, picks of record unchanged): while a card has not started, every picked bout also gets
+  what v0.4.4 would pick (model/v044_flag.py): the analyst's real card result if v044_analyst.json has one, else both fighters' analyst 1-10 profile tables, else
+  (non-debut bouts) the data-ratings estimate '(est.)'. Stored in the pick as 'v44' (side, conf, src, dis); the app shows a tag only when it differs from the pick.
+  Graded with the pick; record['v44'] / record['flag'] keep the disagree / stats-flag W-L next to the market's expected wins.
 * Late-news flags: replacement / withdrawn bouts (diff against card_state.json), reported missed weight / withdrawal headlines
   from the news feeds the pipeline already fetches, and line moves of 8+ points of no-vig implied probability since open.
 Writes picks.json (committed history) + card_state.json, and annotates app-data.json (bout 'pick'/'alerts', event 'gone',
@@ -134,6 +138,31 @@ for e in D['events']:
 for k,v in P.items():   # card started without a lock -> lock the last pre-start pick
     if not v.get('frozen_at') and v.get('ev_ts') and NT>=v['ev_ts'] and v.get('computed_at') and dt.datetime.fromisoformat(v['computed_at']).timestamp()<v['ev_ts']:
         v.update(frozen_at=v['computed_at'],frozen_how='last-run'); nlocked+=1
+# ---------------- 1b. v0.4.4 "disagrees" tag (display + tracking only; never touches side/conf/lock) ----------------
+import v044_flag as VF
+FLG=VF.Flag(HERE+'/v044_analyst.json'); n44=0
+def ko_last(f):
+    l=(f or {}).get('last6') or []
+    return int(bool(l) and l[0][2]=='L' and str(l[0][3]).upper().startswith('KO'))
+for e in D['events']:
+    ts=e.get('ts')
+    if not ts or NT>=ts: continue   # frozen once the card starts
+    d=dt.date.fromisoformat(e['iso'])
+    for b in e['bouts']:
+        k=e['iso']+'|'+pair(b); v=P.get(k)
+        if not v or not v.get('side') or v.get('mkt_a') is None: continue
+        try:
+            fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
+            args=(e['iso'],b['a'],b['b'],b.get('sa'),b.get('sb'),v['mkt_a']/100,v.get('five'),ko_last(fa),ko_last(fb),fa.get('ufc'),fb.get('ufc'))
+            args=args[:-2]+tuple(99 if x is None else x for x in args[-2:])
+            r=FLG.compute(*args)
+            if r is None and v.get('used')=='flagr50' and v.get('p50') is not None:   # data-ratings estimate: non-debut bouts only (the backtested population)
+                div=VM.div_of(b['wc']); ra=VM.proxy(fa.get('mirror') or '__debut__',d,div)['rows']; rb=VM.proxy(fb.get('mirror') or '__debut__',d,div)['rows']
+                r=FLG.compute(*args,rows_a=ra,rows_b=rb)
+        except Exception as ex:
+            print('v044 tag failed',b['a'],b['b'],repr(ex)); r=None
+        if r: v['v44']=dict(side=r['side'],conf=r['conf'],src=r['src'],dis=bool(r['side']!=v['side']),asof=r.get('asof')); n44+=1
+        else: v.pop('v44',None)
 # ---------------- 2. grade ----------------
 def find_result(v):
     for r in D.get('results',[]):
@@ -171,6 +200,15 @@ record=dict(start=START,w=wl(cnt)[0],l=wl(cnt)[1],bands=[[b,*wl(x)] for b,x in b
             with_fav=wl([v for v in cnt if mside(v)==v['side']]),vs_fav=wl([v for v in cnt if mside(v) and mside(v)!=v['side']]),fav=[favw,favn-favw],
             last=max([v['graded_at'] for v in cnt],default=None),backtest=BACKTEST,
             pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result')))
+def mpct(v,s): return v['mkt_a'] if s=='a' else 100-v['mkt_a']
+def tally(xs,pickside,fn=None):
+    xs=list(xs); w=sum(1 for v in xs if v['winner']==pickside(v)); fv=[v for v in xs if mside(v)]
+    return dict(n=len(xs),w=w,l=len(xs)-w,exp=round(sum(mpct(v,pickside(v)) for v in xs)/100,1),fav=[sum(1 for v in fv if mside(v)==v['winner']),sum(1 for v in fv if mside(v)!=v['winner'])])
+dis=[v for v in cnt if (v.get('v44') or {}).get('dis')]
+record['v44']=dict(**tally(dis,lambda v:v['v44']['side']),live=wl(dis),est=sum(1 for v in dis if v['v44']['src']=='est'),
+                   pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result') and (v.get('v44') or {}).get('dis')))
+fl_=[v for v in cnt if v.get('flag') in ('a','b')]
+record['flag']=dict(**tally(fl_,lambda v:v['flag']),pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result') and v.get('flag') in ('a','b')))
 ST.update(record=record,updated=NOW.isoformat(timespec='seconds')); json.dump(ST,open(PF,'w'),indent=1,ensure_ascii=False)
 # ---------------- 4. late-news flags ----------------
 CSd=load(CS,{'events':{},'moves':{}}); first_run=not CSd['events']
@@ -216,12 +254,12 @@ for e in D['events']:
         nn=[a for a in al if a[0]=='news'][:1]; b['alerts']=([a for a in al if a[0]!='news']+nn)[:3]   # at most one headline per bout
         v=P.get(e['iso']+'|'+k)
         if v and v.get('side'):
-            b['pick']=dict(s=v['side'],c=v['conf'],pa=round(100*v['p_a'],1),lock=v.get('frozen_at'),how=v.get('frozen_how'),at=v['computed_at'],g=v['guards'],f=v.get('flag'),m=v.get('used'))
+            b['pick']=dict(s=v['side'],c=v['conf'],pa=round(100*v['p_a'],1),lock=v.get('frozen_at'),how=v.get('frozen_how'),at=v['computed_at'],g=v['guards'],f=v.get('flag'),m=v.get('used'),v44=(dict(s=v['v44']['side'],c=v['v44']['conf'],r=v['v44']['src']) if (v.get('v44') or {}).get('dis') else None))
 live={e['url'] for e in D['events']}
 for u in [u for u in CSd['events'] if u not in live]: CSd['events'].pop(u)
 CSd['moves']={k:v for k,v in CSd['moves'].items() if k[:10]>=(NOW.date()-dt.timedelta(days=3)).isoformat()}
 json.dump(CSd,open(CS,'w'),indent=1,ensure_ascii=False)
 D['record']=record; json.dump(D,open(AD,'w'),default=str,ensure_ascii=False)
 na=sum(len(b.get('alerts',[])) for e in D['events'] for b in e['bouts'])
-print(f"picks: scored {nscored}, locked {nlocked}, graded {ngraded}; record {record['w']}-{record['l']} (from {START}), pending {record['pending']}; {na} late-news flags")
+print(f"picks: scored {nscored}, locked {nlocked}, graded {ngraded}; v0.4.4 tagged {n44} ({sum(1 for v in P.values() if (v.get('v44') or {}).get('dis') and NT<v.get('ev_ts',0))} disagree); record {record['w']}-{record['l']} (from {START}), pending {record['pending']}; {na} late-news flags")
 print('PICKS_CHANGED=1' if (nlocked or ngraded) else 'PICKS_CHANGED=0')

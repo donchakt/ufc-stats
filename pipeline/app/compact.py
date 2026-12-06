@@ -46,11 +46,11 @@ def compact(page=True):
             fights]+([] if page else [f.get('img') or 0,f.get('lk') or 0]))
     cards=[]
     for e in d['events']:
-        def pk(b):   # model pick (picks.py): [side 0/1, conf, locked-at epoch or 0, guards, flag side or -1]
+        def pk(b):   # model pick (picks.py): [side 0/1, conf, locked-at epoch or 0, guards, flag side or -1, v0.4.4-disagrees [side, conf, src 0 est/1 tables/2 card] or 0]
             p_=b.get('pick')
             if not p_: return 0
             lk=int(_dt.datetime.fromisoformat(p_['lock']).timestamp()) if p_.get('lock') else 0
-            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1)]   # [4] flagged favourite 0/1, -1 none
+            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1),([0 if p_['v44']['s']=='a' else 1,p_['v44']['c'],{'est':0,'tables':1,'card':2}.get(p_['v44']['r'],0)] if p_.get('v44') else 0)]   # [4] flagged favourite 0/1, -1 none; [5] v0.4.4 disagrees
         def hitpack(b):
             """[a, b, pool_of, p_solid, p_hittable, p95] for the fight-detail hittability card. 0 if missing."""
             h=b.get('hit')
