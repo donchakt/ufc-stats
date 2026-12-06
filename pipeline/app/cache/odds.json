@@ -1,5 +1,5 @@
 {
-"asof": "Dec 6, 2026 11:56 AM CST",
+"asof": "Dec 6, 2026 1:30 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -133,13 +133,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.6626,
+"p1": 0.669,
 "rl": 2.5,
 "f1": {
 "name": "Brandon Moreno",
 "slug": "brandon-moreno-6681",
-"med": -225,
-"best": -203,
+"med": -235,
+"best": -223,
 "book": "Polymarket",
 "nb": 7,
 "open": -280
@@ -147,8 +147,8 @@
 "f2": {
 "name": "Charles Johnson",
 "slug": "charles-johnson-7494",
-"med": 180,
-"best": 194,
+"med": 186,
+"best": 213,
 "book": "Polymarket",
 "nb": 7,
 "open": 232
@@ -184,15 +184,15 @@
 "mu": 46040,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 6,
-"p1": 0.1502,
+"n": 7,
+"p1": 0.1519,
 "f1": {
 "name": "Chris Ewert",
 "slug": "chris-ewert-23352",
-"med": 546,
+"med": 525,
 "best": 650,
 "book": "Caesars",
-"nb": 6,
+"nb": 7,
 "open": 622
 },
 "f2": {
@@ -201,7 +201,7 @@
 "med": -835,
 "best": -614,
 "book": "Polymarket",
-"nb": 6,
+"nb": 7,
 "open": -900
 }
 },
@@ -210,11 +210,11 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.4356,
+"p1": 0.4333,
 "f1": {
 "name": "Jacqueline Cavalcanti",
 "slug": "jacqueline-cavalcanti-13407",
-"med": 118,
+"med": 123,
 "best": 130,
 "book": "Caesars",
 "nb": 7,
@@ -223,7 +223,7 @@
 "f2": {
 "name": "Michelle Montague",
 "slug": "michelle-montague-13411",
-"med": -143,
+"med": -150,
 "best": -133,
 "book": "Polymarket",
 "nb": 7,
@@ -235,13 +235,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.2544,
+"p1": 0.2583,
 "f1": {
 "name": "Junior Tafa",
 "slug": "junior-tafa-14832",
-"med": 278,
-"best": 285,
-"book": "Polymarket",
+"med": 272,
+"best": 280,
+"book": "FanDuel",
 "nb": 6,
 "open": 265
 },
@@ -260,12 +260,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3266,
+"p1": 0.3373,
 "f1": {
 "name": "Nilson Rojas",
 "slug": "nilson-rojas-22673",
-"med": 189,
-"best": 203,
+"med": 180,
+"best": 194,
 "book": "Polymarket",
 "nb": 7,
 "open": 149
@@ -273,8 +273,8 @@
 "f2": {
 "name": "Roque Conceicao",
 "slug": "roque-conceicao-20065",
-"med": -240,
-"best": -213,
+"med": -230,
+"best": -203,
 "book": "Polymarket",
 "nb": 7,
 "open": -175
@@ -290,8 +290,8 @@
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
 "med": 205,
-"best": 205,
-"book": "BetRivers",
+"best": 207,
+"book": "Kalshi",
 "nb": 3,
 "open": 224
 },
@@ -310,20 +310,20 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.3332,
+"p1": 0.3339,
 "f1": {
 "name": "Chase Hooper",
 "slug": "chase-hooper-8425",
 "med": 188,
-"best": 205,
-"book": "Caesars",
+"best": 194,
+"book": "Polymarket",
 "nb": 6,
 "open": 128
 },
 "f2": {
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
-"med": -237,
+"med": -232,
 "best": -203,
 "book": "Polymarket",
 "nb": 6,
