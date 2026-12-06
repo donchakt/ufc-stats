@@ -303,13 +303,6 @@
      "sb": "tresean-gore",
      "first": null
     },
-    "gable steveson|terrance chatman": {
-     "a": "Gable Steveson",
-     "b": "Terrance Chatman",
-     "sa": "gable-steveson",
-     "sb": "terrance-chatman",
-     "first": null
-    },
     "louis lee scott|serhiy sidey": {
      "a": "Serhiy Sidey",
      "b": "Louis Lee Scott",
@@ -332,7 +325,16 @@
      "first": null
     }
    },
-   "gone": {}
+   "gone": {
+    "gable steveson|terrance chatman": {
+     "a": "Gable Steveson",
+     "b": "Terrance Chatman",
+     "sa": "gable-steveson",
+     "sb": "terrance-chatman",
+     "first": null,
+     "on": "2026-12-06"
+    }
+   }
   },
   "https://www.ufc.com/event/ufc-fight-night-february-06-2027": {
    "first": "2026-11-29",
