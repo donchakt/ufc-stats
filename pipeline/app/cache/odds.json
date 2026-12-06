@@ -1,5 +1,5 @@
 {
-"asof": "Dec 6, 2026 10:01 AM CST",
+"asof": "Dec 6, 2026 11:56 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -133,12 +133,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.6581,
+"p1": 0.6626,
 "rl": 2.5,
 "f1": {
 "name": "Brandon Moreno",
 "slug": "brandon-moreno-6681",
-"med": -220,
+"med": -225,
 "best": -203,
 "book": "Polymarket",
 "nb": 7,
@@ -184,24 +184,24 @@
 "mu": 46040,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 4,
-"p1": 0.1467,
+"n": 6,
+"p1": 0.1502,
 "f1": {
 "name": "Chris Ewert",
 "slug": "chris-ewert-23352",
-"med": 570,
+"med": 546,
 "best": 650,
 "book": "Caesars",
-"nb": 4,
+"nb": 6,
 "open": 622
 },
 "f2": {
 "name": "Damian Pinas",
 "slug": "damian-pinas-19989",
-"med": -838,
+"med": -835,
 "best": -614,
 "book": "Polymarket",
-"nb": 4,
+"nb": 6,
 "open": -900
 }
 },
@@ -209,7 +209,7 @@
 "mu": 46055,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 5,
+"n": 7,
 "p1": 0.4356,
 "f1": {
 "name": "Jacqueline Cavalcanti",
@@ -217,7 +217,7 @@
 "med": 118,
 "best": 130,
 "book": "Caesars",
-"nb": 5,
+"nb": 7,
 "open": 123
 },
 "f2": {
@@ -226,7 +226,7 @@
 "med": -143,
 "best": -133,
 "book": "Polymarket",
-"nb": 5,
+"nb": 7,
 "open": -144
 }
 },
@@ -234,24 +234,24 @@
 "mu": 46056,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 4,
-"p1": 0.2508,
+"n": 6,
+"p1": 0.2544,
 "f1": {
 "name": "Junior Tafa",
 "slug": "junior-tafa-14832",
-"med": 280,
+"med": 278,
 "best": 285,
 "book": "Polymarket",
-"nb": 4,
+"nb": 6,
 "open": 265
 },
 "f2": {
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
-"med": -374,
+"med": -352,
 "best": -300,
 "book": "Polymarket",
-"nb": 4,
+"nb": 6,
 "open": -325
 }
 },
@@ -259,49 +259,49 @@
 "mu": 46068,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 5,
-"p1": 0.3194,
+"n": 7,
+"p1": 0.3266,
 "f1": {
 "name": "Nilson Rojas",
 "slug": "nilson-rojas-22673",
-"med": 200,
-"best": 213,
+"med": 189,
+"best": 203,
 "book": "Polymarket",
-"nb": 5,
+"nb": 7,
 "open": 149
 },
 "f2": {
 "name": "Roque Conceicao",
 "slug": "roque-conceicao-20065",
-"med": -250,
-"best": -223,
+"med": -240,
+"best": -213,
 "book": "Polymarket",
-"nb": 5,
+"nb": 7,
 "open": -175
 }
 },
 {
 "mu": 46069,
 "event": "UFC 335",
-"url": "https://www.bestfightodds.com/events/ufc-335-4394",
-"n": 1,
-"p1": 0.3072,
+"url": "https://www.bestfightodds.com/events/ufc-335-4393",
+"n": 3,
+"p1": 0.3111,
 "f1": {
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
-"med": 207,
-"best": 207,
-"book": "Kalshi",
-"nb": 1,
+"med": 205,
+"best": 205,
+"book": "BetRivers",
+"nb": 3,
 "open": 224
 },
 "f2": {
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
-"med": -277,
-"best": -277,
+"med": -265,
+"best": -264,
 "book": "Kalshi",
-"nb": 1,
+"nb": 3,
 "open": -270
 }
 },
@@ -310,11 +310,11 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.3293,
+"p1": 0.3332,
 "f1": {
 "name": "Chase Hooper",
 "slug": "chase-hooper-8425",
-"med": 195,
+"med": 188,
 "best": 205,
 "book": "Caesars",
 "nb": 6,
@@ -323,7 +323,7 @@
 "f2": {
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
-"med": -242,
+"med": -237,
 "best": -203,
 "book": "Polymarket",
 "nb": 6,
@@ -340,8 +340,8 @@
 "name": "Chris Gutierrez",
 "slug": "chris-gutierrez-4725",
 "med": 250,
-"best": 279,
-"book": "Kalshi",
+"best": 285,
+"book": "Polymarket",
 "nb": 7,
 "open": 265
 },
@@ -349,10 +349,60 @@
 "name": "Cody Haddon",
 "slug": "cody-haddon-18212",
 "med": -333,
-"best": -285,
+"best": -300,
 "book": "Polymarket",
 "nb": 7,
 "open": -325
+}
+},
+{
+"mu": 46109,
+"event": "UFC 335",
+"url": "https://www.bestfightodds.com/events/ufc-335-4393",
+"n": 2,
+"p1": 0.3808,
+"f1": {
+"name": "John Yannis",
+"slug": "john-yannis-12315",
+"med": 150,
+"best": 150,
+"book": "BetRivers",
+"nb": 2,
+"open": 208
+},
+"f2": {
+"name": "Malcolm Wellmaker",
+"slug": "malcolm-wellmaker-18273",
+"med": -186,
+"best": -186,
+"book": "BetRivers",
+"nb": 2,
+"open": -250
+}
+},
+{
+"mu": 46110,
+"event": "UFC 335",
+"url": "https://www.bestfightodds.com/events/ufc-335-4393",
+"n": 2,
+"p1": 0.3111,
+"f1": {
+"name": "Jared Gordon",
+"slug": "jared-gordon-2971",
+"med": 205,
+"best": 205,
+"book": "BetRivers",
+"nb": 2,
+"open": 157
+},
+"f2": {
+"name": "King Green",
+"slug": "king-green-19196",
+"med": -265,
+"best": -265,
+"book": "BetRivers",
+"nb": 2,
+"open": -185
 }
 }
 ]
