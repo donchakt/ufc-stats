@@ -527,7 +527,7 @@
    "mkt_a": 56.8,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 33.6,
    "flag": null,
@@ -551,8 +551,8 @@
    "hit_d": 0.842,
    "v44": {
     "side": "b",
-    "conf": 83,
-    "src": "est",
+    "conf": 80,
+    "src": "card",
     "dis": true,
     "asof": "2026-12-06"
    }
@@ -572,7 +572,7 @@
    "mkt_a": 36.6,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 28.9,
    "flag": "b",
@@ -595,10 +595,10 @@
    "est_sd": 37.7,
    "hit_d": -0.1911,
    "v44": {
-    "side": "a",
-    "conf": 50,
-    "src": "est",
-    "dis": true,
+    "side": "b",
+    "conf": 60,
+    "src": "card",
+    "dis": false,
     "asof": "2026-12-06"
    }
   },
@@ -617,7 +617,7 @@
    "mkt_a": 42.5,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 45.3,
    "flag": null,
@@ -662,7 +662,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 72.2,
    "flag": null,
@@ -707,7 +707,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -793,7 +793,7 @@
    "mkt_a": 66.9,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 68.0,
    "flag": null,
@@ -817,10 +817,10 @@
    "hit_d": -0.3578,
    "v44": {
     "side": "a",
-    "conf": 83,
-    "src": "tables",
+    "conf": 85,
+    "src": "card",
     "dis": false,
-    "asof": null
+    "asof": "2026-12-06"
    }
   },
   "2026-12-12|ethyn ewing|kyler phillips": {
@@ -838,7 +838,7 @@
    "mkt_a": 29.9,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 43.6,
    "flag": null,
@@ -863,7 +863,7 @@
    "v44": {
     "side": "b",
     "conf": 70,
-    "src": "est",
+    "src": "card",
     "dis": false,
     "asof": "2026-12-06"
    }
@@ -883,7 +883,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 64.7,
    "flag": null,
@@ -907,8 +907,8 @@
    "hit_d": 0.0,
    "v44": {
     "side": "a",
-    "conf": 83,
-    "src": "est",
+    "conf": 70,
+    "src": "card",
     "dis": true,
     "asof": "2026-12-06"
    }
@@ -928,7 +928,7 @@
    "mkt_a": 74.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
@@ -950,8 +950,8 @@
    "hit_d": 0.0,
    "v44": {
     "side": "a",
-    "conf": 74,
-    "src": "est",
+    "conf": 85,
+    "src": "card",
     "dis": false,
     "asof": "2026-12-06"
    }
@@ -971,7 +971,7 @@
    "mkt_a": 33.4,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 47.6,
    "flag": null,
@@ -996,7 +996,7 @@
    "v44": {
     "side": "b",
     "conf": 85,
-    "src": "est",
+    "src": "card",
     "dis": false,
     "asof": "2026-12-06"
    }
@@ -1016,7 +1016,7 @@
    "mkt_a": 27.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 21.1,
    "flag": "b",
@@ -1039,10 +1039,10 @@
    "est_sd": 36.8,
    "hit_d": 0.0,
    "v44": {
-    "side": "a",
-    "conf": 60,
-    "src": "est",
-    "dis": true,
+    "side": "b",
+    "conf": 73,
+    "src": "card",
+    "dis": false,
     "asof": "2026-12-06"
    }
   },
@@ -1061,7 +1061,7 @@
    "mkt_a": 66.1,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
@@ -1083,8 +1083,8 @@
    "hit_d": 0.0,
    "v44": {
     "side": "a",
-    "conf": 63,
-    "src": "est",
+    "conf": 85,
+    "src": "card",
     "dis": false,
     "asof": "2026-12-06"
    }
@@ -1147,7 +1147,7 @@
    "mkt_a": 84.8,
    "guards": [],
    "model": "v05fit-2026-11-22.json + flagb5h-2026-11-30 (fallback: no p50)",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": null,
    "flag": null,
@@ -1170,7 +1170,7 @@
    "v44": {
     "side": "a",
     "conf": 85,
-    "src": "est",
+    "src": "card",
     "dis": false,
     "asof": "2026-12-06"
    }
@@ -1190,7 +1190,7 @@
    "mkt_a": 61.9,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-06T16:49:45-06:00",
+   "computed_at": "2026-12-06T17:38:14-06:00",
    "result": null,
    "est_a": 35.2,
    "flag": null,
@@ -1215,7 +1215,7 @@
    "v44": {
     "side": "b",
     "conf": 65,
-    "src": "est",
+    "src": "card",
     "dis": true,
     "asof": "2026-12-06"
    }
@@ -1285,7 +1285,7 @@
    "pending": 0
   }
  },
- "updated": "2026-12-06T16:49:45-06:00",
+ "updated": "2026-12-06T17:38:14-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,

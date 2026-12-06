@@ -1,5 +1,5 @@
 {
-"asof": "Dec 6, 2026 4:36 PM CST",
+"asof": "Dec 6, 2026 5:37 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -211,6 +211,7 @@
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
 "p1": 0.4333,
+"rl": 2.5,
 "f1": {
 "name": "Jacqueline Cavalcanti",
 "slug": "jacqueline-cavalcanti-13407",
@@ -285,7 +286,8 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 4,
-"p1": 0.3111,
+"p1": 0.3091,
+"rl": 2.5,
 "f1": {
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
@@ -298,9 +300,9 @@
 "f2": {
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
-"med": -265,
-"best": -251,
-"book": "Kalshi",
+"med": -271,
+"best": -265,
+"book": "BetRivers",
 "nb": 4,
 "open": -270
 }
@@ -386,6 +388,7 @@
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 3,
 "p1": 0.3111,
+"rl": 2.5,
 "f1": {
 "name": "Jared Gordon",
 "slug": "jared-gordon-2971",
