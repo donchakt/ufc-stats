@@ -1,12 +1,12 @@
 {
-"asof": "Dec 6, 2026 5:37 PM CST",
+"asof": "Dec 6, 2026 6:17 PM CST",
 "bouts": [
 {
 "mu": 45180,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.5675,
+"p1": 0.5667,
 "rl": 2.5,
 "f1": {
 "name": "Charles Oliveira",
@@ -20,7 +20,7 @@
 "f2": {
 "name": "Diego Lopes",
 "slug": "diego-lopes-12328",
-"med": 123,
+"med": 120,
 "best": 127,
 "book": "Polymarket",
 "nb": 7,
@@ -190,8 +190,8 @@
 "name": "Chris Ewert",
 "slug": "chris-ewert-23352",
 "med": 525,
-"best": 650,
-"book": "Caesars",
+"best": 669,
+"book": "Polymarket",
 "nb": 7,
 "open": 622
 },
@@ -199,7 +199,7 @@
 "name": "Damian Pinas",
 "slug": "damian-pinas-19989",
 "med": -835,
-"best": -614,
+"best": -733,
 "book": "Polymarket",
 "nb": 7,
 "open": -900
