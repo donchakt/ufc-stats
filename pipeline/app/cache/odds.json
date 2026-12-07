@@ -1,5 +1,5 @@
 {
-"asof": "Dec 6, 2026 6:17 PM CST",
+"asof": "Dec 7, 2026 2:35 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -199,8 +199,8 @@
 "name": "Damian Pinas",
 "slug": "damian-pinas-19989",
 "med": -835,
-"best": -733,
-"book": "Polymarket",
+"best": -721,
+"book": "Kalshi",
 "nb": 7,
 "open": -900
 }
@@ -236,13 +236,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.2591,
+"p1": 0.2508,
 "f1": {
 "name": "Junior Tafa",
 "slug": "junior-tafa-14832",
-"med": 272,
-"best": 280,
-"book": "FanDuel",
+"med": 278,
+"best": 300,
+"book": "Polymarket",
 "nb": 6,
 "open": 265
 },
@@ -250,7 +250,7 @@
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
 "med": -352,
-"best": -285,
+"best": -317,
 "book": "Polymarket",
 "nb": 6,
 "open": -325
@@ -261,13 +261,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3388,
+"p1": 0.3373,
 "f1": {
 "name": "Nilson Rojas",
 "slug": "nilson-rojas-22673",
 "med": 180,
-"best": 190,
-"book": "Caesars",
+"best": 194,
+"book": "Polymarket",
 "nb": 7,
 "open": 149
 },
@@ -275,7 +275,7 @@
 "name": "Roque Conceicao",
 "slug": "roque-conceicao-20065",
 "med": -230,
-"best": -194,
+"best": -203,
 "book": "Polymarket",
 "nb": 7,
 "open": -175
@@ -286,23 +286,23 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 4,
-"p1": 0.3091,
+"p1": 0.2869,
 "rl": 2.5,
 "f1": {
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
-"med": 206,
-"best": 215,
-"book": "FanDuel",
+"med": 230,
+"best": 239,
+"book": "Kalshi",
 "nb": 4,
 "open": 224
 },
 "f2": {
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
-"med": -271,
-"best": -265,
-"book": "BetRivers",
+"med": -298,
+"best": -290,
+"book": "FanDuel",
 "nb": 4,
 "open": -270
 }
@@ -350,7 +350,7 @@
 "f2": {
 "name": "Cody Haddon",
 "slug": "cody-haddon-18212",
-"med": -333,
+"med": -335,
 "best": -300,
 "book": "Polymarket",
 "nb": 7,
@@ -361,24 +361,24 @@
 "mu": 46109,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 3,
-"p1": 0.3808,
+"n": 4,
+"p1": 0.3823,
 "f1": {
 "name": "John Yannis",
 "slug": "john-yannis-12315",
-"med": 150,
+"med": 148,
 "best": 150,
 "book": "BetRivers",
-"nb": 3,
+"nb": 4,
 "open": 208
 },
 "f2": {
 "name": "Malcolm Wellmaker",
 "slug": "malcolm-wellmaker-18273",
 "med": -186,
-"best": -186,
-"book": "BetRivers",
-"nb": 3,
+"best": 178,
+"book": "Polymarket",
+"nb": 4,
 "open": -250
 }
 },
