@@ -79,6 +79,20 @@
      "sa": "malcolm-wellmaker",
      "sb": "john-yannis",
      "first": "2026-12-06"
+    },
+    "jared gordon|king green": {
+     "a": "King Green",
+     "b": "Jared Gordon",
+     "sa": "king-green",
+     "sb": "jared-gordon",
+     "first": "2026-12-07"
+    },
+    "angela hill|shanelle dyer": {
+     "a": "Angela Hill",
+     "b": "Shanelle Dyer",
+     "sa": "angela-hill",
+     "sb": "shanelle-dyer",
+     "first": "2026-12-07"
     }
    },
    "gone": {
@@ -399,6 +413,11 @@
    "first": "2026-11-29",
    "bouts": {},
    "gone": {}
+  },
+  "https://www.ufc.com/event/ufc-fight-night-february-27-2027": {
+   "first": "2026-12-07",
+   "bouts": {},
+   "gone": {}
   }
  },
  "moves": {
@@ -407,10 +426,9 @@
   "2026-12-05|mahammadali osmanli|pavel andrusca": "2026-11-29",
   "2026-12-05|matthieu duclos|modestino rodrigues": "2026-11-29",
   "2026-12-05|elves brener|mateusz rebecki": "2026-11-29",
-  "2026-12-12|alex pereira|sergei pavlovich": "2026-11-29",
   "2027-02-06|benoit saint denis|quillan salkilld": "2026-11-29",
   "2026-12-05|gabriel santos|luke riley": "2026-12-01",
-  "2026-12-12|chase hooper|chris padilla": "2026-12-03",
-  "2026-12-05|israel adesanya|roman kopylov": "2026-12-04"
+  "2026-12-05|israel adesanya|roman kopylov": "2026-12-04",
+  "2026-12-12|john yannis|malcolm wellmaker": "2026-12-07"
  }
 }
