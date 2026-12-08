@@ -1,53 +1,53 @@
 {
  "elo": {
-  "fitted": "2026-11-30T03:40:00",
+  "fitted": "2026-12-07T18:46:20",
   "train": "2018-2021",
   "test": "2022+",
   "previous": {
    "settings": {
     "K": 64,
     "NEWK": 1.0,
+    "FIN": 1.25,
+    "SPLIT": 0.5,
     "IDLE0": 0.75,
     "TAU": 2.5,
-    "FIN": 1.25,
-    "SPLIT": 0.5
+    "RHO": 0.0
    },
    "train_ll": 0.6791,
-   "test_ll": 0.6699,
-   "test_brier": 0.2386,
-   "test_acc": 0.5871,
+   "test_ll": 0.6697,
+   "test_brier": 0.2385,
+   "test_acc": 0.5881,
    "c": 0.7342,
    "n_train": 1507,
-   "n_test": 2062
+   "n_test": 2072
   },
   "fit": {
    "settings": {
-    "K": 65.2303,
-    "NEWK": 0.2533,
-    "IDLE0": 0.75,
-    "TAU": 1.0978,
-    "FIN": 0.909,
+    "K": 65.492,
+    "NEWK": 0.2536,
+    "FIN": 0.9089,
     "SPLIT": 0.05,
-    "ELITE": 1650.0,
-    "EW": 0.0,
-    "LS": 1.0,
-    "RHO": 0.1318
+    "IDLE0": 0.75,
+    "TAU": 1.0996,
+    "RHO": 0.1316
    },
    "train_ll": 0.6721,
-   "test_ll": 0.6697,
-   "test_brier": 0.2386,
-   "test_acc": 0.582
+   "test_ll": 0.6693,
+   "test_brier": 0.2383,
+   "test_acc": 0.583,
+   "c": 1.5171,
+   "n_train": 1507,
+   "n_test": 2072
   },
   "production": {
-   "K": 65.2303,
-   "NEWK": 0.2533,
-   "IDLE0": 0.75,
-   "TAU": 1.0978,
-   "FIN": 0.909,
+   "K": 65.492,
+   "NEWK": 0.2536,
+   "FIN": 0.9089,
    "SPLIT": 0.05,
-   "RHO": 0.1318
+   "IDLE0": 0.75,
+   "TAU": 1.0996,
+   "RHO": 0.1316
   },
-  "accepted": true,
-  "note": "Nov 30 2026: layoff decay reparameterised (steady regression RHO + extra decay after IDLE0>=0.75 yr); opponent-tier terms tested and rejected"
+  "accepted": true
  }
 }

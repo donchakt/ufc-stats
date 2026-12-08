@@ -1,34 +1,34 @@
 {
- "k": 0.57,
- "n": 3569,
- "logloss": 0.6403,
- "brier": 0.2246,
- "accuracy": 0.632,
+ "k": 0.567,
+ "n": 3579,
+ "logloss": 0.6404,
+ "brier": 0.2247,
+ "accuracy": 0.633,
  "ties": 175,
  "calibration": [
   [
    0.5,
    0.551,
-   0.56,
-   1730
+   0.558,
+   1728
   ],
   [
    0.6,
    0.643,
-   0.631,
-   1186
+   0.634,
+   1197
   ],
   [
    0.7,
    0.739,
-   0.743,
+   0.736,
    416
   ],
   [
    0.8,
    0.826,
-   0.836,
-   61
+   0.839,
+   62
   ],
   [
    0.9,
@@ -37,79 +37,79 @@
    1
   ]
  ],
- "b_age": -0.0734,
+ "b_age": -0.0737,
  "age_holdout": {
   "logloss": 0.6335,
   "brier": 0.2217,
-  "accuracy": 0.637,
-  "n": 2062,
-  "k": 0.541,
+  "accuracy": 0.638,
+  "n": 2072,
+  "k": 0.535,
   "b_age": -0.0613,
   "train": {
-   "logloss": 0.6509,
-   "brier": 0.2292,
-   "accuracy": 0.622,
+   "logloss": 0.6513,
+   "brier": 0.2294,
+   "accuracy": 0.621,
    "n": 1507
   }
  },
  "age_accepted": true,
  "version": 5,
  "skill_weights": {
-  "STR": 0.373,
-  "WRE": 0.151,
-  "GRA": 0.18,
-  "DEF": 0.296,
+  "STR": 0.371,
+  "WRE": 0.148,
+  "GRA": 0.181,
+  "DEF": 0.299,
   "CDU": 0.0
  },
  "coinflip_logloss": 0.6931,
- "range": "2018-01-01..2026-11-21",
+ "range": "2018-01-01..2026-12-05",
  "holdout": {
   "train": "2018-2021",
   "test": "2022+",
-  "k": 0.58,
-  "n": 2062,
-  "logloss": 0.6533,
+  "k": 0.57,
+  "n": 2072,
+  "logloss": 0.6535,
   "brier": 0.2309,
   "accuracy": 0.618
  },
  "weights": {
-  "RES": 0.544,
-  "SKILL": 0.368,
-  "RANK": 0.088
+  "RES": 0.555,
+  "SKILL": 0.362,
+  "RANK": 0.083
  },
- "shrink_d": 1.013,
+ "shrink_d": 1.0,
  "settings": {
   "RES_C": 1400.0,
-  "RES_S": 194.068,
+  "RES_S": 197.37,
   "PEAK": 0.0,
   "BMAX": 0.0,
-  "BQ": 6.615,
+  "BQ": 3.579,
   "Q0": 1600.0,
   "QT": 8.0,
   "RANK_C": 10.0,
   "RANK_1": 8.0,
   "RANK_15": 6.5,
   "UCAP": 6.5,
-  "SHRINK_D": 1.013
+  "SHRINK_D": 1.0
  },
  "note": "P(A) = 1/(1+exp(-(k*(overall_A - overall_B) + b_age*(age_A - age_B)))) on the displayed overall rating (1 dp), each computed before the fight; ranking part uses a point-in-time proxy (title-bout champion + Elo order in class)",
  "wfit": {
-  "n_all": 3569,
-  "n_test": 2062,
+  "n_all": 3579,
+  "n_test": 2072,
   "test": {
-   "n": 2062,
-   "logloss": 0.6564,
-   "brier": 0.2323,
-   "accuracy": 0.612,
-   "ties": 133
+   "n": 2072,
+   "logloss": 0.6553,
+   "brier": 0.2318,
+   "accuracy": 0.614,
+   "ties": 134
   },
   "prev_test": {
-   "n": 2062,
-   "logloss": 0.6622,
+   "n": 2072,
+   "logloss": 0.662,
    "brier": 0.235,
-   "accuracy": 0.602,
-   "ties": 101
+   "accuracy": 0.603,
+   "ties": 103
   },
-  "fitted": "2026-11-30T03:40:00"
+  "fitted": "2026-12-07T18:47:30"
  }
 }

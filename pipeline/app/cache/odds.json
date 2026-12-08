@@ -1,5 +1,5 @@
 {
-"asof": "Dec 7, 2026 5:09 PM CST",
+"asof": "Dec 7, 2026 6:46 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -32,12 +32,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.3765,
+"p1": 0.3799,
 "rl": 4.5,
 "f1": {
 "name": "Alex Pereira",
 "slug": "alex-pereira-10463",
-"med": 158,
+"med": 152,
 "best": 165,
 "book": "Caesars",
 "nb": 7,
@@ -315,14 +315,14 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.3804,
+"p1": 0.3782,
 "rl": 1.5,
 "f1": {
 "name": "Chase Hooper",
 "slug": "chase-hooper-8425",
 "med": 151,
-"best": 160,
-"book": "Caesars",
+"best": 163,
+"book": "Polymarket",
 "nb": 6,
 "open": 128
 },
@@ -330,7 +330,7 @@
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
 "med": -187,
-"best": -163,
+"best": -170,
 "book": "Polymarket",
 "nb": 6,
 "open": -150
@@ -347,7 +347,7 @@
 "name": "Chris Gutierrez",
 "slug": "chris-gutierrez-4725",
 "med": 250,
-"best": 300,
+"best": 285,
 "book": "Polymarket",
 "nb": 7,
 "open": 265
@@ -356,7 +356,7 @@
 "name": "Cody Haddon",
 "slug": "cody-haddon-18212",
 "med": -333,
-"best": -317,
+"best": -300,
 "book": "Polymarket",
 "nb": 7,
 "open": -325

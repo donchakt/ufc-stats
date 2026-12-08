@@ -16,5 +16,57 @@
   "w_hit": 0.1936,
   "fitted_on": "2019-01-19..2026-11-21 (n=2723, model/r50_hist.csv)"
  },
- "history": []
+ "history": [
+  {
+   "at": "2026-12-07T18:48:03-06:00",
+   "n_fit": 2461,
+   "n_window": 272,
+   "window": "2025-12-06..2026-12-05",
+   "candidate": [
+    0.9779,
+    0.3318,
+    1.1759,
+    -0.2628,
+    0.2446
+   ],
+   "current": [
+    1.0445,
+    0.1893,
+    1.4382,
+    -0.3214,
+    0.2213
+   ],
+   "ll_candidate": 0.5661,
+   "ll_current": 0.564,
+   "cd_on_expanding_refits": [
+    [
+     1.385,
+     -0.328
+    ],
+    [
+     1.788,
+     -0.246
+    ],
+    [
+     1.176,
+     -0.263
+    ]
+   ],
+   "gate": {
+    "heldout_ll": false,
+    "c_positive": true,
+    "d_negative": true,
+    "sign_stable": true,
+    "bounded": true,
+    "enough": true
+   },
+   "promoted": false,
+   "display_candidate": [
+    0.622,
+    0.5989,
+    0.1909
+   ],
+   "display_promoted": false
+  }
+ ]
 }

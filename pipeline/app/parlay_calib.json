@@ -4,7 +4,7 @@
   "w_model": 0.0,
   "layoff_days": 730,
   "pen_layoff": 0.0,
-  "pen_layoff_opp": 0.0063,
+  "pen_layoff_opp": 0.0,
   "thin_n": 2,
   "pen_thin": 0.0,
   "pen_thin_opp": 0.0,
@@ -14,11 +14,11 @@
  },
  "leg_fit": {
   "train": {
-   "n": 1033,
+   "n": 1030,
    "period": "2018-2021"
   },
   "test": {
-   "n": 1324,
+   "n": 1323,
    "period": "2022+"
   },
   "hand": {
@@ -30,30 +30,30 @@
     "pen_thin_opp": 0.02,
     "pen_gap": 0.5
    },
-   "test_logloss": 0.5825
+   "test_logloss": 0.5824
   },
   "fit": {
    "w": {
     "w_model": 0.0,
     "pen_layoff": 0.0,
     "pen_layoff_opp": 0.1232,
-    "pen_thin": 0.0338,
+    "pen_thin": 0.0307,
     "pen_thin_opp": 0.0,
     "pen_gap": 0.0
    },
-   "test_logloss": 0.577
+   "test_logloss": 0.5765
   },
   "accepted": true,
   "production": {
    "w_model": 0.0,
    "pen_layoff": 0.0,
-   "pen_layoff_opp": 0.0063,
+   "pen_layoff_opp": 0.0,
    "pen_thin": 0.0,
    "pen_thin_opp": 0.0,
    "pen_gap": 0.0
   }
  },
- "k": 0.57,
+ "k": 0.567,
  "bands": [
   "50-60%",
   "60-70%",
@@ -61,21 +61,21 @@
   "80%+"
  ],
  "joined": 3048,
- "legs_all": 2357,
- "legs_oos": 1324,
+ "legs_all": 2353,
+ "legs_oos": 1323,
  "period_oos": "2022-01-01..2026-11-07",
  "period_in": "2018-01-01..2021-12-31",
  "in_sample": {
   "50-60%": {
-   "n": 320,
-   "won": 169,
+   "n": 318,
+   "won": 168,
    "rate": 0.528,
    "pred": 0.559
   },
   "60-70%": {
-   "n": 403,
-   "won": 270,
-   "rate": 0.67,
+   "n": 402,
+   "won": 269,
+   "rate": 0.669,
    "pred": 0.648
   },
   "70-80%": {
@@ -93,45 +93,45 @@
  },
  "buckets": {
   "50-60%": {
-   "n": 310,
+   "n": 308,
    "won": 189,
-   "rate": 0.61,
+   "rate": 0.614,
    "pred": 0.557
   },
   "50-60%|five": {
-   "n": 45,
-   "won": 27,
-   "rate": 0.6,
-   "pred": 0.554
+   "n": 46,
+   "won": 28,
+   "rate": 0.609,
+   "pred": 0.555
   },
   "50-60%|loose": {
-   "n": 69,
+   "n": 68,
    "won": 46,
-   "rate": 0.667,
-   "pred": 0.549
+   "rate": 0.676,
+   "pred": 0.55
   },
   "50-60%|loose|clean": {
-   "n": 58,
+   "n": 57,
    "won": 38,
-   "rate": 0.655,
+   "rate": 0.667,
    "pred": 0.546
   },
   "50-60%|loose|risk": {
    "n": 11,
    "won": 8,
    "rate": 0.727,
-   "pred": 0.565
+   "pred": 0.566
   },
   "50-60%|tight": {
-   "n": 241,
+   "n": 240,
    "won": 143,
-   "rate": 0.593,
+   "rate": 0.596,
    "pred": 0.559
   },
   "50-60%|tight|clean": {
-   "n": 184,
+   "n": 183,
    "won": 109,
-   "rate": 0.592,
+   "rate": 0.596,
    "pred": 0.558
   },
   "50-60%|tight|risk": {
@@ -141,8 +141,8 @@
    "pred": 0.563
   },
   "60-70%": {
-   "n": 482,
-   "won": 317,
+   "n": 483,
+   "won": 318,
    "rate": 0.658,
    "pred": 0.653
   },
@@ -150,42 +150,42 @@
    "n": 59,
    "won": 30,
    "rate": 0.508,
-   "pred": 0.659
+   "pred": 0.66
   },
   "60-70%|loose": {
-   "n": 146,
-   "won": 91,
-   "rate": 0.623,
+   "n": 143,
+   "won": 89,
+   "rate": 0.622,
    "pred": 0.656
   },
   "60-70%|loose|clean": {
-   "n": 113,
-   "won": 71,
-   "rate": 0.628,
-   "pred": 0.655
+   "n": 110,
+   "won": 69,
+   "rate": 0.627,
+   "pred": 0.654
   },
   "60-70%|loose|risk": {
    "n": 33,
    "won": 20,
    "rate": 0.606,
-   "pred": 0.659
+   "pred": 0.66
   },
   "60-70%|tight": {
-   "n": 336,
-   "won": 226,
-   "rate": 0.673,
+   "n": 340,
+   "won": 229,
+   "rate": 0.674,
    "pred": 0.652
   },
   "60-70%|tight|clean": {
-   "n": 279,
-   "won": 186,
+   "n": 282,
+   "won": 188,
    "rate": 0.667,
    "pred": 0.652
   },
   "60-70%|tight|risk": {
-   "n": 57,
-   "won": 40,
-   "rate": 0.702,
+   "n": 58,
+   "won": 41,
+   "rate": 0.707,
    "pred": 0.653
   },
   "70-80%": {
@@ -204,7 +204,7 @@
    "n": 148,
    "won": 117,
    "rate": 0.791,
-   "pred": 0.748
+   "pred": 0.749
   },
   "70-80%|loose|clean": {
    "n": 117,
@@ -240,7 +240,7 @@
    "n": 169,
    "won": 151,
    "rate": 0.893,
-   "pred": 0.84
+   "pred": 0.841
   },
   "80%+|five": {
    "n": 19,
@@ -249,40 +249,40 @@
    "pred": 0.82
   },
   "80%+|loose": {
-   "n": 93,
-   "won": 80,
-   "rate": 0.86,
-   "pred": 0.843
+   "n": 90,
+   "won": 77,
+   "rate": 0.856,
+   "pred": 0.844
   },
   "80%+|loose|clean": {
-   "n": 57,
-   "won": 46,
-   "rate": 0.807,
+   "n": 55,
+   "won": 44,
+   "rate": 0.8,
    "pred": 0.837
   },
   "80%+|loose|risk": {
-   "n": 36,
-   "won": 34,
-   "rate": 0.944,
-   "pred": 0.852
+   "n": 35,
+   "won": 33,
+   "rate": 0.943,
+   "pred": 0.854
   },
   "80%+|tight": {
-   "n": 76,
-   "won": 71,
-   "rate": 0.934,
+   "n": 79,
+   "won": 74,
+   "rate": 0.937,
    "pred": 0.838
   },
   "80%+|tight|clean": {
-   "n": 59,
-   "won": 55,
-   "rate": 0.932,
+   "n": 61,
+   "won": 57,
+   "rate": 0.934,
    "pred": 0.839
   },
   "80%+|tight|risk": {
-   "n": 17,
-   "won": 16,
-   "rate": 0.941,
-   "pred": 0.834
+   "n": 18,
+   "won": 17,
+   "rate": 0.944,
+   "pred": 0.835
   }
  },
  "parlays": {
@@ -290,12 +290,12 @@
    "cards": 188,
    "hit": 93,
    "rate": 0.495,
-   "pred": 0.429
+   "pred": 0.43
   },
   "4": {
    "cards": 176,
-   "hit": 61,
-   "rate": 0.347,
+   "hit": 62,
+   "rate": 0.352,
    "pred": 0.299
   }
  },
