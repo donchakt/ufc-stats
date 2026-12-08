@@ -1,5 +1,5 @@
 {
-"asof": "Dec 8, 2026 12:55 AM CST",
+"asof": "Dec 8, 2026 4:58 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -237,12 +237,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.2535,
+"p1": 0.2585,
 "rl": 1.5,
 "f1": {
 "name": "Junior Tafa",
 "slug": "junior-tafa-14832",
-"med": 278,
+"med": 270,
 "best": 300,
 "book": "Polymarket",
 "nb": 6,
@@ -251,7 +251,7 @@
 "f2": {
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
-"med": -347,
+"med": -345,
 "best": -317,
 "book": "Polymarket",
 "nb": 6,
@@ -263,7 +263,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3383,
+"p1": 0.3374,
 "rl": 1.5,
 "f1": {
 "name": "Nilson Rojas",
@@ -288,25 +288,25 @@
 "mu": 46069,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 5,
+"n": 7,
 "p1": 0.3146,
 "rl": 2.5,
 "f1": {
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
 "med": 205,
-"best": 205,
-"book": "Caesars",
-"nb": 5,
+"best": 245,
+"book": "Polymarket",
+"nb": 7,
 "open": 224
 },
 "f2": {
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
-"med": -265,
+"med": -257,
 "best": -240,
 "book": "Kalshi",
-"nb": 5,
+"nb": 7,
 "open": -270
 }
 },
@@ -366,25 +366,25 @@
 "mu": 46109,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 6,
-"p1": 0.3927,
+"n": 7,
+"p1": 0.3903,
 "rl": 2.5,
 "f1": {
 "name": "John Yannis",
 "slug": "john-yannis-12315",
 "med": 143,
-"best": 150,
+"best": 163,
 "book": "Polymarket",
-"nb": 6,
+"nb": 7,
 "open": 208
 },
 "f2": {
 "name": "Malcolm Wellmaker",
 "slug": "malcolm-wellmaker-18273",
-"med": -179,
-"best": -156,
-"book": "Polymarket",
-"nb": 6,
+"med": -178,
+"best": -163,
+"book": "BetWay",
+"nb": 7,
 "open": -250
 }
 },
@@ -392,16 +392,16 @@
 "mu": 46110,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 6,
+"n": 7,
 "p1": 0.3297,
 "rl": 2.5,
 "f1": {
 "name": "Jared Gordon",
 "slug": "jared-gordon-2971",
-"med": 188,
+"med": 189,
 "best": 203,
 "book": "Polymarket",
-"nb": 6,
+"nb": 7,
 "open": 157
 },
 "f2": {
@@ -410,7 +410,7 @@
 "med": -240,
 "best": -213,
 "book": "Polymarket",
-"nb": 6,
+"nb": 7,
 "open": -185
 }
 }
