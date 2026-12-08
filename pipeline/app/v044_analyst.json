@@ -114,6 +114,3758 @@
   }
  },
  "note": "Written by ufc-analyst backtest/tools/publish_v044_app.py. tables = latest 1-10 table per fighter profile (est=true if the heading contains prebuild); cards = real v0.4.4 results for cards not yet fought.",
+ "notes": {
+  "aaron-pico": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Level change off the 1-2. He threw the double-leg right after a 1-2 down the middle vs Pitbull",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Straight-line re-entry after separations. Vs Murphy he kept closing in after Murphy got up, ate a knee on entry, then the…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Hand-fighting to the fence after takedown attempts, but opponents get up quickly; the control-to-takedown ratio is low…",
+     [
+      "stats",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Shoulder dislocation (Oct 2022, Kennedy fight)",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Withdrew from an April 2021 fight for \"medical issues\"",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Cumulative KO damage (4 stoppage losses, last 14 months ago)",
+     "medium",
+     [
+      "reports",
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "abdul-rakhman-yakhyaev": {
+   "hab": [
+    [
+     "Immediate forward blitz: KO at 0:08, sub at 0:33. The LowKick write-up of the Ribeiro fight criticised his \"overly aggressive…",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Punch then shoot: ate a shot while shooting vs Ribeiro",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Back-taker: both UFC subs were RNCs",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "abubakar-vagaev": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Shoots early off the opponent's looping punches (a double under Izagakhmaev's right in the first seconds)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Head is low on the shot: he ate a clean knee on the jaw while ducking for a takedown. Malkoun's straight 1-2 and his knees vs…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Leans and grinds on the fence with knees to the body and elbows on the break; low strike volume",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Cold during camp (now \"fine\")",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "KO wear: 3 KO losses, hurt twice in July",
+     null,
+     [
+      "reports",
+      "footage"
+     ]
+    ]
+   ]
+  },
+  "abus-magomedov": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Fast starter. Won R1 in his last 3 losses…",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Hit in R2 after a good R1. He was knocked down in R2 by Strickland and Pyfer and in R3 by Borralho",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Grabs the neck whenever an opponent's head comes forward: guillotines vs Kęsik, Oleksiejczuk and others; he snatched Pyfer's head…",
+     [
+      "reports",
+      "footage",
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Chin wear (3 UFC KDs absorbed, 2 KO losses)",
+     null,
+     [
+      "stats"
+     ]
+    ],
+    [
+     "2019-20 \"health issues\" delayed his KSW debut",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "2021 and 2023 bouts cancelled over visa issues; 2022 withdrawal \"for unknown reasons\"",
+     "not",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "alessandro-costa": {
+   "hab": [
+    [
+     "Loads up on power, misses a lot; spinning wheel kicks. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Low stance to sprawl. Low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Pounces to back instantly in scrambles. Med",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "alex-pereira": {
+   "hab": [
+    [
+     "Hesitant at heavyweight: Jon Jones says he was 'waiting' and 'watching instead of doing' vs Gane",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Calf kicks plus the counter left hook are his main weapons; Blaydes says he must kick and move, then hook when Pavlovich blitzes",
+     [
+      "reports",
+      "stats"
+     ]
+    ],
+    [
+     "Came in at ~251 lb for Gane; Jones thinks 230-235 would have kept his speed",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "alex-perez": {
+   "hab": [
+    [
+     "Fast starter (12 R1 finishes); susceptible to chokes. Med",
+     [
+      "reports",
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Injury TKO vs Taira (Jun 2024); pulled out of Aug 2025 Erceg bout (undisclosed); weight miss Jan 2026. Med",
+     null,
+     [
+      "stats",
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "alexander-volkanovski": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Inside low kick → when the opponent counters, switches stance and throws the lead hook",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Gets drawn into pocket boxing and leans back off punches; the chin is exposed when he's walked back in a straight line. Matters…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Starts measured and builds pace; output and accuracy rise late",
+     [
+      "stats",
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Shoulder injury in the UFC 325 camp (Jan 2026); coach \"didn't think he was going to fight\"",
+     "low–med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age-related load management",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Fight-week teammate collapse after a conditioning challenge (not Volkanovski)",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "alexander-volkov": {
+   "hab": [
+    [
+     "Opens with kicks. Calf and body kicks from the first exchange, with the jab as the follow-up",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Doesn't punch back while he's kicking. In R2 vs Cortes-Acosta he was \"mostly concentrating on his kicks and rarely throwing a…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Circles off the fence rather than holding his ground, and lands a counter left or jab when the opponent overcommits. The left…",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Knee injury that moved the Gane rematch from UFC 308 (Oct 2024) to UFC 310 (Dec 2024)",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Wear from 51 pro fights at age 38",
+     "medium",
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "alexandre-pantoja": {
+   "hab": [
+    [
+     "Opens with immediate body-lock takedown attempts (inside 10 s in Van 2). High",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Collar tie + knees to set up clinch entries. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Takes the back in scrambles and locks a body triangle. High",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Elbow dislocation (Dec 2025, UFC 323) - returned 9 months later and fought 25 min, so likely recovered. Med",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 36, long career; Demetrious Johnson publicly urged retirement citing concussion risk; teammate Moicano suggested a break. Not…",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Cut above left eye in Van 2. Low significance",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "aljamain-sterling": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Early TD attempts even when they fail, then grinds: 6/11 vs Zalal across all rounds",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Kick-heavy at range (body 31%)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Fades striking-wise late in 5-rounders (R5 16.2 vs 16.8 career)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Neck surgery 2021 (pre-Yan 2)",
+     "medium",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "amir-albazi": {
+   "hab": [
+    [
+     "Relies on clinch body locks when hurt. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Bites on feints (Horiguchi). Med",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Not medically cleared for Aug 2025 Taira main event - UFC/NAC pulled him for safety; condition undisclosed. Med…",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Frequent long layoffs. Med",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "arnold-allen": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Strong R1 (18.5 vs 13.6 avg) then even",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Mixes in TDs late when striking is close (R5 4 TDs vs Costa)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Lower volume than elite opponents; loses volume battles (Holloway, Silva R2-R3)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "UFC 333 withdrawal: rehab from past treatments, not new injury",
+     "high",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Earlier career layoffs (pre-2022) — details unverified",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "asaf-chopurov": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "1-2 or short combination to close distance → pin to the fence → body lock. Seen repeatedly vs Pena",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Takedown chains: body lock → throw; single → double",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Back hunter: takes the back in scrambles, re-adjusts hooks, and switches to one-hook control when a hook slips. All 5 sub wins…",
+     [
+      "reports",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Fight load: 3 fights in about 7 months; turnaround from the McLaren KO is about 3 months",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Two bouts at a 139 lb catchweight (2024-05, 2025-01). The reason is unknown; it could be a weight-cut issue or simply a…",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "asu-almabayev": {
+   "hab": [
+    [
+     "Chain wrestling to back control; finishes late (R3). High",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Stops to protest fouls mid-exchange (Kape finish). Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Low-volume striking used mainly to enter. Med",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Hand injury - withdrew from Feb 2026 Moreno main event. Fought Jun 2026, so likely healed. Med",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "azamat-murzakanov": {
+   "hab": [
+    [
+     "Bounces in and out with the left hand cocked looking for one big shot; follows movers rather than cutting them off",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Sudden single power shot after a quiet stretch. Rakic was working inside leg kicks and single-leg attempts when a \"right hand out…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Low leg-kick defence. Costa's calf/inside low kicks tripped him in R1, and in R2 he was \"struggling to advance normally as his…",
+     [
+      "footage",
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Left arm injury from Costa kick (Apr 2026)",
+     "low",
+     []
+    ],
+    [
+     "Eye poke + cut near left eye, nose damage (Costa fight)",
+     "low",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Head trauma from KO loss",
+     "medium",
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "belal-muhammad": {
+   "hab": [
+    [
+     "Pressure plus volume, with takedown attempts off the fence",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Takedown success is collapsing: 0 TDs landed across the Garry (0/7) and Bonfim fights",
+     [
+      "stats",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Age / wear: 38, with three straight losses. Decline flag: high",
+     "high",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Foot infection forced him out of UFC 310 (Dec 2024)",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "bilal-hasan": {
+   "hab": [
+    [
+     "Front kick to body as range tool; counter right hand. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Spinning attacks that miss. Low",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "bolaji-oki": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Hot start, late collapse. He led or won R1 in all 3 losses: vs Duncan he had him \"on wobbly legs\"; vs Jones he scored a KD R1…",
+     [
+      "reports",
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Shoots when the opponent is hurt. That cost him the Duncan fight",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Body attack. 23% of his strikes go to the body, at 66% accuracy",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Accumulated damage: 2 straight stoppages, 3 KDs, a one-punch KO 7 months ago",
+     "medium",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "First cut to 145 from a listed 155-156 walking weight",
+     "medium",
+     [
+      "stats",
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "brandon-moreno": {
+   "hab": [
+    [
+     "Opens fast with boxing combinations. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Closes rounds with takedowns (R3 vs Morales). Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Calf-kick vulnerability (Kavanagh). Med",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No specific current injury reported in sources reviewed. Cumulative damage from 4 Figueiredo fights and many 5-rounders. Low",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "brandon-royval": {
+   "hab": [
+    [
+     "Pushes pace and walks forward even after being hurt. High",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Throws kicks that get caught (Kape). Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Shoots takedowns after exchanges/when hurt as a reset (Kavanagh R2, R3). Med",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Multiple concussions - withdrew from Mar 2025 Kape fight for this reason. High that this happened; status now unknown",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "KO'd Dec 2025, dropped Jul 2026 - cumulative-damage flag. Med",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "brian-ortega": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Slow starts: R1 avg 13.6 vs 26.0",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Two 2026 withdrawals with injuries; weight-cut issues Aug 2025 (153-lb catchweight)",
+     "high",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "cam-rowston": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Level change after taking body shots or in R2-R3: shot after Bryczek's body hooks and chained 3 more TD attempts",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Knees from distance or the Thai clinch into a takedown",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Stands in the centre early and gets hit with looping hooks (Brundage R1) before settling into range",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Groin shot vs Brundage was a foul he committed, not one he took",
+     null,
+     [
+      "footage"
+     ]
+    ]
+   ]
+  },
+  "carlos-prates": {
+   "hab": [
+    [
+     "Hands at the waist, then pops into the pocket with single shots or pairs",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Intercepting knee on entries and level changes: JDM R1 and R3; Radtke KO",
+     [
+      "footage",
+      "reports"
+     ]
+    ],
+    [
+     "Low and calf kicks to break the base: two of the three KDs on JDM came from leg kicks",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "charles-johnson": {
+   "hab": [
+    [
+     "Long-range boxer, switch stance (UFCStats). Med",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Shoots occasionally but rarely completes. Med",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "charles-oliveira": {
+   "hab": [
+    [
+     "Falls to his back when rocked and waits for the striker to let him up (Art C tape study)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Missed takedowns often end with him on bottom - 5-6 times on tape (Poirier, Chandler, Makhachev)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Stands in the pocket with a high guard and leaves the legs and body open; does not check low kicks much",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Lost a dental veneer in training and needed a repair procedure ~1 week out; fight-week media delayed; fight still on…",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Cut over the left eye seen on a TikTok live late in camp",
+     "low–med",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "chase-hooper": {
+   "hab": [
+    [
+     "Hunts chokes from scrambles and back takes",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Gets caught standing - three first-round TKO losses",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "chris-gutierrez": {
+   "hab": [
+    [
+     "Leg-kick heavy: half of everything he lands goes to the legs",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Slow starts - banked rounds lost to Basharat before a late rally",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "434-day layoff, no injury reported",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "chris-padilla": {
+   "hab": [
+    [
+     "Heavy calf-kick volume (a third of his output)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Rarely completes his own takedowns (5/17) - missed shots become scrambles",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "christopher-ewert": {
+   "hab": [
+    [
+     "Finishes with elbows and punches (both 2026 MFL wins)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Has been stopped fast when caught (58-second TKO loss, LFA 228)",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Weight-cut problems cost him a UFC 317 debut in 2025; this bout is at his natural 205",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "cody-durden": {
+   "hab": [
+    [
+     "Chain wrestling and scrambles",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Chin/cardio concerns in recent losses",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 35; UFC cage time ~169.0 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "cody-haddon": {
+   "hab": [
+    [
+     "Takes dangerous strikers down early (Aoriqileng R1)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Knees to the body on the fence - the Aoriqileng finish",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Foot injury in fight week of UFC 322 (Nov 2025); earlier withdrawals vs Aleksandre Topuria and Wellmaker; out all of 2025",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Says the new training load keeps him healthy; no current injury reported",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "colby-thicknesse": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Opens with a high or head kick in the first exchange. Seen in all 3 UFC fights",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Shoots or chains takedowns when hurt, often from too far out. The entries are readable: 2/28",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Body kick off a raised guard, followed by a spinning elbow (Morales, Musasa). Opponents catch the body kick or counter the low…",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Said he was \"medically cleared\" before calling for this fight. The cause is unstated; it might be a post-Morales suspension after…",
+     "low–med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Back-to-back concussions with long recoveries, pre-2024",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Broken back (early career)",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "dakota-hope": {
+   "hab": [
+    [
+     "Very high output, low accuracy/defence (7 SLpM / 7 SApM)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Willing firefight",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 29; UFC cage time ~15.0 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "damian-pinas": {
+   "hab": [
+    [
+     "Overhand-then-uppercut finishing sequence (Pulyaev KO in 75 s)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Every UFC fight ended in R1 - never tested late",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "daniel-rodriguez": {
+   "hab": [
+    [
+     "Volume boxing from southpaw, absorbing return fire (5.44 SApM)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Kicks to the lead leg early (dropped Medić)",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "KO'd in 30 s (Aug 2026) at 39. Durability/age flag: med-high",
+     "med-high",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Conditioning: his own post-fight comment",
+     "low–med",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "daniel-santos": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "R1 pressure surge. Walked Choi down and out-landed him 47-28 in R1",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Output and accuracy drop in R2-R3",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Retreats to the fence in a straight line when hurt, leaving his body open (the Choi finish)",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Body-shot TKO 5 months ago",
+     "low–med",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Withdrew from UFC 288 (May 2023) with an undisclosed injury; \"medical issues and injuries\" in 2023-24",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Collapsed and lost memory during the UFC 320 cut; a doctor ordered the cut stopped",
+     "medium",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "david-onama": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Strong R3s (28.0 vs 19.8)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Slow/negative R1s (25.8 vs 26.9)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "diego-lopes": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Slow/reactive R1 vs long rangy strikers: lost R1 to Garcia 6-23 before the R2 finish",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Big spinning attacks (spinning elbow on Silva at R2 4:48) appear when opponents load up and stand in front of him",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Output drops late in 5-rounders: Volkanovski out-landed him 39-16 and 43-14 in R4-R5 of the first fight, 21-3 in R5 of the second",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Weight-cut strain cited as one reason for moving up",
+     "medium",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "dominick-reyes": {
+   "hab": [
+    [
+     "Kick-first, counter-punch second. He opens with calf kicks and body kicks and tries high kicks; his punches come as counters…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Lead leg gets chewed up. Walker's calf kicks swelled his lead calf within two minutes of R1. 27% of the strikes he absorbs land…",
+     [
+      "footage",
+      "stats"
+     ]
+    ],
+    [
+     "Gets hit by straight punches at range. Against Ulberg, \"a quick, straight left hand\" set up the right-hand KO, and an earlier…",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Accumulated head trauma",
+     "high",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Lead calf damage from leg kicks",
+     "low",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Past withdrawals",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "ethyn-ewing": {
+   "hab": [
+    [
+     "Very high volume (114 strikes landed vs Estevam) and goes to the body",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Shuts down takedowns (11/11 stopped)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Withdrew from a Jul 11, 2026 bout with Farid Basharat with an injury (type not reported)",
+     "low–med",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "farman-hasanov": {
+   "hab": [
+    [
+     "Heavy wrestling (17 TD/15 in lone UFC fight — thin)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Low striking output",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 31; UFC cage time ~15.0 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "francis-marshall": {
+   "hab": [
+    [
+     "Wrestling into RNC (Silva)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "High TDD (89%)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 27; UFC cage time ~73.5 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "gabriel-bonfim": {
+   "hab": [
+    [
+     "Pressure, jab and calf kicks, with heavy counters when opponents shoot…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Mixes takedowns into close striking rounds; that grappling and control got him the split vs Thompson despite being outlanded 42-40",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Front-headlock and guillotine threats: 4 guillotine wins",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "grant-dawson": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "R1 is his danger round; R3 is his best. All 3 losses are R1 KOs (0:35, 0:33, 2:25). All 7 UFC finishes are in R2-R3",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Long shots from distance get countered. Torres slipped the shot and landed the uppercut. Green finished him in 33 s",
+     [
+      "footage",
+      "stats"
+     ]
+    ],
+    [
+     "Shoots a lot and keeps re-shooting. 105 UFC attempts, 39% landed. He keeps going after early failures: 1/2 in R1 then 3 more vs…",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Chin wear: 3 KO losses, 3 UFC KDs absorbed since Oct 2023",
+     null,
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Planned Aug 2025 Joel Álvarez bout \"not formally announced for unknown reasons\"",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "2017-20 USADA/NSAC licensing issue (Turinabol metabolite, cleared)",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "ian-machado-garry": {
+   "hab": [
+    [
+     "Jab, then calf or inside kick, then exit. Decision-oriented: about 70% of his UFC wins are decisions per FightingData",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Gets busier late (fade index 1.73): he won the later rounds vs Makhachev on striking",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Tell: when he chooses to close the distance himself, elite grapplers punish it (KD from Makhachev in the clinch, R2)",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "islam-makhachev": {
+   "hab": [
+    [
+     "Wins rounds through takedown + control. At welterweight he has not finished anyone: 2 fights, 2 five-round UDs, 10 minutes of…",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Takes the back off a leg attack, then grinds with knees to the body (Garry R1)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Clinch striking tell: the knockdown on Garry came when Garry started the clinch; Makhachev answered with a right hand and a left…",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Visible facial damage after UFC 330 (Aug 2026), cosmetic only",
+     "low",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Age 34, with a planned quick turnaround before Ramadan (Feb 2027)",
+     "low–med",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "jack-della-maddalena": {
+   "hab": [
+    [
+     "Pressure boxing with heavy body-head combinations",
+     [
+      "footage",
+      "stats"
+     ]
+    ],
+    [
+     "Walks straight in, which leaves him open to intercepting knees and leg kicks…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Uses late-round takedowns to steal rounds (both vs Prates)",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Accumulated damage: 3 KDs and a TKO vs Prates; reports say he took extended time off",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Old arm injury: broken left forearm/ulna after the Burns fight, four surgeries and an infection (2024). Resolved? Probably",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Pre-UFC 322 camp issues (his own words, not specified)",
+     "low–med",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "jacob-malkoun": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Jab first, then a 2-3 punch burst and exit, mostly to the head (92% head)",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Level changes at odd moments, including into the opponent's strength (vs Meerschaert's guillotine)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Chains singles on the fence when the striking is going well, especially in R3",
+     [
+      "footage",
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Undisclosed injury, withdrew 2025-02 (vs Vieira)",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Short turnarounds",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "jacobe-smith": {
+   "hab": [
+    [
+     "Explosive level changes into power hands",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Finishes early — 3 of 4 UFC wins in R1",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Short-notice second cut in ~4 weeks",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Short-notice; second cut in ~4 weeks after Whitehead 2026-10-03 (confidence: Med)",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 30; UFC cage time ~14.8 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "jacqueline-cavalcanti": {
+   "hab": [
+    [
+     "Out-lands opponents with kicks and volume, but wins narrowly (two split decisions)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Lost the fight on one takedown: Vieira held her 4:42 of R2",
+     [
+      "stats",
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "jamall-emmers": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Front-loaded output: R1 24.3, R3 14.2",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "jean-paul-lebosnoyani": {
+   "hab": [
+    [
+     "Scramble-heavy; mixes TD with pocket boxing",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Both UFC wins went distance",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 27; UFC cage time ~30.0 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "jean-silva": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Loses or splits R1 then takes over: Delgado R1 3-17 then 23-14, Allen R1 16-22 then 32-18 and 26-16, Lopes R1 10-43",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Body attack: 27% of sig strikes to the body, unusually high for the division",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Takes TDs late when opponents tire (3 TDs in R3 vs Allen)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Pre-Delgado camp: eye cut 4 weeks out, shin infection, broken toe, hip discomfort, knocked down in sparring, rehydration issues",
+     "high",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "jeongyeong-lee": {
+   "hab": [
+    [
+     "Wrestling-heavy control (high TDd faced vs Santos)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Chin concern after Amil KO",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 30; UFC cage time ~46.1 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "joanderson-brito": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Very fast starts: 3 of last 6 ended in R1/R2",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Fades in R3 (avg 12.5 landed vs 16.5 absorbed)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Leg-kick heavy (31%)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "joaquin-buckley": {
+   "hab": [
+    [
+     "Power counters and explosive entries; his finishes are KOs",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "When an elite wrestler gets him down he stays down: 0 control of his own and only 5 sig strikes landed vs Brady",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Before Malott he predicted a finish, and would not say whether he expected a striking or a grappling fight",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No pre-fight injury reports found",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "john-yannis": {
+   "hab": [
+    [
+     "Southpaw counter-striker who works the body",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Vulnerable in early scrambles (R1 sub loss to Bashi)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "joseph-kropschot": {
+   "hab": [
+    [
+     "Length + top pressure; late armbar attempt on DWCS",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 31; UFC cage time ~n/a min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "joshua-van": {
+   "hab": [
+    [
+     "Loses round 1 to grapplers, wins later: lost R1 to both Taira and Pantoja on control time. Early-round TD vulnerability is the…",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Gets up rather than stopping the shot: wall-walks, butterfly hooks, double underhooks. High",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Throws no takedowns himself: 0 TD attempts in 25 min vs Pantoja. Opponents can shoot without fearing being out-wrestled. High",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Right AC-joint tear suffered after the August 2026 Philadelphia press conference (wrestling fall per reports); could not spar ~3…",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Knee injury forced withdrawal from UFC 327 (Apr 11, 2026) vs Taira; fight moved to May 9. Med-High",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "High-damage fight load: three wars (Royval, Taira, Pantoja 2) in 15 months. Flag for cumulative damage. Low-Med",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "julian-erosa": {
+   "hab": [
+    [
+     "Always forward; FOTN machine; gets hit a lot",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Dangerous early with chaos",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Age 37; career war damage (confidence: Med)",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 37; UFC cage time ~141.0 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "junior-tafa": {
+   "hab": [
+    [
+     "Never shoots a takedown",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Stands and takes leg kicks (Baraniewski TKO in 85 s)",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "kamaru-usman": {
+   "hab": [
+    [
+     "Jab, then a level change to a fence clinch and body shots. Takedowns in R1-R4 vs Buckley",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Late-fight dip: Buckley stuffed his attempts and won R5",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Knees: a pre-fight concern before DDP; Makhachev publicly said 'his knees are bad'; Usman denied the concern",
+     "high",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Torn pectoral: Usman revealed he fought DDP with a torn pec. Confidence: high (self-reported). Return timing is unknown",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Eye: a thumb to the eye vs DDP",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "kevin-holland": {
+   "hab": [
+    [
+     "Long-range kickboxing and leg kicks. D'Arce off front headlocks when opponents shoot",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Takes fights often (five in 2025)",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Injury TKO loss to Dolidze (Oct 2024)",
+     "low",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "No current reports found",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "kevin-vallejos": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Fast starts: R1 avg 19.5 vs 9.5; 36-3 with 2 KDs vs Emmett R1",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Spinning backfist KO of Chikadze R2",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Willing to brawl: R3 vs Danny Silva 36-37",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "kody-steele": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Brawls when hit. \"Tries to initiate another brawl\" and swung \"with little interest in defense\" vs Rongzhu. Has said he wants to…",
+     [
+      "footage",
+      "reports"
+     ]
+    ],
+    [
+     "Goes to legs from bad spots. After the R2 knockdown he attacked a leglock from his back; vs Mar Fan the heel hook came out of a…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Shoots from outside after a lull (Rongzhu R1, Mar Fan in under 1 min)",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Withdrew from UFC Sacramento (2026-08-22) vs Gauge Young about two weeks out",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "About 15-month gap (Feb 2025 to May 2026)",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "No other injury reported",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "kyler-phillips": {
+   "hab": [
+    [
+     "Wins takedown and control numbers but loses the striking count (Jourdain: 7 TDs, 7:13 control, out-landed 58-36)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Three straight 29-28 decision losses - competitive but never pulls away",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "kyoji-horiguchi": {
+   "hab": [
+    [
+     "Leaping right hand / blitz entries then exits. High",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Feints draw big reactions, then pounces. High",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Body kicks that can be caught (Kape nearly caught several; coach warned). Med",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Withdrew from Jun 2025 Ulanbekov fight for 'unknown reasons'; later said the injury was 'totally fine'. Low",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Past ACL (knee) injury during Rizin era - commonly reported in older coverage; not re-verified in this pass. Low",
+     null,
+     []
+    ],
+    [
+     "KO loss Jun 2026, 5 months before next fight. Med for durability",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "leon-edwards": {
+   "hab": [
+    [
+     "Low-volume, efficient southpaw. Left kick and straight left; body work",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Against strikers recently he tries to grapple early (Prates R1)",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Back problem: his coach said a back issue limited his wrestling at UFC 304 (2024)",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "KO loss (Nov 2025) followed by 11 months out, and the D-Rod booking did not come together. Overall readiness flag: med",
+     "medium",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "lerone-murphy": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Starts even then builds: R1 avg 16.1 vs 16.2, R3 24.9 vs 11.0",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Fight-ending spinning back elbow vs Pico (R1) — counters an opponent's forward rush",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Vulnerable when he backs to the fence late: Evloev's 9 takedowns all came in R3-R5",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Hip injury sustained midway through Evloev fight, rehabbed over summer 2026",
+     "high",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "No other reported injuries",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "loneer-kavanagh": {
+   "hab": [
+    [
+     "Drops his hands or holds his position after landing his own punch. That is how Johnson KO'd him…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Front-loaded output, then a fade. Wins R1/R2, then gets out-landed or controlled late (Johnson R2, Royval R3, Moreno R4-5)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Throws the guillotine reflexively when opponents shoot (Johnson twice, Royval twice). It has put him on bottom or cost him…",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No public injury reports for this camp as of the cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Hard fight 15 weeks ago (Royval FOTN: absorbed 84 sig strikes, rocked R3, choked out). Possible accumulated wear; no reported…",
+     null,
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "KO loss Aug 2025 (one-punch, unconscious-type finish per descriptions). General chin/head-trauma consideration, not an injury…",
+     null,
+     [
+      "footage"
+     ]
+    ]
+   ]
+  },
+  "losene-keita": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Counter-first, loads up on the right hand. Recaps vs Wood: \"focused on counters\", \"clubbing right hands\", \"loading up\" in the…",
+     [
+      "footage",
+      "reports"
+     ]
+    ],
+    [
+     "Low output. 52 sig strikes in 15 min vs Wood",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Doesn't check calf kicks. 33/47 leg strikes absorbed from Wood",
+     [
+      "stats",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "\"I didn't get any injuries\" after Naimov; back in the gym the next Monday",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Foot/leg injury that caused the 2023 TKO loss",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Ill for the 2022 Paradeiser 5-rounder",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "luana-santos": {
+   "hab": [
+    [
+     "Judo trips and top control; low stand-up volume",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "RNC/arm attacks off back takes",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 26; UFC cage time ~77.1 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "lucia-szabova": {
+   "hab": [
+    [
+     "Oktagon finisher (7/10); dual-champ pace",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "No UFC tape — thin",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 28; UFC cage time ~n/a min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "luis-gurule": {
+   "hab": [
+    [
+     "Volume brawler; absorbs heavily. Med",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "malcolm-wellmaker": {
+   "hab": [
+    [
+     "Stalks and throws one heavy shot at a time (left hook)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Keeps walking into kicking range even after hurting the opponent",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Head-kick KO 63 days before this fight",
+     "medium",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Says a hard spar went well (X post, Dec 4)",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "manel-kape": {
+   "hab": [
+    [
+     "Slow starter/waiter: down early to Horiguchi, waited for the counter. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Catches kicks and counters with right hand (Royval finish). Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Counter right hook as key weapon when opponent leads. High",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Broken foot June 2025 forced withdrawal from UFC 317 vs Royval. Med-High; fought again Dec 2025 so likely healed",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Leg hurt on checked kick vs Horiguchi (R3, Jun 2026). Low (won fight; no follow-up report)",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Weight-cut risk for a 5-round title bout (two past misses). Med",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "marcos-degli": {
+   "hab": [
+    [
+     "Fence pressure -> TD -> back take -> RNC chain. Low-Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Gave space and ate strikes in R2 of DWCS. Low",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "melquizael-costa": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Dominant R1s: avg 18.2 vs 7.4",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Body/leg kick heavy (53% of output)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "merab-dvalishvili": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Shot volume over efficiency: 29-49 attempts per 5-rounder vs Yan",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Front-loads control. In the rematch, control fell from 1:33 / 2:06 (R1-R2) to 0:15 / 0:11 (R4-R5). That runs against his…",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "This camp: Sterling linking shots to strike openings and an emphasis on the championship rounds",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Knee injury before UFC 323; doctors suggested he could withdraw",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Cumulative wear from 4 title fights in 2025",
+     "low–med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Nose (added 2026-10-20 03:25 CST): broken in two places in a sparring accident; he declined surgery (BBC, 3 Apr 2026). He has had…",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "michael-morales": {
+   "hab": [
+    [
+     "Jab to measure, then right hand or overhand into a left hook (the Brady finish)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Head-hunting target split (79% head)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "When he hurts someone he swarms with ground-and-pound (18% of sig strikes on the ground)",
+     [
+      "stats",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Weight-cut stress flag: a reported 24 kg cut to serve as UFC 330 backup",
+     "low–med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Ring rust: 14 months out by a January 2027 return",
+     "medium",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "michelle-montague": {
+   "hab": [
+    [
+     "Early takedowns and long top rides (70% of UFC minutes in control)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Southpaw pressure into wrestling entries",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "mickey-gall": {
+   "hab": [
+    [
+     "Guard pulling / RNC hunting",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Poor TDD (38%); eats damage standing",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Medical issues forced out of Dumas bout ~Sep 2026; ~23-month layoff (confidence: Med)",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 34; UFC cage time ~104.6 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "mike-malott": {
+   "hab": [
+    [
+     "Jab, then uppercut and right hand. Dropped Burns with a left uppercut and right hand",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Guillotine threat when opponents shoot",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Holland fight (Oct 2025): two illegal groin strikes caused a long pause",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No pre-fight injury reports found",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "mitch-raposo": {
+   "hab": [
+    [
+     "Fades or gets caught late (KD R3 vs Nascimento) but also rallies late (Maksum) - inconsistent. Low",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "movsar-evloev": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Starts on the feet and wrestles later: 0 TD attempts in R1-R2 vs Murphy. If he repeats this, Volkanovski banks the early rounds",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Rushes in and throws unprepared spinning attacks",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Walks people to the fence, then disengages without clinching. DJ's advice: \"Get there and go to work.\"",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "15-month gap before Murphy; no injury cause reported",
+     "low",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Nose (added 2026-10-20 03:25 CST): severe nose break about 4 weeks before the Murphy fight (Mar 2026); cardio looked unaffected.…",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "neil-magny": {
+   "hab": [
+    [
+     "Survives early grappling, then takes over as opponents tire (Brahimaj)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "D'Arce from front headlock",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Age 39; 2 KO losses in 2024. Durability flag: med. No injury reports found",
+     "medium",
+     [
+      "stats",
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "nick-klein": {
+   "hab": [
+    [
+     "Wrestling entries; chin failed twice in UFC",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "2 UFC KO/TKO losses — chin high concern (confidence: High)",
+     "high",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 30; UFC cage time ~14.9 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "nikita-krylov": {
+   "hab": [
+    [
+     "Fast, aggressive start. R1 is his best round on the numbers (+156 sig differential across 22 fights, 14 TDs). He threw Whittaker…",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Naked kicks. Low/body kicks without set-up get countered by right hands…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Crashing entries. KO'd by Reyes's fade-away left as \"they crash towards one another swinging\"",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Jaw injury (Jul 2026, Whittaker)",
+     "medium",
+     [
+      "reports",
+      "footage"
+     ]
+    ],
+    [
+     "Accumulated head trauma",
+     "high",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Shoulder",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "nilson-rojas": {
+   "hab": [
+    [
+     "Leans in on punches (KO'd that way)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Digs to the body",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "noah-gugnon": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Fast starter and finisher: 7 of 10 wins in R1, 3 in R2, none in R3",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Leg kick, pounce, back take (Janičić). Ground-and-pound with elbows finishes several regional fights",
+     [
+      "footage",
+      "reports"
+     ]
+    ],
+    [
+     "RNC is his only submission (4/4)",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "8-month gap after the 2024 loss (Feb to Oct 2024)",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "nurullo-aliev": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Shoots off the bell. Takedown attempt \"immediately\" vs Davis; 4/5 TDs in R1",
+     [
+      "footage",
+      "stats"
+     ]
+    ],
+    [
+     "Fence clinch + thigh knees + trip, then grind from guard/half-guard. Low damage output on top: 8 ground strikes in 12:25 of…",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Gives up position late in R3 in 2 of 3 recent fights: Solecki TD (1/1) and mount in R3; Rock TD and mount in R3. Solecki's 21 R3…",
+     [
+      "stats",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Leg injury + surgery (2023), healed",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Davis said after their fight that he (Davis) went in \"sick and injured\"",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "ode-osbourne": {
+   "hab": [
+    [
+     "Long southpaw power shots; early KO threat",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Defensive gaps vs wrestlers (Idiris control)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Withdrew from prior Durden booking (undisclosed); Idiris NC PEDs on opponent (confidence: Med)",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 34; UFC cage time ~106.5 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "pat-sabatini": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Ground share 49% of sig strikes",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Chains attempts relentlessly despite low accuracy",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Vulnerable in first minutes on the feet",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "patricio-pitbull": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Fades late (R3 average heavily negative)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Age-related decline (39)",
+     "medium",
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "pavel-andrusca": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Shot volume every round vs Wood: 19 TD attempts, landing 1/2/1 by round, with 6:06 control",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Output climbs by round (14 → 17 → 19) while opponent output collapsed in R3 (5)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Head-hunting striker: 88% of sig strikes to the head",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "petr-yan": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Slow starter who builds; won 4 of 5 rounds or more in recent 5-rounders",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Switch-hits and counters entries in the pocket. Sparring-reel description: \"patient switch-hitting, tight defense and phenomenal…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Plans to lead rather than wait on Merab's shots this time",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Lumbosacral spine surgery (Jan 26, 2026; nine hours under anaesthesia)",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Second spine operation; still in final checkups at a Moscow spinal centre in late July; light training only resumed ~2026-07-27",
+     "medium-high",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Says his body \"felt good entering fight week\"; delay attributed to recovery; no new diagnosis",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "piera-rodriguez": {
+   "hab": [
+    [
+     "High-volume striking + chain TD (4.2 TD/15)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Decision lean recently",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 33; UFC cage time ~92.6 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "quentin-pasley": {
+   "hab": [
+    [
+     "Ends fights in R1 with elbows",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "ramazan-temirov": {
+   "hab": [
+    [
+     "Explodes from outside with a looping overhand right / hooks, swinging \"everything\" into the punches. Then swarms with repeated…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "The spinning back kick to the body is about the only thing he throws \"down the middle\". It is a key look to watch for vs a kicker…",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Lets opponents walk into his power and makes them chase. That makes him a counter-puncher-on-the-move as well as a blitzer",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No public injury reports for this camp as of the cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Leg infection (festering wound) in mid-2025 during the Thailand camp, which led to the trimetazidine positive. Treated; no…",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Anti-doping history: 1-year CSAD suspension (TMZ, samples 2025-06-12 and 2025-07-04). Not an injury, but context for testing and…",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "randy-brown": {
+   "hab": [
+    [
+     "Uses reach and kicks to keep short wrestlers out",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Can be drawn into pocket exchanges (Bonfim KO)",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "KO loss to Bonfim Nov 2025 — chin watch (confidence: Low)",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 36; UFC cage time ~231.2 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "renato-moicano": {
+   "hab": [
+    [
+     "RNC hunt off back-takes and fence wrestle",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Counter-strikes then clinch entries",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Can fade if forced into pure kickboxing wars late",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Age 37; no acute injury reported (confidence: Low)",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 37; UFC cage time ~188.0 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "rizvan-kuniev": {
+   "hab": [
+    [
+     "Builds into the fight. Concedes early leg kicks, resets, then walks the opponent down",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Entry pattern: a kick, then a closing burst of punches to reach the fence. Once there he takes an underhook, lands knees to the…",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Explosive one-off weapons: running knee, jump knee (the Fortune finisher), and a spinning back fist to the body that hurt Fortune",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No public injury reports in 2026",
+     "low",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Recovery from the Fortune war (FOTN, 91 days ago)",
+     "low",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "His bout history is full of changes (Blaydes moved 4 times; Spann withdrew; Fortune moved), but always caused by the opponent or…",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "rodrigo-sezinando": {
+   "hab": [
+    [
+     "TUF wrestling base; was finished by Donchenko",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 27; UFC cage time ~8.9 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "roque-conceicao": {
+   "hab": [
+    [
+     "Threatens a kimura, then switches to the triangle",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Finisher: 11 of 12 wins inside the distance",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "sean-brady": {
+   "hab": [
+    [
+     "Wrestles every round: takedowns and control in R1-R4 vs Edwards (4:57 in R2, 4:09 in R3)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Ground strikes for damage; mounted guillotine as a finishing threat when opponents push away",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Tell / weakness: in open-space striking with a long, powerful jabber, Morales wobbled him and then finished him",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "KO loss in Nov 2025 followed by a dominant win, so no evidence of lasting chin damage",
+     "low–med",
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "sergei-pavlovich": {
+   "hab": [
+    [
+     "Steps all the way into his punches - Aspinall timed that step for the counter KO (Knockout Daily)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Front-loaded: six straight R1 KOs before Aspinall, 39-second KO of Teixeira in May 2026",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Barely kicks and eats calf kicks (1.2 leg strikes absorbed/min)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "steve-erceg": {
+   "hab": [
+    [
+     "Hittable early vs power punchers (two R1 losses). High",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "steve-garcia": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Fast finisher: 6 UFC finishes, avg finish R1-R2",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Ground-and-pound follow-ups after knockdowns",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Left hand — medical suspension 180 days or until cleared (from 2026-06-14)",
+     "medium-high",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "su-mudaerji": {
+   "hab": [
+    [
+     "Range kickboxer; leg kicks; vulnerable to subs off the bottom historically. Med",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "tagir-ulanbekov": {
+   "hab": [
+    [
+     "Southpaw sambo wrestler; guillotines off TD defence. Low-Med",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "tainara-lisboa": {
+   "hab": [
+    [
+     "Muay Thai kicks; can be out-grappled",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Possible 135→125 cut (billing W-FLY) (confidence: Med)",
+     "medium",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 35; UFC cage time ~53.9 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "talita-alencar": {
+   "hab": [
+    [
+     "Fence wrestle → RNC",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Short reach (58.5\"); needs clinch",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 35; UFC cage time ~74.6 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "tatsuro-taira": {
+   "hab": [
+    [
+     "Shoots early and often: TD attempt at 0:32 of R1 vs Van. High",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Inside trips from clinch straight to mount. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Holds dominant position without much damage (Van). Med",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No specific injury reported after UFC 328; said he needs 'a short recovery'. Heavy damage taken (2 KDs, bloodied). Low-Med",
+     null,
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "theodor-berggren": {
+   "hab": [
+    [
+     "Aggressive finisher regionally; absorbed 10.8/min vs Donchenko",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 26; UFC cage time ~6.6 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "tim-elliott": {
+   "hab": [
+    [
+     "Wrestle-heavy after getting hit. Med",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Vulnerable to submissions in scrambles (5+ sub losses). High",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "tom-nolan": {
+   "hab": [
+    [
+     "Long southpaw jab/cross; first-round blitz finishes",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Submission opportunism (Campbell R1)",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Unproven over 25 minutes",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 26; UFC cage time ~54.0 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "uros-medic": {
+   "hab": [
+    [
+     "Southpaw left hand down the pipe (the D-Rod KO)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Swarms as soon as an opponent is hurt; ground-and-pound and body soccer kicks",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Everything happens fast: his last six fights all ended in R1 (5-1), with a 3:42 average fight time",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "yair-rodriguez": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Gets taken down by grapplers: Volkanovski 7/12, Ortega 3",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Unspecified injury, withdrew Aug 2026",
+     "high",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "yana-santos": {
+   "hab": [
+    [
+     "Pressure boxing; volume head hunting",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "TDD dips vs chain wrestlers (52%)",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 36; UFC cage time ~153.6 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  },
+  "yaroslav-amosov": {
+   "hab": [
+    [
+     "Fast grappling entries; slam to top position, then straight into an arm-triangle or anaconda",
+     [
+      "footage",
+      "stats"
+     ]
+    ],
+    [
+     "Ends fights early: both UFC wins came inside R1-R2",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "youssef-zalal": {
+   "asof": "2026-10-20",
+   "hab": [
+    [
+     "Low volume, high defence: SLpM 2.78 / SApM 1.79",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Sub hunter off scrambles and guard: armbar Emmett R1, arm-triangle Shore, RNC Errens",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Range kicks: 20% of output to legs",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": []
+  },
+  "zachary-reese": {
+   "hab": [
+    [
+     "Length, clinch knees, opportunistic subs",
+     [
+      "stats"
+     ]
+    ],
+    [
+     "Has been finished / out-grappled by physical MWs",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "No acute injury reports found as of cutoff",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Age 32; UFC cage time ~58.1 min",
+     null,
+     [
+      "stats"
+     ]
+    ]
+   ]
+  }
+ },
  "tables": {
   "aaron-pico": {
    "asof": "2026-12-06",

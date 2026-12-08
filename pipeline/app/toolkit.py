@@ -1,0 +1,66 @@
+"""Model toolkit (Dec 8, 2026, tdizzy pt553u): per-fight DISPLAY data that puts every model next to the market so the numbers are tools, not answers.
+Called by picks.py for each upcoming bout; the result is stored as bout['tk'] and shown in the app's collapsible 'Model toolkit' panel.
+Never changes a pick, a confidence or a model. All inputs are files the Action already has:
+  picks.json entries (market no-vig, picks model p_a, v0.4.4 side/conf, r50 p50), v044_analyst.json (tables + notes), toolkit_history.json (past pattern records).
+tk keys: m market % for fighter a | p picks model % a | u model used | v [v0.4.4 % a, src 0 est/1 tables/2 card] or None | s stats r50 % a or None
+  th [thin a, thin b] ('debut' / 'n UFC' / '') | pat 'FDF' (picks/v0.4.4/stats, F=favourite D=underdog, -=none) | h [n, fav wins, odds-expected fav wins, 1 if live fights were added]
+  ed [edges a, edges b] each [[row, own, opp]] top 3 | est 1 if either table is prebuild | tb 0 no table pair | inj/hab [a, b] | na asof of notes [a, b] | me his pick [side, conf|None]
+"""
+import re
+LAB={'striking offence':'Striking offence','striking defence':'Striking defence','wrestling offence':'Wrestling offence','td defence':'Takedown defence','subs offence':'Submission offence','subs defence':'Submission defence',
+     'cardio':'Cardio','durability':'Durability','leg-kick defence':'Leg-kick defence','kicks':'Kicks','range':'Range','fight iq':'Fight IQ','top control':'Top control','clinch':'Clinch','scrambles':'Scrambles',
+     'footwork':'Footwork','jab':'Jab','body work':'Body work','get-ups':'Get-ups','composure':'Composure'}
+def key_of(FLG,name,slug):
+    if slug in FLG.T: return slug
+    k=FLG.by.get(__import__('v044_flag').nm(name))
+    if k: return k
+    for kk,v in FLG.T.items():
+        if __import__('v044_flag').same(v['name'],name): return kk
+    return None
+def thin(f):
+    n=(f or {}).get('ufc')
+    try: n=int(n)
+    except Exception: return 'debut' if f is not None and not f else ''   # unknown fighter record -> treat as thin only when the fighter row is empty
+    return 'debut' if n==0 else (f'{n} UFC' if n<3 else '')
+def edges(ra,rb):
+    """top 3 table rows where the fighter beats the opponent: [[row label, own, opp]]"""
+    out=[]
+    for k in ra:
+        if k in rb and ra[k]-rb[k]>0: out.append((ra[k]-rb[k],ra[k],rb[k],k))
+    out.sort(key=lambda x:(-x[0],x[3]))
+    return [[LAB.get(k,k.title()),o,p] for d,o,p,k in out[:3]]
+def code(side,fav):
+    return '-' if side is None else ('F' if side==fav else 'D')
+def build(b,v,F,FLG,TH,live,mine=None):
+    """b = app bout, v = picks.json entry (may be None), F = fighters, FLG = v044_flag.Flag, TH = toolkit_history.json, live = {combo key: [n, fav_w, exp]} newer graded fights."""
+    fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
+    od=b.get('odds') or [None]*10; pm=od[9] if len(od)>9 and od[9] is not None else b.get('mkt')
+    p50=b.get('p50'); tk=dict(m=None if pm is None else round(pm),s=None if p50 is None else round(p50),p=None,u=None,v=None,th=[thin(fa) if fa else 'debut',thin(fb) if fb else 'debut'])
+    if v and v.get('side'):
+        tk['p']=round(100*v['p_a']); tk['u']=v.get('used')
+        v4=v.get('v44')
+        if v4: tk['v']=[v4['conf'] if v4['side']=='a' else 100-v4['conf'],{'est':0,'tables':1,'card':2}.get(v4['src'],0)]
+    # agreement pattern + its past record
+    if pm is not None and pm!=50 and v and v.get('side') and tk['v']:
+        fav='a' if pm>50 else 'b'; v4s=v['v44']['side']
+        rs=None if p50 is None or p50==50 else ('a' if p50>50 else 'b')
+        c=code(v['side'],fav)+code(v4s,fav)+code(rs,fav); tk['pat']=c
+        key='|'.join({'F':'Fav','D':'Dog','-':'none'}[x] for x in c); base=(TH.get('combos') or {}).get(key)
+        add=live.get(key)
+        if base or add:
+            n,fw,ex=[(base or [0,0,0])[i]+(add or [0,0,0])[i] for i in range(3)]
+            tk['h']=[n,fw,round(ex,1),1 if add else 0]
+    # table-row edges, notes
+    ka,kb=key_of(FLG,b['a'],b.get('sa')),key_of(FLG,b['b'],b.get('sb'))
+    ta,tb=FLG.T.get(ka) if ka else None,FLG.T.get(kb) if kb else None
+    N=FLG.D.get('notes') or {}
+    if ta and tb:
+        tk['ed']=[edges(ta['rows'],tb['rows']),edges(tb['rows'],ta['rows'])]; tk['est']=1 if (ta.get('est') or tb.get('est')) else 0
+    else: tk['tb']=0
+    na,nb=N.get(ka) or {},N.get(kb) or {}
+    tk['inj']=[na.get('inj') or [],nb.get('inj') or []]; tk['hab']=[na.get('hab') or [],nb.get('hab') or []]
+    tk['na']=[na.get('asof'),nb.get('asof')]
+    if not any(tk['inj'][0]+tk['inj'][1]): tk.pop('inj')
+    if not any(tk['hab'][0]+tk['hab'][1]): tk.pop('hab'); tk.pop('na')
+    if mine: tk['me']=[mine['side'],mine.get('conf')]
+    return tk

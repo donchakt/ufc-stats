@@ -50,7 +50,7 @@ def compact(page=True):
             p_=b.get('pick')
             if not p_: return 0
             lk=int(_dt.datetime.fromisoformat(p_['lock']).timestamp()) if p_.get('lock') else 0
-            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1),([0 if p_['v44']['s']=='a' else 1,p_['v44']['c'],{'est':0,'tables':1,'card':2}.get(p_['v44']['r'],0)] if p_.get('v44') else 0)]   # [4] flagged favourite 0/1, -1 none; [5] v0.4.4 disagrees
+            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1),([0 if p_['v44']['s']=='a' else 1,p_['v44']['c'],{'est':0,'tables':1,'card':2}.get(p_['v44']['r'],0)] if p_.get('v44') else 0)]   # [4] flagged favourite 0/1, -1 none; [5] v0.4.4 disagrees. Bout row index 15 = Model toolkit (toolkit.py) or 0
         def hitpack(b):
             """[a, b, pool_of, p_solid, p_hittable, p95] for the fight-detail hittability card. 0 if missing."""
             h=b.get('hit')
@@ -62,7 +62,7 @@ def compact(page=True):
                 return [x.get('hit'),x.get('label') or 0,x.get('head') or 0,1]
             return [side('a'),side('b'),h.get('pool_of') or 0,h.get('p_solid'),h.get('p_hittable'),h.get('p95')]
         bs=[[b['sec'],b['wc'],IX.get(b['sa'],b['a']),IX.get(b['sb'],b['b']),b['ra'],b['rb'],b.get('est'),b.get('mkt'),
-             (b['pick']['pa'] if b.get('pick') else None),b.get('mkt_books'),b.get('mkt_src')]+([] if page else [b.get('odds'),pk(b),b.get('alerts') or 0,hitpack(b)]) for b in e['bouts']]
+             (b['pick']['pa'] if b.get('pick') else None),b.get('mkt_books'),b.get('mkt_src')]+([] if page else [b.get('odds'),pk(b),b.get('alerts') or 0,hitpack(b),b.get('tk') or 0]) for b in e['bouts']]
         cards.append([e['title'],e['date'],e['venue'],e['times'].get('main-card'),e['times'].get('prelims-card'),e['times'].get('early-prelims'),bs,e.get('iso')]+([] if page else [e.get('gone') or 0,e.get('ts') or 0]))
     rk=[]
     for r in d['rankings']:

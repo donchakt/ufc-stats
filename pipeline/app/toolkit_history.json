@@ -1,0 +1,96 @@
+{
+ "acc": {
+  "market": [
+   986,
+   70.1
+  ],
+  "picks(flagr50)": [
+   986,
+   71.1
+  ],
+  "stats(r50)": [
+   982,
+   67.6
+  ],
+  "v0.4.4": [
+   986,
+   62.4
+  ]
+ },
+ "combos": {
+  "Dog|Dog|Dog": [
+   13,
+   3,
+   6.9
+  ],
+  "Dog|Dog|Fav": [
+   2,
+   1,
+   1.0
+  ],
+  "Dog|Fav|Dog": [
+   19,
+   7,
+   10.3
+  ],
+  "Dog|Fav|Fav": [
+   8,
+   5,
+   4.4
+  ],
+  "Dog|none|Dog": [
+   2,
+   1,
+   1.0
+  ],
+  "Dog|none|Fav": [
+   2,
+   1,
+   1.1
+  ],
+  "Fav|Dog|Dog": [
+   66,
+   42,
+   40.2
+  ],
+  "Fav|Dog|Fav": [
+   136,
+   101,
+   88.3
+  ],
+  "Fav|Dog|none": [
+   1,
+   0,
+   0.7
+  ],
+  "Fav|Fav|Dog": [
+   85,
+   48,
+   54.0
+  ],
+  "Fav|Fav|Fav": [
+   585,
+   430,
+   408.6
+  ],
+  "Fav|Fav|none": [
+   3,
+   3,
+   1.8
+  ],
+  "Fav|none|Dog": [
+   17,
+   12,
+   10.5
+  ],
+  "Fav|none|Fav": [
+   47,
+   37,
+   32.1
+  ]
+ },
+ "note": "From backtest/studies/model-lead/results.json. combos key = picks|v0.4.4|stats, each Fav/Dog/none (none = no stats pick, debut); values [fights, favourite wins, favourite wins the odds expected]. Past v0.4.4 rows are the stats-built rebuild, not hand-scored footage tables.",
+ "period": "2024+ backtest + live (Jan 2024 - Dec 5 2026)",
+ "through": "2026-12-05",
+ "version": 1
+}

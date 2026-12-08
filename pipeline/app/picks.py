@@ -14,6 +14,10 @@
   what v0.4.4 would pick (model/v044_flag.py): the analyst's real card result if v044_analyst.json has one, else both fighters' analyst 1-10 profile tables, else
   a prebuild table (est.) if either fighter's latest table is auto-built, else (non-debut bouts) the data-ratings estimate '(est.)'. Real only when both tables are hand-scored. Stored in the pick as 'v44' (side, conf, src, dis); the app shows a tag only when it differs from the pick.
   Graded with the pick; record['v44'] / record['flag'] keep the disagree / stats-flag W-L next to the market's expected wins.
+* Model toolkit (Dec 8, 2026, tdizzy pt553u; display only): every bout also gets bout['tk'] (toolkit.py): market / picks / v0.4.4 / stats %, the agree-disagree
+  pattern and its PAST record (toolkit_history.json: 2024+ backtest + live to Dec 5, plus newer graded live fights from this file), top table-row edges, injuries, habits.
+* tdizzy's own picks (my_picks.json, written by backtest/tools/log_my_pick.py and committed before the card): graded here with find_result like the model picks and
+  tallied beside picks model / v0.4.4 / stats / market on the same fights -> record['mine'] (shown in the app's track-record panel only once one exists).
 * Late-news flags: replacement / withdrawn bouts (diff against card_state.json), reported missed weight / withdrawal headlines
   from the news feeds the pipeline already fetches, and line moves of 8+ points of no-vig implied probability since open.
 Writes picks.json (committed history) + card_state.json, and annotates app-data.json (bout 'pick'/'alerts', event 'gone',
@@ -209,7 +213,49 @@ record['v44']=dict(**tally(dis,lambda v:v['v44']['side']),live=wl(dis),est=sum(1
                    pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result') and (v.get('v44') or {}).get('dis')))
 fl_=[v for v in cnt if v.get('flag') in ('a','b')]
 record['flag']=dict(**tally(fl_,lambda v:v['flag']),pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result') and v.get('flag') in ('a','b')))
+# ---------------- 3b. tdizzy's own picks (my_picks.json), graded beside the models ----------------
+MPL=load(HERE+'/my_picks.json',{'picks':[]})['picks']; MG=ST.setdefault('mine',{})
+def side_name(v,s): return v['a'] if s=='a' else v['b']
+def pair_key(m): x=sorted([norm(m['a']),norm(m['b'])]); return m['ev_iso']+'|'+x[0]+'|'+x[1]
+for m in MPL:
+    k=pair_key(m)+'|'+m['pick']; g=MG.get(k)
+    if g and g.get('result'): continue
+    try: lat=dt.datetime.fromisoformat(m['logged_at']).timestamp()
+    except Exception: continue
+    if lat>=m['ev_ts']: MG[k]=dict(result='late'); continue   # logged after the card started: tracking only, never counted
+    if NT<m['ev_ts']: continue
+    w,src=find_result(dict(ev_iso=m['ev_iso'],a=m['a'],b=m['b'],sa=m.get('sa'),sb=m.get('sb')))
+    if w=='void': MG[k]=dict(result='void',graded_at=NOW.isoformat(timespec='seconds'),src=src)
+    elif w: MG[k]=dict(result='W' if same(m['a'] if w=='a' else m['b'],m['pick']) else 'L',winner=m['a'] if w=='a' else m['b'],graded_at=NOW.isoformat(timespec='seconds'),src=src)
+    elif NT>m['ev_ts']+3*86400: MG[k]=dict(result='void',graded_at=NOW.isoformat(timespec='seconds'),src='no result 3+ days after the card')
+if MPL:
+    cmp_={n:[0,0] for n in ('picks','v44','stats','market')}; mn=[0,0]; dog=[0,0]; pend=0; late=0; last=None
+    for m in MPL:
+        g=MG.get(pair_key(m)+'|'+m['pick'],{}); r=g.get('result')
+        if r=='late': late+=1; continue
+        if r not in ('W','L'):
+            if not r: pend+=1
+            continue
+        mn[0 if r=='W' else 1]+=1; last=max(last or '',g['graded_at'])
+        pv=P.get(pair_key(m))
+        if not pv: continue
+        wn=g['winner']; ms=mside(pv)
+        def hit(sd): return None if sd is None else same(side_name(pv,sd),wn)
+        for n_,sd in (('picks',pv.get('side')),('v44',(pv.get('v44') or {}).get('side')),('stats',None if pv.get('p50') in (None,50) else ('a' if pv['p50']>50 else 'b')),('market',ms)):
+            h_=hit(sd)
+            if h_ is not None: cmp_[n_][0 if h_ else 1]+=1
+        if ms and not same(side_name(pv,ms),m['pick']): dog[0 if r=='W' else 1]+=1
+    record['mine']=dict(w=mn[0],l=mn[1],pending=pend,late=late,dog=dog,same=cmp_,last=last) if (mn[0]+mn[1]+pend) else None
+    if record['mine'] is None: record.pop('mine')
 ST.update(record=record,updated=NOW.isoformat(timespec='seconds')); json.dump(ST,open(PF,'w'),indent=1,ensure_ascii=False)
+# ---------------- 3c. Model toolkit inputs: past pattern records ----------------
+import toolkit as TKM
+TH=load(HERE+'/toolkit_history.json',{}); LIVEC={}
+for v in cnt:   # newer graded live fights (cards after the study's end date) are added to the 2024+ record; earlier live fights are already in it
+    if v['ev_iso']<=TH.get('through','9999') or not v.get('v44') or v['mkt_a']==50: continue
+    fav='a' if v['mkt_a']>50 else 'b'; rs=None if v.get('p50') in (None,50) else ('a' if v['p50']>50 else 'b')
+    key='|'.join({'F':'Fav','D':'Dog','-':'none'}[x] for x in TKM.code(v['side'],fav)+TKM.code(v['v44']['side'],fav)+TKM.code(rs,fav))
+    c=LIVEC.setdefault(key,[0,0,0.0]); c[0]+=1; c[1]+=int(v['winner']==fav); c[2]+=mpct(v,fav)/100
 # ---------------- 4. late-news flags ----------------
 CSd=load(CS,{'events':{},'moves':{}}); first_run=not CSd['events']
 NEWS_W=re.compile(r"miss(es|ed)? weight|weight miss|misses the mark|came in (heavy|over)|over the (limit|weight)|fails? to make weight|catchweight after",re.I)
@@ -255,6 +301,8 @@ for e in D['events']:
         v=P.get(e['iso']+'|'+k)
         if v and v.get('side'):
             b['pick']=dict(s=v['side'],c=v['conf'],pa=round(100*v['p_a'],1),lock=v.get('frozen_at'),how=v.get('frozen_how'),at=v['computed_at'],g=v['guards'],f=v.get('flag'),m=v.get('used'),v44=(dict(s=v['v44']['side'],c=v['v44']['conf'],r=v['v44']['src']) if (v.get('v44') or {}).get('dis') else None))
+        try: b['tk']=TKM.build(b,v,F,FLG,TH,LIVEC,mine=next(({'side':('a' if same(m['pick'],b['a']) else 'b'),'conf':m.get('conf')} for m in MPL if pair_key(m)==e['iso']+'|'+pair(b)),None))
+        except Exception as ex: print('toolkit failed',b['a'],b['b'],repr(ex))
 live={e['url'] for e in D['events']}
 for u in [u for u in CSd['events'] if u not in live]: CSd['events'].pop(u)
 CSd['moves']={k:v for k,v in CSd['moves'].items() if k[:10]>=(NOW.date()-dt.timedelta(days=3)).isoformat()}
