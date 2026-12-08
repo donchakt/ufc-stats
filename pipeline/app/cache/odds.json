@@ -1,5 +1,5 @@
 {
-"asof": "Dec 8, 2026 4:42 PM CST",
+"asof": "Dec 8, 2026 5:35 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -185,14 +185,14 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.1358,
+"p1": 0.1361,
 "rl": 2.5,
 "f1": {
 "name": "Chris Ewert",
 "slug": "chris-ewert-23352",
 "med": 600,
-"best": 669,
-"book": "Polymarket",
+"best": 650,
+"book": "Caesars",
 "nb": 7,
 "open": 622
 },
@@ -200,8 +200,8 @@
 "name": "Damian Pinas",
 "slug": "damian-pinas-19989",
 "med": -1000,
-"best": -721,
-"book": "Kalshi",
+"best": -669,
+"book": "Polymarket",
 "nb": 7,
 "open": -900
 }
