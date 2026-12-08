@@ -1,5 +1,5 @@
 {
-"asof": "Dec 7, 2026 6:46 PM CST",
+"asof": "Dec 8, 2026 12:55 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -225,9 +225,9 @@
 "f2": {
 "name": "Michelle Montague",
 "slug": "michelle-montague-13411",
-"med": -163,
-"best": -155,
-"book": "Caesars",
+"med": -167,
+"best": -156,
+"book": "Polymarket",
 "nb": 7,
 "open": -144
 }
@@ -263,7 +263,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3388,
+"p1": 0.3383,
 "rl": 1.5,
 "f1": {
 "name": "Nilson Rojas",
@@ -347,7 +347,7 @@
 "name": "Chris Gutierrez",
 "slug": "chris-gutierrez-4725",
 "med": 250,
-"best": 285,
+"best": 300,
 "book": "Polymarket",
 "nb": 7,
 "open": 265
@@ -356,7 +356,7 @@
 "name": "Cody Haddon",
 "slug": "cody-haddon-18212",
 "med": -333,
-"best": -300,
+"best": -317,
 "book": "Polymarket",
 "nb": 7,
 "open": -325
@@ -367,7 +367,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.3933,
+"p1": 0.3927,
 "rl": 2.5,
 "f1": {
 "name": "John Yannis",
@@ -393,7 +393,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.3293,
+"p1": 0.3297,
 "rl": 2.5,
 "f1": {
 "name": "Jared Gordon",
