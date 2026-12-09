@@ -1,5 +1,5 @@
 {
-"asof": "Dec 8, 2026 9:31 PM CST",
+"asof": "Dec 8, 2026 9:34 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -237,7 +237,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.2605,
+"p1": 0.2592,
 "rl": 2.5,
 "f1": {
 "name": "Junior Tafa",
@@ -252,7 +252,7 @@
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
 "med": -345,
-"best": -300,
+"best": -317,
 "book": "Polymarket",
 "nb": 6,
 "open": -325
