@@ -1,5 +1,5 @@
 {
-"asof": "Dec 8, 2026 5:35 PM CST",
+"asof": "Dec 8, 2026 9:31 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -139,8 +139,8 @@
 "name": "Brandon Moreno",
 "slug": "brandon-moreno-6681",
 "med": -235,
-"best": -223,
-"book": "Polymarket",
+"best": -225,
+"book": "BetWay",
 "nb": 7,
 "open": -280
 },
@@ -148,7 +148,7 @@
 "name": "Charles Johnson",
 "slug": "charles-johnson-7494",
 "med": 190,
-"best": 213,
+"best": 223,
 "book": "Polymarket",
 "nb": 7,
 "open": 232
@@ -185,7 +185,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.1361,
+"p1": 0.1387,
 "rl": 2.5,
 "f1": {
 "name": "Chris Ewert",
@@ -315,14 +315,14 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.3804,
+"p1": 0.3782,
 "rl": 2.5,
 "f1": {
 "name": "Chase Hooper",
 "slug": "chase-hooper-8425",
 "med": 152,
-"best": 160,
-"book": "Caesars",
+"best": 163,
+"book": "Polymarket",
 "nb": 6,
 "open": 128
 },
@@ -330,7 +330,7 @@
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
 "med": -187,
-"best": -163,
+"best": -170,
 "book": "Polymarket",
 "nb": 6,
 "open": -150
@@ -393,14 +393,14 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3297,
+"p1": 0.3266,
 "rl": 2.5,
 "f1": {
 "name": "Jared Gordon",
 "slug": "jared-gordon-2971",
-"med": 194,
-"best": 200,
-"book": "FanDuel",
+"med": 200,
+"best": 203,
+"book": "Polymarket",
 "nb": 7,
 "open": 157
 },
@@ -408,7 +408,7 @@
 "name": "King Green",
 "slug": "king-green-19196",
 "med": -240,
-"best": -203,
+"best": -213,
 "book": "Polymarket",
 "nb": 7,
 "open": -185
