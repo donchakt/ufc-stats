@@ -17,6 +17,10 @@ def key_of(FLG,name,slug):
     for kk,v in FLG.T.items():
         if __import__('v044_flag').same(v['name'],name): return kk
     return None
+NF=[]   # set by picks.py: unverified news flags from injury_scan.py (display only)
+AUTO={}   # set by picks.py: {card iso: {norm name: auto table record}}
+def nm_(x):
+    import unicodedata; x=unicodedata.normalize('NFKD',str(x)).encode('ascii','ignore').decode().lower(); return re.sub(r'[^a-z]','',x)
 def thin(f):
     n=(f or {}).get('ufc')
     try: n=int(n)
@@ -39,7 +43,8 @@ def build(b,v,F,FLG,TH,live,mine=None):
     if v and v.get('side'):
         tk['p']=round(100*v['p_a']); tk['u']=v.get('used')
         v4=v.get('v44')
-        if v4: tk['v']=[v4['conf'] if v4['side']=='a' else 100-v4['conf'],{'est':0,'tables':1,'card':2}.get(v4['src'],0)]
+        if v4: tk['v']=[v4['conf'] if v4['side']=='a' else 100-v4['conf'],{'est':0,'tables':1,'card':2,'auto':3}.get(v4['src'],0)]
+        if not v4 and v.get('v44i'): tk['vi']=['thin',v['v44i']]   # 'insufficient data' (debut etc.) - no number, never a guess
     # agreement pattern + its past record
     if pm is not None and pm!=50 and v and v.get('side') and tk['v']:
         fav='a' if pm>50 else 'b'; v4s=v['v44']['side']
@@ -56,11 +61,29 @@ def build(b,v,F,FLG,TH,live,mine=None):
     N=FLG.D.get('notes') or {}
     if ta and tb:
         tk['ed']=[edges(ta['rows'],tb['rows']),edges(tb['rows'],ta['rows'])]; tk['est']=1 if (ta.get('est') or tb.get('est')) else 0
-    else: tk['tb']=0
+    else:
+        tk['tb']=0
+        AT=(AUTO.get(b.get('_iso') or '') or {})
+        ra,rb=AT.get(nm_(fa.get('mirror') or b['a'])),AT.get(nm_(fb.get('mirror') or b['b']))
+        if ra and rb:   # auto (stats-built) tables + per-field analyst overrides: edges on scored fields only (missing = not shown, never a guess)
+            da={r:x['v'] for r,x in ra['rows'].items() if x['v'] is not None}; db={r:x['v'] for r,x in rb['rows'].items() if x['v'] is not None}
+            tk['ed']=[edges(da,db),edges(db,da)]; tk.pop('tb'); tk['ae']=[0 if ra.get('reviewed') else 1,0 if rb.get('reviewed') else 1]
+            tk['vr']=[[t['counts']['auto-stats'],t['counts']['analyst'],t['counts']['missing'],int(bool(t.get('reviewed')))] for t in (ra,rb)]   # field counts per fighter
+            tk['mr']=[[r for r,x in t['rows'].items() if x['v'] is None and not t.get('reviewed')] for t in (ra,rb)]   # fields still to fill
+            sc=lambda t,x:'' if t.get('reviewed') else ('a' if x['src']=='auto-stats' else 'm' if x['src']=='missing' else 'r')
+            tk['tr']=[[LAB.get(r,r.title()),ra['rows'][r]['v'],rb['rows'][r]['v'],sc(ra,ra['rows'][r]),sc(rb,rb['rows'][r])] for r in ra['rows']]   # full table: None = dash; chips only before review
+            if tk['v'] is None and 'vi' not in tk: tk['vi']=['odds','needs betting odds first (the market is one v0.4.4 input)']
+        elif tk['v'] is None and 'vi' not in tk and 'debut' in tk['th']: tk['vi']=['thin','UFC debut: no UFC stats to build a table from']
     na,nb=N.get(ka) or {},N.get(kb) or {}
     tk['inj']=[na.get('inj') or [],nb.get('inj') or []]; tk['hab']=[na.get('hab') or [],nb.get('hab') or []]
     tk['na']=[na.get('asof'),nb.get('asof')]
     if not any(tk['inj'][0]+tk['inj'][1]): tk.pop('inj')
     if not any(tk['hab'][0]+tk['hab'][1]): tk.pop('hab'); tk.pop('na')
+    nf=[]
+    for x in NF:   # 'Unverified news flags': kept apart from the analyst's confirmed injury notes (tk['inj']); [side 0/1, headline, sentence, source, date, url, rumour 0/1]
+        if x.get('card')!=b.get('_iso'): continue
+        sd=0 if x['key'] in (b.get('sa'),) or (not b.get('sa') and x['name']==b['a']) else 1 if x['key'] in (b.get('sb'),) or (not b.get('sb') and x['name']==b['b']) else None
+        if sd is not None and x.get('url','').startswith('http') and x.get('date'): nf.append([sd,x['h'],x.get('s',''),x['src'],x['date'],x['url'],1 if x.get('rumour') else 0])
+    if nf: tk['nf']=sorted(nf,key=lambda y:y[4],reverse=True)[:6]
     if mine: tk['me']=[mine['side'],mine.get('conf')]
     return tk

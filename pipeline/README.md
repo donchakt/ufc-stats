@@ -72,3 +72,33 @@ Both are tags only: the pick of record (flagr50, flagb5h on debutant bouts) neve
   The real inputs live in `app/v044_analyst.json`, written on the analyst's box by `backtest/tools/publish_v044_app.py` (latest table per profile + real card results) and committed; the Action only reads it. It re-runs automatically whenever `v044.py score` / `v05fit.py score` run (card build and lock) and by a box routine, and it commits only when the content changed. Missing or stale file -> everything falls back to est.
 - Record (Sunday and every run after results): `record.flag` (flagged favourite W-L vs wins the odds expected) and `record.v44` (v0.4.4 side W-L vs odds-expected, model-pick W-L and favourite W-L on the same fights) in `picks.json`; shown in the Model track record panel. `record.flag` counts every locked, graded flagged pick since Dec 5 (the flag already existed); `record.v44` counts from UFC 335 (Dec 12), the first card with the tag.
 - `app/model/v044_flag.py selftest` checks the vendored `ratings_edge` is byte-identical to the analyst's `v044.py` (when that is on the machine).
+
+## Auto v0.4.4 tables + analyst overrides + unverified news flags (Dec 8, 2026, UFA-62)
+All display/tracking only: the pick of record (flagr50) and every model weight are unchanged, and nothing below feeds a model.
+**Auto (stats-built) v0.4.4** - `app/model/v044_auto.py` (run inside `picks.py` every run). Precedence per bout: analyst card result > hand-scored analyst
+tables > prebuild (est.) tables (all from `v044_analyst.json`, published by the Wednesday routine) > **auto**. Auto = the model-lead backfill method
+(backtest/studies/model-lead l1+l3, 2,683 past fights): both fighters' features from UFC fights strictly before the card date (vendored
+`backtest/tools` data_ratings + prefight_profile) -> 19-row 1-10 table through the frozen ridge mapping `app/model/v044_auto_map.json`
+(exported from mapping.pkl; fold-pair model fitted without either fighter's analyst table) -> vendored v0.4.4 maths. Labelled **auto** in the
+toolkit and "(auto)" on the 0.4.4≠ tag. A UFC debutant -> "insufficient data", no number. No betting market yet -> tables built, number shows
+"needs odds" (the market is a v0.4.4 input). Guards: `selftest()` must reproduce 4 validated past bouts exactly or no auto number is shown that run;
+every feature asserts its newest fight is before the card. Validation (backtest/studies/auto-tables/): same side as the REAL v0.4.4 on 76.5% of
+51 live bouts (77.8% incl. debut bouts, 63), confidence corr .51; truncating the data at each card date gives identical output on all 5 cards.
+**Per-field tables.** Each of the 19 rows carries {v, src, why}: `auto-stats` (12 rows), `missing` (fight IQ, composure, footwork, jab, clinch =
+footage-only; get-ups, body work = held-out corr < .5; or every row of a debutant), `analyst-footage` / `analyst-reports` / `analyst-stats`.
+Before review a missing row's stats estimate is still used in the number (that is the validated method); after review an empty row is unrated
+(shown as a dash). Written every run to `app/v044_auto_tables.json` (audit + fill-in list).
+**Overrides** - `app/v044_overrides.json` (committed), per FIELD, merged on top of the auto table:
+`{"version":1,"fighters":{"diegolopes":{"name":"Diego Lopes","reviewed":false,"reviewed_at":null,"rows":{"fight iq":{"v":7,"src":"analyst-footage","why":"...","at":"2026-12-09"}}}}}`
+Helper: `python3 pipeline/app/v044_override.py show "Name" [--card YYYY-MM-DD]` | `set "Name" "fight iq" 7 --src analyst-footage --why "..." [--mark-reviewed]` |
+`set "Name" jab none --src analyst-footage --why "..."` (dash) | `rm "Name" "fight iq"` | `review "Name" [--undo]` | `missing --card YYYY-MM-DD`. Bad fields
+(unknown row, value not 1-10/none, no source or reason) are dropped and logged, never guessed. Reviewed fighter -> shown as a normal analyst table
+(no auto/missing chips); both fighters reviewed -> normal "v0.4.4" label. Toolkit shows "n auto · n analyst-reviewed · n missing" until review.
+**Unverified news flags** - `app/injury_scan.py` (full runs, after fetch_news.py): reads the RSS feeds fetch_news.py fetched OK this run (UFC.com, MMA
+Fighting, MMA Mania, Sherdog, Bloody Elbow) + ESPN MMA RSS; robots.txt allows all; MMA Junkie's feed answers 402 so it is not used; article pages are
+never fetched. Flags need full name (or unique surname + opponent/card) in the same sentence as an injury keyword, nearest-named-fighter attribution,
+replacement-direction rules, negation/old-injury drops, article after the fighter's last fight; 'rumour' label for hedged wording. Items accumulate in
+`app/news_scan_archive.json`; output `app/news_flags.json`; report `cache/injury_scan_report.json`. Self-test `injury_scan.py --self-test`
+(`app/tests/injury_scan_cases.json`, 38 cases: precision 1.0, recall .955) runs first; any false flag -> last good flags kept. Shown as a separate
+"Unverified news flags" section (source, date, link), never merged into the analyst's confirmed injury notes.
+Backup/revert: `pipeline/app/backups/2026-12-08-auto-tables/REVERT.sh`.

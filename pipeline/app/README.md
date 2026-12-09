@@ -76,3 +76,6 @@ See pipeline/README.md ("Two flags on upcoming bouts"). Files: `model/v044_flag.
 - Built by `toolkit.py`, called from `picks.py` on every run (stored as `bout['tk']`, packed as bout row index 15 by `compact.py`, drawn by `tkPanel()` in `web/app.html`). Nothing to do by hand: the analyst publisher (`v044-app-publish` routine / prebuild) refreshes tables + notes + history; the Action does the rest.
 - **Your picks**: `backtest/tools/log_my_pick.py --card 335 --fighter Lopes [--conf 70]` writes `my_picks.json` (committed + pushed before the card = proof) and `backtest/live/gut-picks.csv`. `picks.py` grades each pick from UFC.com results (`picks.json` → `mine`), tallies it beside picks model / v0.4.4 / stats / favourite on the same fights (`record.mine`), and the track-record panel shows "Your picks" only once one exists. Picks logged after a card starts are tracking-only and never counted.
 - Backup + revert: `backups/2026-12-08-toolkit/REVERT.sh`.
+
+## Dec 8, 2026: auto v0.4.4 tables, analyst overrides, unverified news flags
+See pipeline/README.md (section 'Auto v0.4.4 tables + analyst overrides + unverified news flags'). Files: model/v044_auto.py, model/v044_auto_map.json, v044_override.py, v044_overrides.json, v044_auto_tables.json, injury_scan.py, news_flags.json, news_scan_archive.json, tests/injury_scan_cases.json.

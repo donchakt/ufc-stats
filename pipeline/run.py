@@ -24,7 +24,7 @@ def step(name,script,*args,fatal=True,ok_codes=(0,)):
         REPORT['problems'].append(msg)
         if fatal: abort(msg)
     return r
-BACKUP=['app-data.json','news.json','cache/odds.json','picks.json','card_state.json']
+BACKUP=['app-data.json','news.json','cache/odds.json','picks.json','card_state.json','news_flags.json','news_scan_archive.json','v044_auto_tables.json']
 def backup():
     os.makedirs(A+'/cache/.prev',exist_ok=True)
     for f in BACKUP:
@@ -74,6 +74,7 @@ if MODE=='full':
     step('UFC.com pages','fetch_sources.py')          # exit 2 = events/rankings failed or layout changed -> abort
     step('DWCS results','fetch_dwcs.py',fatal=False)  # Wikipedia season pages; display-only fight history
     step('News feeds','fetch_news.py',fatal=False)
+    step('Injury news scan','injury_scan.py',fatal=False)   # unverified injury/withdrawal flags (display only); self-test + last-good fallback inside
     step('Odds','refresh_odds.py',fatal=False)          # odds failure: keep last odds, still publish the rest, flag it
     if REPORT['steps']['Odds']['exit']: REPORT['problems'].append('odds not refreshed this run (kept the last good odds)')
 elif MODE=='odds':

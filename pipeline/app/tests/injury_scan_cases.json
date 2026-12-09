@@ -1,0 +1,384 @@
+{
+ "date": "2026-12-08",
+ "note": "Known true/false cases for injury_scan.py. 'expect' = fighters that SHOULD be flagged; every other listed fighter must NOT be. Real headlines from the feeds (Nov-Dec 2026) marked real:true; the rest are typical phrasings written to probe each rule.",
+ "cases": [
+  {
+   "real": true,
+   "title": "Damian Pinas draws DWCS alum after Baisangur Susurkaev’s withdrawal from UFC 335",
+   "fighters": [
+    "Damian Pinas",
+    "Baisangur Susurkaev"
+   ],
+   "expect": [
+    "Baisangur Susurkaev"
+   ]
+  },
+  {
+   "real": true,
+   "title": "Yousri Belgaroui demands X-ray proof after undefeated prospect pulls out of UFC 335",
+   "fighters": [
+    "Yousri Belgaroui"
+   ],
+   "expect": []
+  },
+  {
+   "real": true,
+   "title": "UFC 335 auction allows fans to bid or pay $800k to wrap BMF belt around Oliveira vs Lopes winner",
+   "desc": "The UFC is offering fans a special opportunity for their final event of the year. Despite some concerns regarding an injury to Charles Oliveira, it ...",
+   "fighters": [
+    "Charles Oliveira",
+    "Diego Lopes"
+   ],
+   "expect": [
+    "Charles Oliveira"
+   ],
+   "rumour": true
+  },
+  {
+   "real": true,
+   "title": "Sho Sekihara dies from injuries sustained in bout at Rizin 55",
+   "desc": "Japanese flyweight Sho Sekihara died Nov. 29 from injuries sustained in his bout against Takumi Hamada at Rizin 55 on Nov. 8, the promotion announced Tuesday.",
+   "fighters": [
+    "Takumi Hamada"
+   ],
+   "others": [
+    "Sho Sekihara"
+   ],
+   "expect": []
+  },
+  {
+   "real": true,
+   "title": "UFC featherweight McMillen 'OK' after nightclub scare, says coach",
+   "desc": "Rising UFC featherweight Tommy McMillen is \"completely OK,\" his coach says, after the fighter was hospitalized Sunday after being found unresponsive in an Arizona nightclub.",
+   "fighters": [
+    "Tommy McMillen"
+   ],
+   "expect": [
+    "Tommy McMillen"
+   ],
+   "rumour": false
+  },
+  {
+   "real": true,
+   "title": "Why does Charles Oliveira dye his hair blonde? A joke-turned-tradition that now prepares him for war",
+   "fighters": [
+    "Charles Oliveira"
+   ],
+   "expect": []
+  },
+  {
+   "real": true,
+   "title": "Diego Lopes says he'll share BMF belt with Alessandro Costa if he wins",
+   "fighters": [
+    "Diego Lopes",
+    "Alessandro Costa"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Jon Jones withdraws from UFC 309 with torn pectoral",
+   "fighters": [
+    "Jon Jones",
+    "Stipe Miocic"
+   ],
+   "expect": [
+    "Jon Jones"
+   ],
+   "rumour": false
+  },
+  {
+   "title": "Stipe Miocic to face Tom Aspinall after Jon Jones pulls out with injury",
+   "fighters": [
+    "Stipe Miocic",
+    "Tom Aspinall",
+    "Jon Jones"
+   ],
+   "expect": [
+    "Jon Jones"
+   ]
+  },
+  {
+   "title": "Kamaru Usman replaces injured Joaquin Buckley at UFC Fight Night",
+   "fighters": [
+    "Kamaru Usman",
+    "Joaquin Buckley"
+   ],
+   "expect": [
+    "Joaquin Buckley"
+   ]
+  },
+  {
+   "title": "Paddy Pimblett steps in for Justin Gaethje on short notice",
+   "fighters": [
+    "Paddy Pimblett",
+    "Justin Gaethje"
+   ],
+   "expect": [
+    "Justin Gaethje"
+   ]
+  },
+  {
+   "title": "Arman Tsarukyan replaced by Renato Moicano after back injury",
+   "fighters": [
+    "Arman Tsarukyan",
+    "Renato Moicano"
+   ],
+   "expect": [
+    "Arman Tsarukyan"
+   ]
+  },
+  {
+   "title": "Dricus du Plessis reportedly dealing with foot injury ahead of title defense",
+   "fighters": [
+    "Dricus du Plessis",
+    "Khamzat Chimaev"
+   ],
+   "expect": [
+    "Dricus du Plessis"
+   ],
+   "rumour": true
+  },
+  {
+   "title": "Sources: Ilia Topuria could miss summer return after hand surgery",
+   "fighters": [
+    "Ilia Topuria"
+   ],
+   "expect": [
+    "Ilia Topuria"
+   ],
+   "rumour": true
+  },
+  {
+   "title": "Alex Pereira denies injury rumours, says he is fully healthy for UFC 313",
+   "fighters": [
+    "Alex Pereira",
+    "Magomed Ankalaev"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Sean O'Malley returns from hip surgery to headline Noche UFC",
+   "fighters": [
+    "Sean O'Malley"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Max Holloway cleared to fight after medical suspension ends",
+   "fighters": [
+    "Max Holloway"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Merab Dvalishvili: 'I am not injured, the fight is on'",
+   "fighters": [
+    "Merab Dvalishvili"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Islam Makhachev breaks down how he broke Dustin Poirier's will",
+   "fighters": [
+    "Islam Makhachev",
+    "Dustin Poirier"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Ciryl Gane hospitalized after weight cut, bout with Volkov scrapped",
+   "fighters": [
+    "Ciryl Gane",
+    "Alexander Volkov"
+   ],
+   "expect": [
+    "Ciryl Gane"
+   ]
+  },
+  {
+   "title": "Gane says Volkov fight is off after Russian heavyweight suffers broken hand",
+   "fighters": [
+    "Ciryl Gane",
+    "Alexander Volkov"
+   ],
+   "opp": {
+    "Alexander Volkov": "Ciryl Gane",
+    "Ciryl Gane": "Alexander Volkov"
+   },
+   "expect": [
+    "Alexander Volkov"
+   ]
+  },
+  {
+   "title": "Belal Muhammad out of UFC 315 with staph infection",
+   "fighters": [
+    "Belal Muhammad",
+    "Jack Della Maddalena"
+   ],
+   "expect": [
+    "Belal Muhammad"
+   ]
+  },
+  {
+   "title": "Jack Della Maddalena now faces new opponent after Belal Muhammad's injury",
+   "fighters": [
+    "Jack Della Maddalena",
+    "Belal Muhammad"
+   ],
+   "expect": [
+    "Belal Muhammad"
+   ]
+  },
+  {
+   "title": "Muhammad injury: champion pulled from UFC 315 title fight",
+   "fighters": [
+    "Belal Muhammad"
+   ],
+   "opp": {
+    "Belal Muhammad": "Jack Della Maddalena"
+   },
+   "card_terms": [
+    "UFC 315"
+   ],
+   "expect": [
+    "Belal Muhammad"
+   ]
+  },
+  {
+   "title": "Silva suffers torn ACL, out of UFC 320",
+   "fighters": [
+    "Bruno Silva"
+   ],
+   "ambiguous_surnames": [
+    "silva"
+   ],
+   "card_terms": [
+    "UFC 320"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Torn: the story behind Valentina Shevchenko's training camp documentary",
+   "fighters": [
+    "Valentina Shevchenko"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Brandon Moreno breaks down Alexandre Pantoja's broken-arm win over Kai Asakura in 2024",
+   "fighters": [
+    "Brandon Moreno",
+    "Alexandre Pantoja"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Leon Edwards on Belal Muhammad: 'He is beatable, I'm ready'",
+   "desc": "Edwards was asked about last year's surgery but said the knee has fully recovered.",
+   "fighters": [
+    "Leon Edwards"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Tom Aspinall's eye injury: UFC heavyweight champion undergoes surgery",
+   "fighters": [
+    "Tom Aspinall"
+   ],
+   "expect": [
+    "Tom Aspinall"
+   ],
+   "rumour": false
+  },
+  {
+   "title": "Report: Khamzat Chimaev hospitalized with illness, UFC 319 bout in doubt",
+   "fighters": [
+    "Khamzat Chimaev",
+    "Dricus du Plessis"
+   ],
+   "expect": [
+    "Khamzat Chimaev"
+   ],
+   "rumour": true
+  },
+  {
+   "title": "Dricus du Plessis expects Chimaev withdrawal 'like always'",
+   "fighters": [
+    "Dricus du Plessis",
+    "Khamzat Chimaev"
+   ],
+   "expect": [
+    "Khamzat Chimaev"
+   ],
+   "rumour": true,
+   "opp": {
+    "Khamzat Chimaev": "Dricus du Plessis"
+   }
+  },
+  {
+   "title": "Charles Oliveira vs. Diego Lopes: Full fight preview and prediction",
+   "desc": "Oliveira has not lost since his injury-plagued 2014 run.",
+   "fighters": [
+    "Charles Oliveira",
+    "Diego Lopes"
+   ],
+   "expect": []
+  },
+  {
+   "title": "UFC 335 medical suspensions released",
+   "desc": "Fighters facing the longest medical suspensions after the event are listed below.",
+   "fighters": [
+    "Charles Oliveira",
+    "Diego Lopes"
+   ],
+   "expect": []
+  },
+  {
+   "title": "Kayla Harrison withdraws from UFC 316 title fight, Julianna Pena stays on card",
+   "fighters": [
+    "Kayla Harrison",
+    "Julianna Pena"
+   ],
+   "expect": [
+    "Kayla Harrison"
+   ]
+  },
+  {
+   "title": "Julianna Pena remains on card despite Kayla Harrison's injury withdrawal",
+   "fighters": [
+    "Julianna Pena",
+    "Kayla Harrison"
+   ],
+   "expect": [
+    "Kayla Harrison"
+   ]
+  },
+  {
+   "title": "Shavkat Rakhmonov to undergo knee surgery, out until 2027",
+   "fighters": [
+    "Shavkat Rakhmonov"
+   ],
+   "expect": [
+    "Shavkat Rakhmonov"
+   ],
+   "rumour": false
+  },
+  {
+   "title": "Coach: Mackenzie Dern trained through injury and feels great now",
+   "fighters": [
+    "Mackenzie Dern"
+   ],
+   "expect": [
+    "Mackenzie Dern"
+   ]
+  },
+  {
+   "title": "Petr Yan defeats Marcus McGhee, who suffered a broken nose in round one",
+   "fighters": [
+    "Petr Yan",
+    "Marcus McGhee"
+   ],
+   "expect": []
+  }
+ ]
+}

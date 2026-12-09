@@ -145,6 +145,10 @@ for k,v in P.items():   # card started without a lock -> lock the last pre-start
 # ---------------- 1b. v0.4.4 "disagrees" tag (display + tracking only; never touches side/conf/lock) ----------------
 import v044_flag as VF
 FLG=VF.Flag(HERE+'/v044_analyst.json'); n44=0
+import v044_auto as VA
+OVR=VA.load_overrides(); AUTO_T={}; AUTO_SKIP=[]; n44a=n44i=0
+try: AUTO_OK=VA.selftest()   # guard: if the mapping file or the vendored maths drift, show no auto numbers rather than wrong ones
+except Exception as ex: AUTO_OK=False; AUTO_SKIP.append('auto v0.4.4 self-check failed, no auto numbers this run: '+repr(ex)[:200])
 def ko_last(f):
     l=(f or {}).get('last6') or []
     return int(bool(l) and l[0][2]=='L' and str(l[0][3]).upper().startswith('KO'))
@@ -159,14 +163,44 @@ for e in D['events']:
             fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
             args=(e['iso'],b['a'],b['b'],b.get('sa'),b.get('sb'),v['mkt_a']/100,v.get('five'),ko_last(fa),ko_last(fb),fa.get('ufc'),fb.get('ufc'))
             args=args[:-2]+tuple(99 if x is None else x for x in args[-2:])
-            r=FLG.compute(*args)
-            if r is None and v.get('used')=='flagr50' and v.get('p50') is not None:   # data-ratings estimate: non-debut bouts only (the backtested population)
-                div=VM.div_of(b['wc']); ra=VM.proxy(fa.get('mirror') or '__debut__',d,div)['rows']; rb=VM.proxy(fb.get('mirror') or '__debut__',d,div)['rows']
-                r=FLG.compute(*args,rows_a=ra,rows_b=rb)
+            r=FLG.compute(*args)   # analyst output first: real card result > hand-scored tables > prebuild (est.) tables
+            v.pop('v44i',None)
+            if r is None and not AUTO_OK: v['v44i']='auto build failed its self-check this run'; n44i+=1
+            elif r is None:   # no analyst output -> auto (stats-built) v0.4.4 tables (model/v044_auto.py, Dec 8 2026; replaces the old data-ratings '(est.)' fallback)
+                try: ra_=VA.compute(e['iso'],fa.get('mirror'),fb.get('mirror'),v['mkt_a']/100,v.get('five'),OVR)
+                except Exception as ex: ra_=dict(insufficient='auto build failed this run',tables=None); AUTO_SKIP.append(f"{b['a']} vs {b['b']}: {ex!r}")
+                if ra_ and ra_.get('tables'):
+                    for rec in ra_['tables']: AUTO_T.setdefault(e['iso'],{})[VA.nm(rec['name'])]=dict(rec,app_name=b['a'] if rec is ra_['tables'][0] else b['b'])
+                if ra_ and ra_.get('insufficient'): v['v44i']=ra_['insufficient']; r=None; n44i+=1
+                elif ra_:
+                    rv=all(t['reviewed'] for t in ra_['tables'])   # both fighters analyst-reviewed -> a normal analyst table
+                    r=dict(side=ra_['side'],conf=ra_['conf'],src='tables' if rv else 'auto',asof=ra_['asof'],rev=[[t['counts']['auto-stats'],t['counts']['analyst'],t['counts']['missing'],int(t['reviewed'])] for t in ra_['tables']]); n44a+=1
         except Exception as ex:
             print('v044 tag failed',b['a'],b['b'],repr(ex)); r=None
-        if r: v['v44']=dict(side=r['side'],conf=r['conf'],src=r['src'],dis=bool(r['side']!=v['side']),asof=r.get('asof')); n44+=1
+        if r: v['v44']=dict(side=r['side'],conf=r['conf'],src=r['src'],dis=bool(r['side']!=v['side']),asof=r.get('asof'),**({'rev':r['rev']} if r.get('rev') else {})); n44+=1
         else: v.pop('v44',None)
+# auto tables for upcoming bouts that have no pick yet (no betting market): tables + fill-in list only. v0.4.4 itself needs the market (odds factor), so no number until odds exist.
+for e in D['events']:
+    ts=e.get('ts')
+    if not ts or NT>=ts: continue
+    for b in e['bouts']:
+        fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
+        ma,mb=fa.get('mirror'),fb.get('mirror')
+        if not ma or not mb: continue
+        got=AUTO_T.get(e['iso']) or {}
+        if VA.nm(ma) in got and VA.nm(mb) in got: continue
+        if FLG.table(b['a'],b.get('sa')) and FLG.table(b['b'],b.get('sb')): continue   # analyst tables exist -> they win
+        try:
+            for x,y,an in ((ma,mb,b['a']),(mb,ma,b['b'])): AUTO_T.setdefault(e['iso'],{})[VA.nm(x)]=dict(VA.table_record(x,e['iso'],y,OVR),app_name=an)
+        except Exception as ex: AUTO_SKIP.append(f"{b['a']} vs {b['b']} tables: {ex!r}")
+# auto tables file (audit + the analyst's fill-in list): only written when this run built them; a failed run keeps the last good file
+if AUTO_T or not AUTO_SKIP:
+    _at=dict(generated=NOW.isoformat(timespec='seconds'),note='auto (stats-built) v0.4.4 tables, per-field source tags; overrides: v044_overrides.json (v044_override.py)',
+             missing_rows=VA.missing_rows(),cards=AUTO_T)
+    _tmp=HERE+'/v044_auto_tables.json.tmp'; json.dump(_at,open(_tmp,'w'),indent=0,ensure_ascii=False); json.load(open(_tmp)); os.replace(_tmp,HERE+'/v044_auto_tables.json')
+if AUTO_SKIP: print('auto v0.4.4 skipped (no number shown):',AUTO_SKIP)
+os.makedirs(HERE+'/cache',exist_ok=True); json.dump(dict(skipped=AUTO_SKIP,numbered=n44a,insufficient=n44i,selftest=AUTO_OK),open(HERE+'/cache/auto_v044_report.json','w'),indent=1)
+print(f'auto v0.4.4: {n44a} bouts numbered, {n44i} insufficient data')
 # ---------------- 2. grade ----------------
 def find_result(v):
     for r in D.get('results',[]):
@@ -250,6 +284,8 @@ if MPL:
 ST.update(record=record,updated=NOW.isoformat(timespec='seconds')); json.dump(ST,open(PF,'w'),indent=1,ensure_ascii=False)
 # ---------------- 3c. Model toolkit inputs: past pattern records ----------------
 import toolkit as TKM
+TKM.AUTO=AUTO_T
+TKM.NF=(load(HERE+'/news_flags.json',{}) or {}).get('flags',[])   # unverified injury/news flags (injury_scan.py): display only, no model reads them
 TH=load(HERE+'/toolkit_history.json',{}); LIVEC={}
 for v in cnt:   # newer graded live fights (cards after the study's end date) are added to the 2024+ record; earlier live fights are already in it
     if v['ev_iso']<=TH.get('through','9999') or not v.get('v44') or v['mkt_a']==50: continue
@@ -301,8 +337,10 @@ for e in D['events']:
         v=P.get(e['iso']+'|'+k)
         if v and v.get('side'):
             b['pick']=dict(s=v['side'],c=v['conf'],pa=round(100*v['p_a'],1),lock=v.get('frozen_at'),how=v.get('frozen_how'),at=v['computed_at'],g=v['guards'],f=v.get('flag'),m=v.get('used'),v44=(dict(s=v['v44']['side'],c=v['v44']['conf'],r=v['v44']['src']) if (v.get('v44') or {}).get('dis') else None))
+        b['_iso']=e['iso']
         try: b['tk']=TKM.build(b,v,F,FLG,TH,LIVEC,mine=next(({'side':('a' if same(m['pick'],b['a']) else 'b'),'conf':m.get('conf')} for m in MPL if pair_key(m)==e['iso']+'|'+pair(b)),None))
         except Exception as ex: print('toolkit failed',b['a'],b['b'],repr(ex))
+        b.pop('_iso',None)
 live={e['url'] for e in D['events']}
 for u in [u for u in CSd['events'] if u not in live]: CSd['events'].pop(u)
 CSd['moves']={k:v for k,v in CSd['moves'].items() if k[:10]>=(NOW.date()-dt.timedelta(days=3)).isoformat()}

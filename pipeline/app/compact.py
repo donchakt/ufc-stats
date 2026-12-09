@@ -50,7 +50,7 @@ def compact(page=True):
             p_=b.get('pick')
             if not p_: return 0
             lk=int(_dt.datetime.fromisoformat(p_['lock']).timestamp()) if p_.get('lock') else 0
-            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1),([0 if p_['v44']['s']=='a' else 1,p_['v44']['c'],{'est':0,'tables':1,'card':2}.get(p_['v44']['r'],0)] if p_.get('v44') else 0)]   # [4] flagged favourite 0/1, -1 none; [5] v0.4.4 disagrees. Bout row index 15 = Model toolkit (toolkit.py) or 0
+            return [0 if p_['s']=='a' else 1,p_['c'],lk,','.join(p_.get('g') or []),{'a':0,'b':1}.get(p_.get('f'),-1),([0 if p_['v44']['s']=='a' else 1,p_['v44']['c'],{'est':0,'tables':1,'card':2,'auto':3}.get(p_['v44']['r'],0)] if p_.get('v44') else 0)]   # [4] flagged favourite 0/1, -1 none; [5] v0.4.4 disagrees. Bout row index 15 = Model toolkit (toolkit.py) or 0
         def hitpack(b):
             """[a, b, pool_of, p_solid, p_hittable, p95] for the fight-detail hittability card. 0 if missing."""
             h=b.get('hit')

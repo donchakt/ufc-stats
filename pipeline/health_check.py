@@ -26,6 +26,12 @@ if orp:
     if orp.get('index_events') and not orp.get('bouts'): S['Scrapers & sources'].append('BestFightOdds: pages downloaded but 0 odds parsed - odds table layout probably changed')
 for k,v in nr.items():
     if not k.startswith('_') and not re.match(r'ok [1-9]',str(v)): S['Scrapers & sources'].append(f'News feed {k}: {v}')
+isr=J(C+'injury_scan_report.json',{}); avr=J(C+'auto_v044_report.json',{})
+if isr.get('kept_last_good'): S['Scrapers & sources'].append('Injury news scan kept the last good flags: '+str(isr.get('why',''))[:300])
+for k,v in (isr.get('feeds') or {}).items():
+    if not str(v).startswith('ok') and k=='ESPN MMA': info.append(f'Injury scan feed {k}: {v}')
+if avr and not avr.get('selftest',True): S['Pipeline / publishing'].append('Auto v0.4.4 self-check failed - no auto numbers shown: '+'; '.join(avr.get('skipped',[]))[:300])
+elif avr.get('skipped'): info.append('Auto v0.4.4 skipped: '+'; '.join(avr['skipped'])[:300])
 for k,v in mr.items():
     if not k.startswith('_') and 'kept current copy' in str(v): S['Scrapers & sources'].append(f'UFCStats data {k}: {v}')
 ne=mr.get('_newest_event')
