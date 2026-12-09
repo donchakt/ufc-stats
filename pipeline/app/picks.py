@@ -180,7 +180,7 @@ for e in D['events']:
         if r: v['v44']=dict(side=r['side'],conf=r['conf'],src=r['src'],dis=bool(r['side']!=v['side']),asof=r.get('asof'),**({'rev':r['rev']} if r.get('rev') else {})); n44+=1
         else: v.pop('v44',None)
 # auto tables for upcoming bouts that have no pick yet (no betting market): tables + fill-in list only. v0.4.4 itself needs the market (odds factor), so no number until odds exist.
-for e in D['events']:
+for e in (D['events'] if AUTO_OK else []):   # self-check failed -> no auto tables either
     ts=e.get('ts')
     if not ts or NT>=ts: continue
     for b in e['bouts']:
