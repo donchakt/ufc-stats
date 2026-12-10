@@ -1,5 +1,5 @@
 {
-"asof": "Dec 9, 2026 7:50 PM CST",
+"asof": "Dec 9, 2026 9:08 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -262,16 +262,16 @@
 "mu": 46068,
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
-"n": 6,
-"p1": 0.3461,
+"n": 7,
+"p1": 0.3444,
 "rl": 2.5,
 "f1": {
 "name": "Nilson Rojas",
 "slug": "nilson-rojas-22673",
-"med": 174,
+"med": 175,
 "best": 194,
 "book": "Polymarket",
-"nb": 6,
+"nb": 7,
 "open": 149
 },
 "f2": {
@@ -280,7 +280,7 @@
 "med": -220,
 "best": -203,
 "book": "Polymarket",
-"nb": 6,
+"nb": 7,
 "open": -175
 }
 },
@@ -367,7 +367,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.4156,
+"p1": 0.4123,
 "rl": 2.5,
 "f1": {
 "name": "John Yannis",
