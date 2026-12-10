@@ -405,6 +405,48 @@
      "sa": "joe-pyfer",
      "sb": "bo-nickal",
      "first": null
+    },
+    "carlos vera|cody garbrandt": {
+     "a": "Cody Garbrandt",
+     "b": "Carlos Vera",
+     "sa": "cody-garbrandt",
+     "sb": "carlos-vera",
+     "first": "2026-12-09"
+    },
+    "jovan leka|thomas petersen": {
+     "a": "Jovan Leka",
+     "b": "Thomas Petersen",
+     "sa": "jovan-leka",
+     "sb": "thomas-petersen",
+     "first": "2026-12-09"
+    },
+    "manolo zecchini|taner trembley": {
+     "a": "Taner Trembley",
+     "b": "Manolo Zecchini",
+     "sa": "taner-trembley",
+     "sb": "manolo-zecchini",
+     "first": "2026-12-09"
+    },
+    "alex perez|mitch raposo": {
+     "a": "Mitch Raposo",
+     "b": "Alex Perez",
+     "sa": "mitch-raposo",
+     "sb": "alex-perez",
+     "first": "2026-12-09"
+    },
+    "ollie schmid|sean king": {
+     "a": "Sean King III",
+     "b": "Ollie Schmid",
+     "sa": "sean-king-iii",
+     "sb": "ollie-schmid",
+     "first": "2026-12-09"
+    },
+    "cezary oleksiejczuk|ryan loder": {
+     "a": "Cezary Oleksiejczuk",
+     "b": "Ryan Loder",
+     "sa": "cezary-oleksiejczuk",
+     "sb": "ryan-loder",
+     "first": "2026-12-09"
     }
    },
    "gone": {}

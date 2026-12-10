@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-09T05:30:24-06:00",
+"generated": "2026-12-09T19:50:34-06:00",
 "note": "auto (stats-built) v0.4.4 tables, per-field source tags; overrides: v044_overrides.json (v044_override.py)",
 "missing_rows": [
 "get-ups",
@@ -533,6 +533,1048 @@
 "analyst": 0
 },
 "app_name": "Ezra Elliot"
+}
+},
+"2027-02-13": {
+"codygarbrandt": {
+"name": "Cody Garbrandt",
+"asof": "2027-02-13",
+"n_ufc": 18,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 3,
+"est": 3,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 2,
+"est": 2,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 5 used until filled"
+},
+"scrambles": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 3,
+"est": 3,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"jab": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"kicks": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 6 used until filled"
+},
+"composure": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Cody Garbrandt"
+},
+"carlosvera": {
+"name": "Carlos Vera",
+"asof": "2027-02-13",
+"n_ufc": 2,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 5 used until filled"
+},
+"scrambles": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"jab": {
+"v": null,
+"est": 4,
+"src": "missing",
+"why": "footage-only area; stats estimate 4 used until filled"
+},
+"kicks": {
+"v": 8,
+"est": 8,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 4,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 4 used until filled"
+},
+"composure": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Carlos Vera"
+},
+"jovanleka": {
+"name": "Jovan Leka",
+"asof": "2027-02-13",
+"n_ufc": 1,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 6 used until filled"
+},
+"scrambles": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"jab": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"kicks": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 6 used until filled"
+},
+"composure": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Jovan Leka"
+},
+"thomaspetersen": {
+"name": "Thomas Petersen",
+"asof": "2027-02-13",
+"n_ufc": 8,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 8,
+"est": 8,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 6 used until filled"
+},
+"scrambles": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"jab": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"kicks": {
+"v": 3,
+"est": 3,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 5 used until filled"
+},
+"composure": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Thomas Petersen"
+},
+"seankingiii": {
+"name": "Sean King III",
+"asof": "2027-02-13",
+"n_ufc": 1,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 6 used until filled"
+},
+"scrambles": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"jab": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"kicks": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 5 used until filled"
+},
+"composure": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Sean King III"
+},
+"ollieschmid": {
+"name": "Ollie Schmid",
+"asof": "2027-02-13",
+"n_ufc": 2,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 5 used until filled"
+},
+"scrambles": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"jab": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"kicks": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 6 used until filled"
+},
+"composure": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Ollie Schmid"
+},
+"cezaryoleksiejczuk": {
+"name": "Cezary Oleksiejczuk",
+"asof": "2027-02-13",
+"n_ufc": 1,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 7,
+"est": 7,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 8,
+"est": 8,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 5 used until filled"
+},
+"scrambles": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"jab": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"kicks": {
+"v": 3,
+"est": 3,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 4,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 4 used until filled"
+},
+"composure": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Cezary Oleksiejczuk"
+},
+"ryanloder": {
+"name": "Ryan Loder",
+"asof": "2027-02-13",
+"n_ufc": 3,
+"thin": null,
+"reviewed": false,
+"reviewed_at": null,
+"rows": {
+"striking offence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"striking defence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.69)"
+},
+"wrestling offence": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.80)"
+},
+"td defence": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs offence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"subs defence": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.60)"
+},
+"top control": {
+"v": 6,
+"est": 6,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"get-ups": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.44); stats estimate 5 used until filled"
+},
+"scrambles": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.66)"
+},
+"cardio": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.62)"
+},
+"durability": {
+"v": 4,
+"est": 4,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.78)"
+},
+"range": {
+"v": 5,
+"est": 5,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.54)"
+},
+"clinch": {
+"v": null,
+"est": 6,
+"src": "missing",
+"why": "footage-only area; stats estimate 6 used until filled"
+},
+"fight iq": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"footwork": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"jab": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+},
+"kicks": {
+"v": 3,
+"est": 3,
+"src": "auto-stats",
+"why": "from UFC stats before 2027-02-13 (held-out corr 0.75)"
+},
+"body work": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "stats predict it poorly (held-out corr 0.48); stats estimate 5 used until filled"
+},
+"composure": {
+"v": null,
+"est": 5,
+"src": "missing",
+"why": "footage-only area; stats estimate 5 used until filled"
+}
+},
+"counts": {
+"auto-stats": 12,
+"missing": 7,
+"analyst": 0
+},
+"app_name": "Ryan Loder"
 }
 }
 }
