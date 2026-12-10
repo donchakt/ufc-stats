@@ -13,21 +13,25 @@
 :root{--bg:#07070a;--bg2:#0d0d12;--p1:#131319;--p2:#1a1a22;--p3:#24242e;--ln:#ffffff14;--ln2:#ffffff22;--tx:#f5f5f7;--mu:#a7a7b4;--mu2:#7a7a88;
 --red:#e21d2b;--red2:#ff4d58;--blue:#2f7bff;--blue2:#6aa2ff;--gold:#f2b23a;--gold2:#ffd27a;--win:#2fd27f;--loss:#ff5a62;
 --disp:"Oswald","Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
---tabs-gap:10px;--tabs-h:64px;--page-end:calc(var(--tabs-gap) + var(--tabs-h) + 6px + env(safe-area-inset-bottom, 0px))}
+--tabs-gap:10px;--tabs-h:64px;--page-end:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background-color:#07070a;background:var(--bg);min-height:100%;min-height:100dvh;overflow-x:hidden}
+html{background-color:#07070a;background:var(--bg);height:100%;height:100dvh;overflow:hidden}
 html,body{margin:0;background-color:#07070a;color:var(--tx);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
-body{background-color:#07070a;background:radial-gradient(1200px 600px at 50% -200px,#3a0a10 0,transparent 60%),var(--bg);min-height:100vh;min-height:100dvh;min-height:-webkit-fill-available}
+/* App shell (2026-12-10 nav fix): the page itself never scrolls. html/body are a locked one-screen frame,
+   a flex column of header + scrolling main + tab bar. The tab bar is a normal flow child, so it always sits at the
+   bottom of the screen; it no longer relies on position:fixed, which iOS Safari can anchor to the wrong viewport and
+   leave stranded mid-screen while scrolling (seen on fighter profiles). */
+body{background-color:#07070a;background:radial-gradient(1200px 600px at 50% -200px,#3a0a10 0,transparent 60%),var(--bg);height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:var(--blue2)}
 .disp{font-family:var(--disp);text-transform:uppercase;letter-spacing:.02em}
 /* top bar */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(180deg,#07070af5,#07070ad0);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.top{position:relative;flex:none;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(180deg,#07070af5,#07070ad0);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
 .back{width:36px;height:36px;border-radius:12px;background:var(--p2);display:grid;place-items:center;border:1px solid var(--ln)}
 .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand b{color:var(--red2)}.brand .mk{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:6px}
 .asof{font-size:10.5px;color:var(--mu2);text-align:right;line-height:1.25}
-main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:relative;overflow-x:clip;overflow-y:clip}
+main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:relative;width:100%;flex:1 1 auto;min-height:0;overflow-x:clip;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 /* Views stay in the DOM. Hidden panes stay painted (visibility, not display:none) so iOS swipe-back
    can snapshot the outgoing view and the previous view can appear instantly without a black frame. */
 .vpane{padding:12px 14px var(--page-end);background-color:#07070a;box-sizing:border-box}
@@ -38,7 +42,7 @@ main{max-width:920px;margin:0 auto;padding:0;background-color:#07070a;position:r
 @keyframes vslide{from{transform:translateX(16px)}to{transform:none}}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* nav */
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabs-gap) + env(safe-area-inset-bottom, 0px));z-index:30;width:min(560px,calc(100% - 20px));display:flex;background:#16161ccc;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--ln2);border-radius:22px;padding:6px;box-shadow:0 10px 40px #000a}
+.tabs{position:relative;flex:none;left:auto;transform:none;margin:6px auto calc(var(--tabs-gap) + env(safe-area-inset-bottom, 0px));z-index:30;width:min(560px,calc(100% - 20px));display:flex;background:#16161ccc;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--ln2);border-radius:22px;padding:6px;box-shadow:0 10px 40px #000a}
 .tabs button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border-radius:16px;color:var(--mu2);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
 .tabs svg{width:23px;height:23px;transition:transform .25s}
 .tabs button.on{color:#fff;background:linear-gradient(180deg,#e21d2b33,#e21d2b14)}.tabs button.on svg{transform:translateY(-1px) scale(1.06);color:var(--red2)}
@@ -732,7 +736,9 @@ function parseRoute(hs){hs=hs||'';const out={tab:'events',stack:[]};const [path,
    if(k=='event')out.stack.push(['e',+id]);else if(k=='fight'){const [c,b]=id.split('-').map(Number);if(!out.stack.some(v=>v[0]=='e'&&v[1]==c))out.stack.push(['e',c]);out.stack.push(['m',c,b])}else if(k=='parlay'){if(!out.stack.some(v=>v[0]=='e'&&v[1]==+id))out.stack.push(['e',+id]);out.stack.push(['p',+id])}else if(k=='fighter')out.stack.push(['f',+id])}
   if(P.get('div'))out.div=+P.get('div');if(P.get('q'))out.q=P.get('q');if(P.get('a'))out.a=+P.get('a');if(P.get('b'))out.b=+P.get('b')}
  out.stack=out.stack.filter(okV);if(!TABK.includes(out.tab))out.tab='events';return out}
-const snap=()=>({tab,stack,openDiv,q,ca,cb,y:scrollY});
+/* The scrolling element is #main (app shell), not the window. */
+const SC=()=>$('#main');const scY=()=>SC().scrollTop;const scTo=(y,smooth)=>SC().scrollTo({top:y||0,behavior:smooth?'smooth':'auto'});
+const snap=()=>({tab,stack,openDiv,q,ca,cb,y:scY()});
 function saveY(){try{history.replaceState(snap(),'',location.hash||routeOf(tab,stack))}catch(e){}}
 function syncURL(){try{history.replaceState(snap(),'',routeOf(tab,stack))}catch(e){}}
 let backFromBtn=false,curPane=null,yT,fwdTimer=0,fwdRaf=0;
@@ -747,7 +753,7 @@ function push(v){go([...stack,v])}
 function applyState(s){tab=s.tab||'events';stack=s.stack||[];if(s.openDiv!=null)openDiv=s.openDiv;if(s.q!=null)q=s.q;if('ca' in s)ca=s.ca;if('cb' in s)cb=s.cb}
 addEventListener('popstate',e=>{cancelFwd();const s=e.state||(()=>{const r=parseRoute(location.hash);return {tab:r.tab,stack:r.stack}})();applyState(s);backFromBtn=false;render('back',s&&s.y!=null?s.y:null)});
 function tabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" data-t="${k}" class="${tab==k?'on':''}" aria-label="${l}"${tab==k?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
- $$('#tabs button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==tab){if(stack.length)history.go(-stack.length);else scrollTo({top:0,behavior:'smooth'})}else go([],t)})}
+ $$('#tabs button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==tab){if(stack.length)history.go(-stack.length);else scTo(0,true)}else go([],t)})}
 $('#back').onclick=()=>{cancelFwd();backFromBtn=true;history.back()};
 /* Keep visited views in the DOM and show the previous one immediately on popstate.
    Never wipe #main or fade opacity to 0 on back — that is the iOS swipe black flash. */
@@ -757,7 +763,7 @@ function chrome(){tabs();const top=stack[stack.length-1];$('#back').hidden=!stac
  if(top&&top[0]=='f')t=esc(F[top[1]].name);else if(top&&top[0]=='e')t=esc(D.cards[top[1]][0]);else if(top&&top[0]=='m')t='Tale of the tape';else if(top&&top[0]=='p')t='Parlay builder';
  $('#ttl').innerHTML=t}
 function viewHTML(){const top=stack[stack.length-1];if(top&&top[0]=='f')return profile(top[1]);if(top&&top[0]=='e')return event(top[1]);if(top&&top[0]=='m')return matchup(top[1],top[2]);if(top&&top[0]=='p')return parlay(top[1]);return {events,rankings,news,search,compare}[tab]()}
-function stashY(){if(curPane)curPane.dataset.y=String(scrollY)}
+function stashY(){if(curPane)curPane.dataset.y=String(scY())}
 function prunePanes(){const keep=new Set([viewKey(tab,[])]);for(let i=1;i<=stack.length;i++)keep.add(viewKey(tab,stack.slice(0,i)));
  const all=[...$('#main').querySelectorAll(':scope > .vpane')];
  all.filter(el=>!keep.has(el.dataset.k)).sort((a,b)=>(+b.dataset.ts||0)-(+a.dataset.ts||0)).slice(8).forEach(el=>{if(el!==curPane)el.remove()});
@@ -767,12 +773,12 @@ function activate(p,mode,y){const want=y!=null?y:(mode==='back')?(+p.dataset.y||
  p.classList.remove('off','fwd','drill');p.classList.add('on');
  if(mode==='fwd'&&stack.length)p.classList.add('fwd','drill');
  p.removeAttribute('aria-hidden');p.inert=false;if(!p.parentNode)$('#main').appendChild(p);curPane=p;
- scrollTo({top:want});prunePanes();
+ scTo(want);prunePanes();
  p.addEventListener('animationend',ev=>{if(ev.target===p.querySelector('.view'))p.classList.remove('fwd','drill')})}
 function makePane(k,html){const p=document.createElement('div');p.className='vpane off';p.dataset.k=k;p.setAttribute('aria-hidden','true');p.inert=true;p.innerHTML=html;$('#main').appendChild(p);wire(p);return p}
 function render(mode,y){mode=mode||'in';chrome();const k=viewKey(tab,stack);let p=paneOf(k);const back=mode==='back';
  if(back&&p){activate(p,'back',p.dataset.y!=null&&p.dataset.y!==''?+p.dataset.y:y);tick();return}
- if((mode==='in'||mode==='swap')&&p){p.innerHTML=viewHTML();activate(p,'in',mode==='swap'?0:(y!=null?y:scrollY));wire(p);tick();return}
+ if((mode==='in'||mode==='swap')&&p){p.innerHTML=viewHTML();activate(p,'in',mode==='swap'?0:(y!=null?y:scY()));wire(p);tick();return}
  if(p){activate(p,mode==='fwd'?'fwd':(back?'back':'boot'),(back||mode==='in')?y:0);tick();return}
  if(mode==='swap'&&curPane){curPane.remove();curPane=null}
  p=makePane(k,viewHTML());activate(p,mode==='fwd'?'fwd':(back?'back':'boot'),back?y:0);tick()}
@@ -782,21 +788,21 @@ function wire(root){root=root||curPane||$('#main');const Q=s=>root.querySelector
  Q('[data-m]').forEach(e=>e.onclick=()=>{const [c,b]=e.dataset.m.split('-').map(Number);if(D.cards[c]&&D.cards[c][6][b])push(['m',c,b])});
 
  Q('[data-pl]').forEach(e=>e.onclick=()=>push(['p',+e.dataset.pl]));
- Q('[data-pk]').forEach(e=>e.onclick=()=>{const [bi,s]=e.dataset.pk.split(',').map(Number),ci=stack[stack.length-1][1];const m=PSEL[ci]||(PSEL[ci]={});if(m[bi]===s)delete m[bi];else m[bi]=s;render('in',scrollY)});
+ Q('[data-pk]').forEach(e=>e.onclick=()=>{const [bi,s]=e.dataset.pk.split(',').map(Number),ci=stack[stack.length-1][1];const m=PSEL[ci]||(PSEL[ci]={});if(m[bi]===s)delete m[bi];else m[bi]=s;render('in',scY())});
  {const pi=Q1('#pbo');if(pi)pi.oninput=()=>{PBO[+pi.dataset.ci]=pi.value;const o=Q1('#pbv');if(o)o.innerHTML=pverdict(+o.dataset.p,parseFloat(pi.value.replace(',','.')))}}
- Q('[data-pclr]').forEach(e=>e.onclick=()=>{PSEL[+e.dataset.pclr]={};render('in',scrollY)});
+ Q('[data-pclr]').forEach(e=>e.onclick=()=>{PSEL[+e.dataset.pclr]={};render('in',scY())});
  const top=stack[stack.length-1];Q('[data-b]').forEach(e=>e.onclick=()=>push(['m',top[1],+e.dataset.b]));
  Q('[data-nb]').forEach(e=>e.onclick=()=>{if(e.disabled||!top||top[0]!='m')return;const nb=+e.dataset.nb;if(!D.cards[top[1]][6][nb])return;stack=[...stack.slice(0,-1),['m',top[1],nb]];history.replaceState(snap(),'',routeOf(tab,stack));render('swap')});
  Q('details.rdiv > summary').forEach(sm=>sm.addEventListener('click',ev=>{ev.preventDefault();const i=+sm.parentElement.dataset.d;openDiv=openDiv==i?-1:i;render('in');syncURL();const el=root.querySelector('details.rdiv[open]');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})}));
  const qi=Q1('#q');if(qi){qi.oninput=()=>{q=qi.value;syncURL();const a=sList();Q1('#sl').innerHTML=sHtml(a);Q1('#sc').textContent=a.length+' fighter'+(a.length==1?'':'s');Q('#sl [data-f]').forEach(e=>e.onclick=()=>push(['f',+e.dataset.f]))}}
- Q('[data-sd]').forEach(e=>e.onclick=()=>{sdiv=e.dataset.sd;render('in',scrollY)});
+ Q('[data-sd]').forEach(e=>e.onclick=()=>{sdiv=e.dataset.sd;render('in',scY())});
  Q('input[data-side]').forEach(inp=>{const s=inp.dataset.side,dd=Q1('#dd'+s);inp.onfocus=()=>inp.select();inp.oninput=()=>{if(s=='a'){qa=inp.value;ca=null}else{qb=inp.value;cb=null}
   dd.innerHTML=inp.value.trim()?matchList(inp.value).slice(0,30).map(i=>li(i,'data-p'+s)).join('')||'<div class="empty">No fighters match</div>':'';dd.hidden=!inp.value.trim();
   dd.querySelectorAll('[data-p'+s+']').forEach(e=>e.onclick=()=>{if(s=='a')ca=+e.getAttribute('data-pa');else cb=+e.getAttribute('data-pb');render('in');syncURL()})}})}
-addEventListener('scroll',()=>{stashY();clearTimeout(yT);yT=setTimeout(saveY,200)},{passive:true});
+SC().addEventListener('scroll',()=>{stashY();clearTimeout(yT);yT=setTimeout(saveY,200)},{passive:true});
 addEventListener('pagehide',()=>{stashY();saveY()});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){stashY();saveY()}});
-addEventListener('pageshow',e=>{if('scrollRestoration' in history)history.scrollRestoration='manual';if(e.persisted){chrome();scrollTo({top:curPane&&curPane.dataset.y!=null?+curPane.dataset.y:(history.state&&history.state.y)||0})}});
+addEventListener('pageshow',e=>{if('scrollRestoration' in history)history.scrollRestoration='manual';if(e.persisted){chrome();scTo(curPane&&curPane.dataset.y!=null?+curPane.dataset.y:(history.state&&history.state.y)||0)}});
 (()=>{const r=parseRoute(location.hash);tab=r.tab;if(r.div!=null)openDiv=r.div;if(r.q!=null)q=r.q;if(r.a!=null&&F[r.a])ca=r.a;if(r.b!=null&&F[r.b])cb=r.b;
  // seed one history entry per level so Back walks up the hierarchy even after a deep link / refresh
  stack=[];history.replaceState(snap(),'',routeOf(tab,[]));for(let i=0;i<r.stack.length;i++){stack=r.stack.slice(0,i+1);history.pushState(snap(),'',routeOf(tab,stack))}})();
