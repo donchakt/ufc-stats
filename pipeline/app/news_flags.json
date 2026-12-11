@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-09T19:50:12",
+"generated": "2026-12-10T22:50:18",
 "note": "UNVERIFIED automated headline matches - display only, never a model input",
 "flags": [
 {
@@ -13,6 +13,18 @@
 "url": "https://bloodyelbow.com/2026/12/02/ufc-335-auction-allows-fans-to-bid-or-pay-800k-to-wrap-bmf-belt-around-oliveira-vs-lopes-winner/",
 "kw": "injury",
 "rumour": true
+},
+{
+"key": "charles-oliveira",
+"name": "Charles Oliveira",
+"card": "2026-12-12",
+"h": "Charles Oliveira addresses claims of an injury coming into UFC 335: ‘People need the hype’",
+"s": "",
+"src": "Bloody Elbow",
+"date": "2026-12-10",
+"url": "https://bloodyelbow.com/2026/12/10/charles-oliveira-addresses-claims-of-an-injury-coming-into-ufc-335-people-need-the-hype/",
+"kw": "injury",
+"rumour": false
 }
 ]
 }
