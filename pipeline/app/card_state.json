@@ -86,6 +86,13 @@
      "sa": "angela-hill",
      "sb": "shanelle-dyer",
      "first": "2026-12-07"
+    },
+    "john yannis|malcolm wellmaker": {
+     "a": "Malcolm Wellmaker",
+     "b": "John Yannis",
+     "sa": "malcolm-wellmaker",
+     "sb": "john-yannis",
+     "first": "2026-12-11"
     }
    },
    "gone": {
@@ -96,14 +103,6 @@
      "sb": "baisangur-susurkaev",
      "first": null,
      "on": "2026-12-04"
-    },
-    "john yannis|malcolm wellmaker": {
-     "a": "Malcolm Wellmaker",
-     "b": "John Yannis",
-     "sa": "malcolm-wellmaker",
-     "sb": "john-yannis",
-     "first": "2026-12-06",
-     "on": "2026-12-11"
     }
    }
   },

@@ -1,5 +1,5 @@
 {
-"asof": "Dec 11, 2026 4:55 AM CST",
+"asof": "Dec 11, 2026 9:50 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -32,13 +32,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.3836,
+"p1": 0.3803,
 "rl": 4.5,
 "f1": {
 "name": "Alex Pereira",
 "slug": "alex-pereira-10463",
 "med": 150,
-"best": 156,
+"best": 163,
 "book": "Polymarket",
 "nb": 7,
 "open": 110
@@ -47,7 +47,7 @@
 "name": "Sergei Pavlovich",
 "slug": "sergei-pavlovich-8961",
 "med": -180,
-"best": -163,
+"best": -170,
 "book": "Polymarket",
 "nb": 7,
 "open": -140
@@ -164,9 +164,9 @@
 "f1": {
 "name": "Ethyn Ewing",
 "slug": "ethyn-ewing-10427",
-"med": -277,
-"best": -265,
-"book": "FanDuel",
+"med": -278,
+"best": -257,
+"book": "Polymarket",
 "nb": 7,
 "open": -300
 },
@@ -174,7 +174,7 @@
 "name": "Kyler Phillips",
 "slug": "kyler-phillips-7228",
 "med": 215,
-"best": 257,
+"best": 245,
 "book": "Polymarket",
 "nb": 7,
 "open": 247
@@ -211,7 +211,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.4088,
+"p1": 0.4093,
 "rl": 2.5,
 "f1": {
 "name": "Jacqueline Cavalcanti",
@@ -243,7 +243,7 @@
 "name": "Junior Tafa",
 "slug": "junior-tafa-14832",
 "med": 265,
-"best": 285,
+"best": 300,
 "book": "Polymarket",
 "nb": 6,
 "open": 265
@@ -252,7 +252,7 @@
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
 "med": -345,
-"best": -300,
+"best": -317,
 "book": "Polymarket",
 "nb": 6,
 "open": -325
@@ -295,7 +295,7 @@
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
 "med": 210,
-"best": 257,
+"best": 270,
 "book": "Polymarket",
 "nb": 7,
 "open": 224
@@ -304,7 +304,7 @@
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
 "med": -270,
-"best": -260,
+"best": -265,
 "book": "FanDuel",
 "nb": 7,
 "open": -270
@@ -373,7 +373,7 @@
 "name": "John Yannis",
 "slug": "john-yannis-12315",
 "med": 130,
-"best": 144,
+"best": 150,
 "book": "Polymarket",
 "nb": 7,
 "open": 208
@@ -382,8 +382,8 @@
 "name": "Malcolm Wellmaker",
 "slug": "malcolm-wellmaker-18273",
 "med": -162,
-"best": -150,
-"book": "Polymarket",
+"best": -155,
+"book": "Caesars",
 "nb": 7,
 "open": -250
 }
@@ -393,14 +393,14 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3253,
+"p1": 0.3208,
 "rl": 2.5,
 "f1": {
 "name": "Jared Gordon",
 "slug": "jared-gordon-2971",
 "med": 200,
-"best": 205,
-"book": "FanDuel",
+"best": 213,
+"book": "Polymarket",
 "nb": 7,
 "open": 157
 },
@@ -408,7 +408,7 @@
 "name": "King Green",
 "slug": "king-green-19196",
 "med": -240,
-"best": -213,
+"best": -223,
 "book": "Polymarket",
 "nb": 7,
 "open": -185
