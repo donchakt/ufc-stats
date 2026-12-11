@@ -1,5 +1,5 @@
 {
-"asof": "Dec 10, 2026 10:50 PM CST",
+"asof": "Dec 11, 2026 4:55 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -12,7 +12,7 @@
 "name": "Charles Oliveira",
 "slug": "charles-oliveira-1893",
 "med": -155,
-"best": -138,
+"best": -144,
 "book": "Polymarket",
 "nb": 7,
 "open": -190
@@ -21,8 +21,8 @@
 "name": "Diego Lopes",
 "slug": "diego-lopes-12328",
 "med": 123,
-"best": 135,
-"book": "Caesars",
+"best": 138,
+"book": "Polymarket",
 "nb": 7,
 "open": 145
 }
@@ -159,21 +159,21 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.7022,
+"p1": 0.6985,
 "rl": 2.5,
 "f1": {
 "name": "Ethyn Ewing",
 "slug": "ethyn-ewing-10427",
-"med": -278,
-"best": -270,
-"book": "Polymarket",
+"med": -277,
+"best": -265,
+"book": "FanDuel",
 "nb": 7,
 "open": -300
 },
 "f2": {
 "name": "Kyler Phillips",
 "slug": "kyler-phillips-7228",
-"med": 220,
+"med": 215,
 "best": 257,
 "book": "Polymarket",
 "nb": 7,
@@ -341,12 +341,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.2644,
+"p1": 0.2678,
 "rl": 2.5,
 "f1": {
 "name": "Chris Gutierrez",
 "slug": "chris-gutierrez-4725",
-"med": 260,
+"med": 255,
 "best": 317,
 "book": "Polymarket",
 "nb": 7,
@@ -356,8 +356,8 @@
 "name": "Cody Haddon",
 "slug": "cody-haddon-18212",
 "med": -335,
-"best": -333,
-"book": "BetWay",
+"best": -325,
+"book": "FanDuel",
 "nb": 7,
 "open": -325
 }

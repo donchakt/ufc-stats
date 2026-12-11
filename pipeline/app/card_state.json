@@ -73,13 +73,6 @@
      "sb": "christopher-ewert",
      "first": "2026-12-04"
     },
-    "john yannis|malcolm wellmaker": {
-     "a": "Malcolm Wellmaker",
-     "b": "John Yannis",
-     "sa": "malcolm-wellmaker",
-     "sb": "john-yannis",
-     "first": "2026-12-06"
-    },
     "jared gordon|king green": {
      "a": "King Green",
      "b": "Jared Gordon",
@@ -103,6 +96,14 @@
      "sb": "baisangur-susurkaev",
      "first": null,
      "on": "2026-12-04"
+    },
+    "john yannis|malcolm wellmaker": {
+     "a": "Malcolm Wellmaker",
+     "b": "John Yannis",
+     "sa": "malcolm-wellmaker",
+     "sb": "john-yannis",
+     "first": "2026-12-06",
+     "on": "2026-12-11"
     }
    }
   },
