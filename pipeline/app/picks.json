@@ -621,7 +621,7 @@
    "mkt_a": 42.7,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-11T22:36:28-06:00",
+   "computed_at": "2026-12-11T23:54:50-06:00",
    "result": null,
    "est_a": 45.2,
    "flag": null,
@@ -666,7 +666,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-11T22:36:28-06:00",
+   "computed_at": "2026-12-11T23:54:50-06:00",
    "result": null,
    "est_a": 72.3,
    "flag": null,
@@ -711,7 +711,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-11T22:36:28-06:00",
+   "computed_at": "2026-12-11T23:54:50-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -1401,7 +1401,7 @@
    "pending": 2
   }
  },
- "updated": "2026-12-11T22:36:28-06:00",
+ "updated": "2026-12-11T23:54:50-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,
