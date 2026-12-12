@@ -1,5 +1,5 @@
 {
-"asof": "Dec 11, 2026 9:50 AM CST",
+"asof": "Dec 11, 2026 10:36 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -32,13 +32,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.3803,
+"p1": 0.3866,
 "rl": 4.5,
 "f1": {
 "name": "Alex Pereira",
 "slug": "alex-pereira-10463",
 "med": 150,
-"best": 163,
+"best": 156,
 "book": "Polymarket",
 "nb": 7,
 "open": 110
@@ -47,7 +47,7 @@
 "name": "Sergei Pavlovich",
 "slug": "sergei-pavlovich-8961",
 "med": -180,
-"best": -170,
+"best": -163,
 "book": "Polymarket",
 "nb": 7,
 "open": -140
@@ -133,7 +133,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.6761,
+"p1": 0.6836,
 "rl": 2.5,
 "f1": {
 "name": "Brandon Moreno",
@@ -147,7 +147,7 @@
 "f2": {
 "name": "Charles Johnson",
 "slug": "charles-johnson-7494",
-"med": 194,
+"med": 205,
 "best": 213,
 "book": "Polymarket",
 "nb": 7,
@@ -159,7 +159,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.6985,
+"p1": 0.7094,
 "rl": 2.5,
 "f1": {
 "name": "Ethyn Ewing",
@@ -173,7 +173,7 @@
 "f2": {
 "name": "Kyler Phillips",
 "slug": "kyler-phillips-7228",
-"med": 215,
+"med": 228,
 "best": 245,
 "book": "Polymarket",
 "nb": 7,
@@ -211,7 +211,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.4093,
+"p1": 0.4088,
 "rl": 2.5,
 "f1": {
 "name": "Jacqueline Cavalcanti",
@@ -237,7 +237,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.2605,
+"p1": 0.2618,
 "rl": 2.5,
 "f1": {
 "name": "Junior Tafa",
@@ -251,7 +251,7 @@
 "f2": {
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
-"med": -345,
+"med": -340,
 "best": -317,
 "book": "Polymarket",
 "nb": 6,
@@ -263,12 +263,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3444,
+"p1": 0.3419,
 "rl": 2.5,
 "f1": {
 "name": "Nilson Rojas",
 "slug": "nilson-rojas-22673",
-"med": 176,
+"med": 180,
 "best": 194,
 "book": "Polymarket",
 "nb": 7,
@@ -277,7 +277,7 @@
 "f2": {
 "name": "Roque Conceicao",
 "slug": "roque-conceicao-20065",
-"med": -219,
+"med": -220,
 "best": -203,
 "book": "Polymarket",
 "nb": 7,
@@ -289,12 +289,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3055,
+"p1": 0.2998,
 "rl": 2.5,
 "f1": {
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
-"med": 210,
+"med": 220,
 "best": 270,
 "book": "Polymarket",
 "nb": 7,
@@ -303,9 +303,9 @@
 "f2": {
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
-"med": -270,
+"med": -275,
 "best": -265,
-"book": "FanDuel",
+"book": "BetRivers",
 "nb": 7,
 "open": -270
 }
@@ -315,7 +315,7 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.379,
+"p1": 0.3804,
 "rl": 2.5,
 "f1": {
 "name": "Chase Hooper",
@@ -329,7 +329,7 @@
 "f2": {
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
-"med": -186,
+"med": -185,
 "best": -170,
 "book": "Polymarket",
 "nb": 6,
@@ -341,12 +341,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.2678,
+"p1": 0.2516,
 "rl": 2.5,
 "f1": {
 "name": "Chris Gutierrez",
 "slug": "chris-gutierrez-4725",
-"med": 255,
+"med": 280,
 "best": 317,
 "book": "Polymarket",
 "nb": 7,
@@ -356,8 +356,8 @@
 "name": "Cody Haddon",
 "slug": "cody-haddon-18212",
 "med": -335,
-"best": -325,
-"book": "FanDuel",
+"best": -333,
+"book": "BetWay",
 "nb": 7,
 "open": -325
 }
@@ -373,7 +373,7 @@
 "name": "John Yannis",
 "slug": "john-yannis-12315",
 "med": 130,
-"best": 150,
+"best": 144,
 "book": "Polymarket",
 "nb": 7,
 "open": 208
@@ -382,8 +382,8 @@
 "name": "Malcolm Wellmaker",
 "slug": "malcolm-wellmaker-18273",
 "med": -162,
-"best": -155,
-"book": "Caesars",
+"best": -150,
+"book": "Polymarket",
 "nb": 7,
 "open": -250
 }
@@ -393,12 +393,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3208,
+"p1": 0.3253,
 "rl": 2.5,
 "f1": {
 "name": "Jared Gordon",
 "slug": "jared-gordon-2971",
-"med": 200,
+"med": 198,
 "best": 213,
 "book": "Polymarket",
 "nb": 7,
