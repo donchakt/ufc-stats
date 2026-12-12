@@ -1,5 +1,5 @@
 {
-"asof": "Dec 11, 2026 11:54 PM CST",
+"asof": "Dec 12, 2026 2:27 AM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -133,12 +133,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.6836,
+"p1": 0.6854,
 "rl": 2.5,
 "f1": {
 "name": "Brandon Moreno",
 "slug": "brandon-moreno-6681",
-"med": -240,
+"med": -250,
 "best": -223,
 "book": "Polymarket",
 "nb": 7,
@@ -217,7 +217,7 @@
 "name": "Jacqueline Cavalcanti",
 "slug": "jacqueline-cavalcanti-13407",
 "med": 136,
-"best": 144,
+"best": 150,
 "book": "Polymarket",
 "nb": 7,
 "open": 123
@@ -226,7 +226,7 @@
 "name": "Michelle Montague",
 "slug": "michelle-montague-13411",
 "med": -162,
-"best": -150,
+"best": -156,
 "book": "Polymarket",
 "nb": 7,
 "open": -144
@@ -289,12 +289,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.2998,
+"p1": 0.2914,
 "rl": 2.5,
 "f1": {
 "name": "Angela Hill",
 "slug": "angela-hill-5348",
-"med": 220,
+"med": 230,
 "best": 270,
 "book": "Polymarket",
 "nb": 7,
@@ -303,7 +303,7 @@
 "f2": {
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
-"med": -275,
+"med": -280,
 "best": -265,
 "book": "BetRivers",
 "nb": 7,
@@ -329,7 +329,7 @@
 "f2": {
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
-"med": -185,
+"med": -186,
 "best": -170,
 "book": "Polymarket",
 "nb": 6,
@@ -355,7 +355,7 @@
 "f2": {
 "name": "Cody Haddon",
 "slug": "cody-haddon-18212",
-"med": -335,
+"med": -370,
 "best": -333,
 "book": "BetWay",
 "nb": 7,
@@ -367,12 +367,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.4123,
+"p1": 0.4066,
 "rl": 2.5,
 "f1": {
 "name": "John Yannis",
 "slug": "john-yannis-12315",
-"med": 130,
+"med": 134,
 "best": 144,
 "book": "Polymarket",
 "nb": 7,
@@ -393,12 +393,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3253,
+"p1": 0.3297,
 "rl": 2.5,
 "f1": {
 "name": "Jared Gordon",
 "slug": "jared-gordon-2971",
-"med": 198,
+"med": 188,
 "best": 213,
 "book": "Polymarket",
 "nb": 7,
@@ -407,7 +407,7 @@
 "f2": {
 "name": "King Green",
 "slug": "king-green-19196",
-"med": -240,
+"med": -229,
 "best": -223,
 "book": "Polymarket",
 "nb": 7,
