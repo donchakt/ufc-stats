@@ -1,111 +1,5 @@
 {
  "events": {
-  "https://www.ufc.com/event/ufc-335": {
-   "first": "2026-11-29",
-   "bouts": {
-    "charles oliveira|diego lopes": {
-     "a": "Charles Oliveira",
-     "b": "Diego Lopes",
-     "sa": "charles-oliveira",
-     "sb": "diego-lopes",
-     "first": null
-    },
-    "alex pereira|sergei pavlovich": {
-     "a": "Alex Pereira",
-     "b": "Sergei Pavlovich",
-     "sa": "alex-pereira",
-     "sb": "sergei-pavlovich",
-     "first": null
-    },
-    "brandon moreno|charles johnson": {
-     "a": "Brandon Moreno",
-     "b": "Charles Johnson",
-     "sa": "brandon-moreno",
-     "sb": "charles-johnson",
-     "first": null
-    },
-    "ethyn ewing|kyler phillips": {
-     "a": "Kyler Phillips",
-     "b": "Ethyn Ewing",
-     "sa": "kyler-phillips",
-     "sb": "ethyn-ewing",
-     "first": null
-    },
-    "jacqueline cavalcanti|michelle montague": {
-     "a": "Jacqueline Cavalcanti",
-     "b": "Michelle Montague",
-     "sa": "jacqueline-cavalcanti",
-     "sb": "michelle-montague",
-     "first": null
-    },
-    "junior tafa|quentin pasley": {
-     "a": "Quentin Pasley",
-     "b": "Junior Tafa",
-     "sa": "quentin-pasley",
-     "sb": "junior-tafa",
-     "first": null
-    },
-    "nilson rojas|roque conceicao": {
-     "a": "Roque Conceicao",
-     "b": "Nilson Rojas",
-     "sa": "roque-conceicao",
-     "sb": "nilson-rojas",
-     "first": null
-    },
-    "chase hooper|chris padilla": {
-     "a": "Chase Hooper",
-     "b": "Chris Padilla",
-     "sa": "chase-hooper",
-     "sb": "chris-padilla",
-     "first": "2026-12-02"
-    },
-    "chris gutierrez|cody haddon": {
-     "a": "Chris Gutierrez",
-     "b": "Cody Haddon",
-     "sa": "chris-gutierrez",
-     "sb": "cody-haddon",
-     "first": "2026-12-02"
-    },
-    "chris ewert|damian pinas": {
-     "a": "Damian Pinas",
-     "b": "Chris Ewert",
-     "sa": "damian-pinas",
-     "sb": "christopher-ewert",
-     "first": "2026-12-04"
-    },
-    "jared gordon|king green": {
-     "a": "King Green",
-     "b": "Jared Gordon",
-     "sa": "king-green",
-     "sb": "jared-gordon",
-     "first": "2026-12-07"
-    },
-    "angela hill|shanelle dyer": {
-     "a": "Angela Hill",
-     "b": "Shanelle Dyer",
-     "sa": "angela-hill",
-     "sb": "shanelle-dyer",
-     "first": "2026-12-07"
-    },
-    "john yannis|malcolm wellmaker": {
-     "a": "Malcolm Wellmaker",
-     "b": "John Yannis",
-     "sa": "malcolm-wellmaker",
-     "sb": "john-yannis",
-     "first": "2026-12-11"
-    }
-   },
-   "gone": {
-    "baisangur susurkaev|damian pinas": {
-     "a": "Damian Pinas",
-     "b": "Baisangur Susurkaev",
-     "sa": "damian-pinas",
-     "sb": "baisangur-susurkaev",
-     "first": null,
-     "on": "2026-12-04"
-    }
-   }
-  },
   "https://www.ufc.com/event/ufc-fight-night-january-16-2027": {
    "first": "2026-11-29",
    "bouts": {
@@ -453,11 +347,31 @@
   },
   "https://www.ufc.com/event/ufc-337": {
    "first": "2026-11-29",
-   "bouts": {},
+   "bouts": {
+    "nassourdine imavov|sean strickland": {
+     "a": "Sean Strickland",
+     "b": "Nassourdine Imavov",
+     "sa": "sean-strickland",
+     "sb": "nassourdine-imavov",
+     "first": "2026-12-13"
+    },
+    "jorge masvidal|mike perry": {
+     "a": "Jorge Masvidal",
+     "b": "Mike Perry",
+     "sa": "jorge-masvidal",
+     "sb": "mike-perry",
+     "first": "2026-12-13"
+    }
+   },
    "gone": {}
   },
   "https://www.ufc.com/event/ufc-fight-night-february-27-2027": {
    "first": "2026-12-07",
+   "bouts": {},
+   "gone": {}
+  },
+  "https://www.ufc.com/event/ufc-fight-night-march-06-2027": {
+   "first": "2026-12-13",
    "bouts": {},
    "gone": {}
   }

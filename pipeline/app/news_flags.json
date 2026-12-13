@@ -1,42 +1,5 @@
 {
-"generated": "2026-12-12T21:23:00",
+"generated": "2026-12-13T16:13:59",
 "note": "UNVERIFIED automated headline matches - display only, never a model input",
-"flags": [
-{
-"key": "charles-oliveira",
-"name": "Charles Oliveira",
-"card": "2026-12-12",
-"h": "UFC 335 auction allows fans to bid or pay $800k to wrap BMF belt around Oliveira vs Lopes winner",
-"s": "Despite some concerns regarding an injury to Charles Oliveira, it ...",
-"src": "Bloody Elbow",
-"date": "2026-12-02",
-"url": "https://bloodyelbow.com/2026/12/02/ufc-335-auction-allows-fans-to-bid-or-pay-800k-to-wrap-bmf-belt-around-oliveira-vs-lopes-winner/",
-"kw": "injury",
-"rumour": true
-},
-{
-"key": "charles-oliveira",
-"name": "Charles Oliveira",
-"card": "2026-12-12",
-"h": "Charles Oliveira addresses claims of an injury coming into UFC 335: ‘People need the hype’",
-"s": "",
-"src": "Bloody Elbow",
-"date": "2026-12-10",
-"url": "https://bloodyelbow.com/2026/12/10/charles-oliveira-addresses-claims-of-an-injury-coming-into-ufc-335-people-need-the-hype/",
-"kw": "injury",
-"rumour": false
-},
-{
-"key": "michelle-montague",
-"name": "Michelle Montague",
-"card": "2026-12-12",
-"h": "Joe Rogan and Daniel Cormier disgusted by Michelle Montague’s win by horror injury at UFC 335",
-"s": "",
-"src": "Bloody Elbow",
-"date": "2026-12-13",
-"url": "https://bloodyelbow.com/2026/12/12/joe-rogan-and-daniel-cormier-disgusted-by-michelle-montagues-win-by-horror-injury-at-ufc-335/",
-"kw": "injury",
-"rumour": false
-}
-]
+"flags": []
 }
