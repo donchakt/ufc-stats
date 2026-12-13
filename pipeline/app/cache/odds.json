@@ -1,5 +1,5 @@
 {
-"asof": "Dec 12, 2026 4:16 PM CST",
+"asof": "Dec 12, 2026 6:34 PM CST",
 "bouts": [
 {
 "mu": 45180,
@@ -12,7 +12,7 @@
 "name": "Charles Oliveira",
 "slug": "charles-oliveira-1893",
 "med": -155,
-"best": -144,
+"best": -150,
 "book": "Polymarket",
 "nb": 7,
 "open": -190
@@ -21,7 +21,7 @@
 "name": "Diego Lopes",
 "slug": "diego-lopes-12328",
 "med": 125,
-"best": 138,
+"best": 144,
 "book": "Polymarket",
 "nb": 7,
 "open": 145
@@ -32,13 +32,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.3908,
+"p1": 0.3903,
 "rl": 4.5,
 "f1": {
 "name": "Alex Pereira",
 "slug": "alex-pereira-10463",
-"med": 143,
-"best": 150,
+"med": 145,
+"best": 156,
 "book": "Polymarket",
 "nb": 7,
 "open": 110
@@ -46,8 +46,8 @@
 "f2": {
 "name": "Sergei Pavlovich",
 "slug": "sergei-pavlovich-8961",
-"med": -175,
-"best": -156,
+"med": -180,
+"best": -163,
 "book": "Polymarket",
 "nb": 7,
 "open": -140
@@ -133,13 +133,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4394",
 "n": 7,
-"p1": 0.687,
+"p1": 0.6889,
 "rl": 2.5,
 "f1": {
 "name": "Brandon Moreno",
 "slug": "brandon-moreno-6681",
 "med": -250,
-"best": -233,
+"best": -245,
 "book": "Polymarket",
 "nb": 7,
 "open": -280
@@ -148,7 +148,7 @@
 "name": "Charles Johnson",
 "slug": "charles-johnson-7494",
 "med": 205,
-"best": 223,
+"best": 233,
 "book": "Polymarket",
 "nb": 7,
 "open": 232
@@ -211,12 +211,12 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.4066,
+"p1": 0.4123,
 "rl": 2.5,
 "f1": {
 "name": "Jacqueline Cavalcanti",
 "slug": "jacqueline-cavalcanti-13407",
-"med": 136,
+"med": 130,
 "best": 150,
 "book": "Polymarket",
 "nb": 7,
@@ -225,9 +225,9 @@
 "f2": {
 "name": "Michelle Montague",
 "slug": "michelle-montague-13411",
-"med": -162,
-"best": -156,
-"book": "Polymarket",
+"med": -157,
+"best": 265,
+"book": "Kalshi",
 "nb": 7,
 "open": -144
 }
@@ -237,13 +237,13 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 6,
-"p1": 0.2618,
+"p1": 0.2492,
 "rl": 2.5,
 "f1": {
 "name": "Junior Tafa",
 "slug": "junior-tafa-14832",
-"med": 265,
-"best": 335,
+"med": 285,
+"best": 355,
 "book": "Polymarket",
 "nb": 6,
 "open": 265
@@ -251,7 +251,7 @@
 "f2": {
 "name": "Quentin Pasley",
 "slug": "quentin-pasley-19244",
-"med": -345,
+"med": -360,
 "best": -333,
 "book": "BetWay",
 "nb": 6,
@@ -263,14 +263,14 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.3383,
+"p1": 0.3367,
 "rl": 2.5,
 "f1": {
 "name": "Nilson Rojas",
 "slug": "nilson-rojas-22673",
-"med": 181,
-"best": 194,
-"book": "Polymarket",
+"med": 185,
+"best": 1460,
+"book": "Kalshi",
 "nb": 7,
 "open": 149
 },
@@ -303,9 +303,9 @@
 "f2": {
 "name": "Shanelle Dyer",
 "slug": "shanelle-dyer-16552",
-"med": -291,
-"best": -275,
-"book": "BetWay",
+"med": -290,
+"best": 754,
+"book": "Kalshi",
 "nb": 7,
 "open": -270
 }
@@ -320,8 +320,8 @@
 "f1": {
 "name": "Chase Hooper",
 "slug": "chase-hooper-8425",
-"med": 151,
-"best": 160,
+"med": 150,
+"best": 155,
 "book": "Caesars",
 "nb": 6,
 "open": 128
@@ -329,8 +329,8 @@
 "f2": {
 "name": "Chris Padilla",
 "slug": "chris-padilla-6093",
-"med": -186,
-"best": -163,
+"med": -185,
+"best": -156,
 "book": "Polymarket",
 "nb": 6,
 "open": -150
@@ -347,7 +347,7 @@
 "name": "Chris Gutierrez",
 "slug": "chris-gutierrez-4725",
 "med": 295,
-"best": 335,
+"best": 355,
 "book": "Polymarket",
 "nb": 7,
 "open": 265
@@ -367,14 +367,14 @@
 "event": "UFC 335",
 "url": "https://www.bestfightodds.com/events/ufc-335-4393",
 "n": 7,
-"p1": 0.4093,
+"p1": 0.4123,
 "rl": 2.5,
 "f1": {
 "name": "John Yannis",
 "slug": "john-yannis-12315",
-"med": 134,
-"best": 144,
-"book": "Polymarket",
+"med": 130,
+"best": 145,
+"book": "Caesars",
 "nb": 7,
 "open": 208
 },
@@ -382,8 +382,8 @@
 "name": "Malcolm Wellmaker",
 "slug": "malcolm-wellmaker-18273",
 "med": -162,
-"best": -150,
-"book": "Polymarket",
+"best": 295,
+"book": "Kalshi",
 "nb": 7,
 "open": -250
 }
@@ -408,7 +408,7 @@
 "name": "King Green",
 "slug": "king-green-19196",
 "med": -225,
-"best": -205,
+"best": -210,
 "book": "Caesars",
 "nb": 7,
 "open": -185
