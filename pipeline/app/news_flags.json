@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-11T22:36:00",
+"generated": "2026-12-12T21:23:00",
 "note": "UNVERIFIED automated headline matches - display only, never a model input",
 "flags": [
 {
@@ -23,6 +23,18 @@
 "src": "Bloody Elbow",
 "date": "2026-12-10",
 "url": "https://bloodyelbow.com/2026/12/10/charles-oliveira-addresses-claims-of-an-injury-coming-into-ufc-335-people-need-the-hype/",
+"kw": "injury",
+"rumour": false
+},
+{
+"key": "michelle-montague",
+"name": "Michelle Montague",
+"card": "2026-12-12",
+"h": "Joe Rogan and Daniel Cormier disgusted by Michelle Montague’s win by horror injury at UFC 335",
+"s": "",
+"src": "Bloody Elbow",
+"date": "2026-12-13",
+"url": "https://bloodyelbow.com/2026/12/12/joe-rogan-and-daniel-cormier-disgusted-by-michelle-montagues-win-by-horror-injury-at-ufc-335/",
 "kw": "injury",
 "rumour": false
 }
