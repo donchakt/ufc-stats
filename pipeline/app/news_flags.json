@@ -1,5 +1,30 @@
 {
-"generated": "2026-12-13T16:13:59",
+"generated": "2026-12-13T20:44:16",
 "note": "UNVERIFIED automated headline matches - display only, never a model input",
-"flags": []
+"flags": [
+{
+"key": "sean-strickland",
+"name": "Sean Strickland",
+"card": "2027-02-20",
+"h": "Khamzat Chimaev reveals extent of injuries before fighting Sean Strickland",
+"s": "",
+"src": "MMA Fighting",
+"date": "2026-12-08",
+"url": "https://www.mmafighting.com/ufc/525099/khamzat-chimaev-reveals-extent-of-injuries-before-fighting-sean-strickland",
+"kw": "injuries",
+"rumour": false
+},
+{
+"key": "sean-strickland",
+"name": "Sean Strickland",
+"card": "2027-02-20",
+"h": "Fans criticize Khamzat Chimaev’s ‘excuses’ as he details injuries he had in Sean Strickland loss",
+"s": "",
+"src": "Bloody Elbow",
+"date": "2026-12-08",
+"url": "https://bloodyelbow.com/2026/12/08/fans-criticize-khamzat-chimaevs-excuses-as-he-details-injuries-he-had-in-sean-strickland-loss/",
+"kw": "injuries",
+"rumour": false
+}
+]
 }
