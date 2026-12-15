@@ -1,5 +1,5 @@
 {
-"asof": "Dec 14, 2026 7:52 PM CST",
+"asof": "Dec 15, 2026 3:11 AM CST",
 "bouts": [
 {
 "mu": 43248,
@@ -80,7 +80,7 @@
 "mu": 45938,
 "event": "UFC Vegas 125",
 "url": "https://www.bestfightodds.com/events/ufc-vegas-125-4477",
-"n": 4,
+"n": 5,
 "p1": 0.5734,
 "f1": {
 "name": "Gabriel Bonfim",
@@ -88,16 +88,16 @@
 "med": -157,
 "best": -150,
 "book": "BetWay",
-"nb": 4,
+"nb": 5,
 "open": -135
 },
 "f2": {
 "name": "Sean Brady",
 "slug": "sean-brady-8521",
 "med": 120,
-"best": 125,
-"book": "Caesars",
-"nb": 4,
+"best": 128,
+"book": "FanDuel",
+"nb": 5,
 "open": 116
 }
 },

@@ -86,16 +86,18 @@
      "sa": "steven-asplund",
      "sb": "gokhan-saricam",
      "first": null
-    },
+    }
+   },
+   "gone": {
     "karolina kowalkiewicz|sam hughes": {
      "a": "Sam Hughes",
      "b": "Karolina Kowalkiewicz",
      "sa": "sam-hughes",
      "sb": "karolina-kowalkiewicz",
-     "first": null
+     "first": null,
+     "on": "2026-12-15"
     }
-   },
-   "gone": {}
+   }
   },
   "https://www.ufc.com/event/ufc-fight-night-january-23-2027": {
    "first": "2026-11-29",
