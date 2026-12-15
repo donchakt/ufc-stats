@@ -1,5 +1,5 @@
 {
-"asof": "Dec 13, 2026 4:14 PM CST",
+"asof": "Dec 14, 2026 7:52 PM CST",
 "bouts": [
 {
 "mu": 43248,
@@ -24,58 +24,6 @@
 "book": "BetRivers",
 "nb": 2,
 "open": -110
-}
-},
-{
-"mu": 45180,
-"event": "UFC 335",
-"url": "https://www.bestfightodds.com/events/ufc-335-4394",
-"n": 7,
-"p1": 0.5871,
-"rl": 4.5,
-"f1": {
-"name": "Charles Oliveira",
-"slug": "charles-oliveira-1893",
-"med": -155,
-"best": -150,
-"book": "Polymarket",
-"nb": 7,
-"open": -190
-},
-"f2": {
-"name": "Diego Lopes",
-"slug": "diego-lopes-12328",
-"med": 130,
-"best": 144,
-"book": "Polymarket",
-"nb": 7,
-"open": 145
-}
-},
-{
-"mu": 45181,
-"event": "UFC 335",
-"url": "https://www.bestfightodds.com/events/ufc-335-4394",
-"n": 7,
-"p1": 0.3903,
-"rl": 4.5,
-"f1": {
-"name": "Alex Pereira",
-"slug": "alex-pereira-10463",
-"med": 143,
-"best": 156,
-"book": "Polymarket",
-"nb": 7,
-"open": 110
-},
-"f2": {
-"name": "Sergei Pavlovich",
-"slug": "sergei-pavlovich-8961",
-"med": -166,
-"best": -161,
-"book": "Kalshi",
-"nb": 7,
-"open": -140
 }
 },
 {
@@ -151,58 +99,6 @@
 "book": "Caesars",
 "nb": 4,
 "open": 116
-}
-},
-{
-"mu": 46038,
-"event": "UFC 335",
-"url": "https://www.bestfightodds.com/events/ufc-335-4394",
-"n": 7,
-"p1": 0.6889,
-"rl": 2.5,
-"f1": {
-"name": "Brandon Moreno",
-"slug": "brandon-moreno-6681",
-"med": -265,
-"best": -245,
-"book": "Polymarket",
-"nb": 7,
-"open": -280
-},
-"f2": {
-"name": "Charles Johnson",
-"slug": "charles-johnson-7494",
-"med": 205,
-"best": 2236,
-"book": "Kalshi",
-"nb": 7,
-"open": 232
-}
-},
-{
-"mu": 46039,
-"event": "UFC 335",
-"url": "https://www.bestfightodds.com/events/ufc-335-4394",
-"n": 7,
-"p1": 0.7002,
-"rl": 2.5,
-"f1": {
-"name": "Ethyn Ewing",
-"slug": "ethyn-ewing-10427",
-"med": -278,
-"best": -245,
-"book": "Polymarket",
-"nb": 7,
-"open": -300
-},
-"f2": {
-"name": "Kyler Phillips",
-"slug": "kyler-phillips-7228",
-"med": 220,
-"best": 4566,
-"book": "Kalshi",
-"nb": 7,
-"open": 247
 }
 },
 {
