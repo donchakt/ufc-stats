@@ -627,7 +627,7 @@
    "mkt_a": 42.7,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-15T23:18:30-06:00",
+   "computed_at": "2026-12-16T14:26:11-06:00",
    "result": null,
    "est_a": 45.3,
    "flag": null,
@@ -672,7 +672,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-15T23:18:30-06:00",
+   "computed_at": "2026-12-16T14:26:11-06:00",
    "result": null,
    "est_a": 72.5,
    "flag": null,
@@ -717,7 +717,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-15T23:18:30-06:00",
+   "computed_at": "2026-12-16T14:26:11-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -1375,7 +1375,7 @@
    "result_src": "https://www.ufc.com/event/ufc-335"
   },
   "2027-02-20|nassourdine imavov|sean strickland": {
-   "ev": "UFC 337",
+   "ev": "UFC 337: Strickland vs Imavov 2",
    "ev_iso": "2027-02-20",
    "ev_ts": 1803171600,
    "a": "Sean Strickland",
@@ -1384,26 +1384,26 @@
    "sb": "nassourdine-imavov",
    "side": "b",
    "pick": "Nassourdine Imavov",
-   "conf": 52,
-   "p_a": 0.4826,
-   "mkt_a": 54.4,
+   "conf": 51,
+   "p_a": 0.49,
+   "mkt_a": 55.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-15T23:18:30-06:00",
+   "computed_at": "2026-12-16T14:26:11-06:00",
    "result": null,
    "est_a": 49.6,
    "flag": null,
-   "flag_gap": -4.8,
+   "flag_gap": -5.5,
    "z": -0.016,
    "five": 1,
    "five_src": "title",
    "shadow": {
-    "b70": 0.4672,
-    "flagb5": 0.4583,
-    "flagb5h": 0.4757,
+    "b70": 0.4734,
+    "flagb5": 0.4658,
+    "flagb5h": 0.4833,
     "hit_d": 0.3186,
-    "vb": 0.5288,
-    "rb": 0.518
+    "vb": 0.5363,
+    "rb": 0.5255
    },
    "used": "flagr50",
    "p50": 49.6,
@@ -1413,7 +1413,7 @@
    "hit_d": 0.3186,
    "v44": {
     "side": "b",
-    "conf": 53,
+    "conf": 50,
     "src": "auto",
     "dis": false,
     "asof": "2027-02-20",
@@ -1434,7 +1434,7 @@
    }
   },
   "2027-02-20|jorge masvidal|mike perry": {
-   "ev": "UFC 337",
+   "ev": "UFC 337: Strickland vs Imavov 2",
    "ev_iso": "2027-02-20",
    "ev_ts": 1803171600,
    "a": "Jorge Masvidal",
@@ -1444,27 +1444,27 @@
    "side": "b",
    "pick": "Mike Perry",
    "conf": 60,
-   "p_a": 0.38,
-   "mkt_a": 39.8,
+   "p_a": 0.3669,
+   "mkt_a": 37.9,
    "guards": [
     "G2"
    ],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-15T23:18:30-06:00",
+   "computed_at": "2026-12-16T14:26:11-06:00",
    "result": null,
    "est_a": 37.4,
    "flag": null,
-   "flag_gap": 2.4,
+   "flag_gap": 0.5,
    "z": -0.5151,
    "five": 0,
    "five_src": "default-3",
    "shadow": {
-    "b70": 0.445,
-    "flagb5": 0.4009,
-    "flagb5h": 0.4189,
+    "b70": 0.4276,
+    "flagb5": 0.3804,
+    "flagb5h": 0.398,
     "hit_d": 0.338,
-    "vb": 0.4007,
-    "rb": 0.4063
+    "vb": 0.3805,
+    "rb": 0.3861
    },
    "used": "flagr50",
    "p50": 37.4,
@@ -1492,6 +1492,51 @@
       0
      ]
     ]
+   }
+  },
+  "2027-01-16|steve garcia|yair rodriguez": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "ev_iso": "2027-01-16",
+   "ev_ts": 1800136800,
+   "a": "Yair Rodriguez",
+   "b": "Steve Garcia",
+   "sa": "yair-rodriguez",
+   "sb": "steve-garcia",
+   "side": "b",
+   "pick": "Steve Garcia",
+   "conf": 74,
+   "p_a": 0.2574,
+   "mkt_a": 48.4,
+   "guards": [],
+   "model": "flagr50-2026-12-02 + stats50",
+   "computed_at": "2026-12-16T14:26:11-06:00",
+   "result": null,
+   "est_a": 31.2,
+   "flag": "b",
+   "flag_gap": 17.2,
+   "z": -0.7908,
+   "five": 1,
+   "five_src": "main-event",
+   "shadow": {
+    "b70": 0.4272,
+    "flagb5": 0.4287,
+    "flagb5h": 0.2321,
+    "hit_d": -4.1431,
+    "vb": 0.372,
+    "rb": 0.4597
+   },
+   "used": "flagr50",
+   "p50": 31.2,
+   "est_gapage": 29.3,
+   "z_v05": -0.4368,
+   "est_sd": 29.1,
+   "hit_d": -4.1431,
+   "v44": {
+    "side": "a",
+    "conf": 70,
+    "src": "tables",
+    "dis": true,
+    "asof": "2026-10-20"
    }
   }
  },
@@ -1559,7 +1604,7 @@
    "pending": 0
   }
  },
- "updated": "2026-12-15T23:18:30-06:00",
+ "updated": "2026-12-16T14:26:11-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,

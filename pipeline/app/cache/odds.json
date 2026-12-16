@@ -1,17 +1,17 @@
 {
-"asof": "Dec 15, 2026 3:11 AM CST",
+"asof": "Dec 16, 2026 2:25 PM CST",
 "bouts": [
 {
 "mu": 43248,
 "event": "UFC",
 "url": "https://www.bestfightodds.com/events/ufc-4504",
 "n": 2,
-"p1": 0.4564,
+"p1": 0.4493,
 "f1": {
 "name": "Nassourdine Imavov",
 "slug": "nassourdine-imavov-10307",
-"med": 108,
-"best": 108,
+"med": 112,
+"best": 112,
 "book": "BetRivers",
 "nb": 2,
 "open": -110
@@ -19,8 +19,8 @@
 "f2": {
 "name": "Sean Strickland",
 "slug": "sean-strickland-4733",
-"med": -134,
-"best": -134,
+"med": -137,
+"best": -137,
 "book": "BetRivers",
 "nb": 2,
 "open": -110
@@ -106,12 +106,12 @@
 "event": "UFC",
 "url": "https://www.bestfightodds.com/events/ufc-4504",
 "n": 2,
-"p1": 0.3977,
+"p1": 0.3791,
 "f1": {
 "name": "Jorge Masvidal",
 "slug": "jorge-masvidal-99",
-"med": 138,
-"best": 138,
+"med": 150,
+"best": 150,
 "book": "BetRivers",
 "nb": 2,
 "open": 138
@@ -119,11 +119,36 @@
 "f2": {
 "name": "Mike Perry",
 "slug": "mike-perry-6596",
-"med": -175,
-"best": -175,
+"med": -190,
+"best": -190,
 "book": "BetRivers",
 "nb": 2,
 "open": -175
+}
+},
+{
+"mu": 46284,
+"event": "UFC",
+"url": "https://www.bestfightodds.com/events/ufc-4512",
+"n": 2,
+"p1": 0.516,
+"f1": {
+"name": "Steve Garcia",
+"slug": "steve-garcia-2576",
+"med": -124,
+"best": -124,
+"book": "BetRivers",
+"nb": 2,
+"open": -124
+},
+"f2": {
+"name": "Yair Rodriguez",
+"slug": "yair-rodriguez-5292",
+"med": -108,
+"best": -108,
+"book": "BetRivers",
+"nb": 2,
+"open": -108
 }
 }
 ]

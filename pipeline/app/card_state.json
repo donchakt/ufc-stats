@@ -176,6 +176,13 @@
      "sa": "jamall-emmers",
      "sb": "ramiro-jimenez",
      "first": "2026-12-04"
+    },
+    "damian piwowarczyk|felipe franco": {
+     "a": "Damian Piwowarczyk",
+     "b": "Felipe Franco",
+     "sa": "damian-piwowarczyk",
+     "sb": "felipe-franco",
+     "first": "2026-12-16"
     }
    },
    "gone": {}
@@ -238,16 +245,18 @@
      "sa": "julien-leblanc",
      "sb": "vlasto-cepo",
      "first": null
-    },
+    }
+   },
+   "gone": {
     "gable steveson|terrance chatman": {
      "a": "Gable Steveson",
      "b": "Terrance Chatman",
      "sa": "gable-steveson",
      "sb": "terrance-chatman",
-     "first": "2026-12-06"
+     "first": "2026-12-06",
+     "on": "2026-12-16"
     }
-   },
-   "gone": {}
+   }
   },
   "https://www.ufc.com/event/ufc-fight-night-february-06-2027": {
    "first": "2026-11-29",
@@ -286,6 +295,27 @@
      "sa": "kaan-ofli",
      "sb": "joanderson-brito",
      "first": null
+    },
+    "jimmy crute|modestas bukauskas": {
+     "a": "Modestas Bukauskas",
+     "b": "Jimmy Crute",
+     "sa": "modestas-bukauskas",
+     "sb": "jim-crute",
+     "first": "2026-12-16"
+    },
+    "josiane nunes|nina milosevic": {
+     "a": "Nina Milošević",
+     "b": "Josiane Nunes",
+     "sa": "nina-milosevic",
+     "sb": "josiane-nunes",
+     "first": "2026-12-16"
+    },
+    "ben johnston|preston la grange": {
+     "a": "Ben Johnston",
+     "b": "Preston La Grange",
+     "sa": "benjamin-johnston",
+     "sb": "preston-la-grange",
+     "first": "2026-12-16"
     }
    },
    "gone": {}
@@ -375,6 +405,62 @@
      "sa": "charles-jourdain",
      "sb": "rob-font",
      "first": "2026-12-15"
+    },
+    "caio borralho|gregory rodrigues": {
+     "a": "Caio Borralho",
+     "b": "Gregory Rodrigues",
+     "sa": "caio-borralho",
+     "sb": "gregory-rodrigues",
+     "first": "2026-12-16"
+    },
+    "allen frye|anthony wint": {
+     "a": "Anthony Wint",
+     "b": "Allen Frye Jr.",
+     "sa": "anthony-wint",
+     "sb": "allen-frye-jr",
+     "first": "2026-12-16"
+    },
+    "carli judice|maycee barber": {
+     "a": "Maycee Barber",
+     "b": "Carli Judice",
+     "sa": "maycee-barber",
+     "sb": "carli-judice",
+     "first": "2026-12-16"
+    },
+    "brunno ferreira|ryan gandra": {
+     "a": "Ryan Gandra",
+     "b": "Brunno Ferreira",
+     "sa": "ryan-gandra",
+     "sb": "brunno-ferreira",
+     "first": "2026-12-16"
+    },
+    "jessica andrade|tina black": {
+     "a": "Jéssica Andrade",
+     "b": "Tina Black",
+     "sa": "jessica-andrade",
+     "sb": "valesca-machado",
+     "first": "2026-12-16"
+    },
+    "luis hernandez|mickey gall": {
+     "a": "Luis Hernandez",
+     "b": "Mickey Gall",
+     "sa": "luis-hernandez",
+     "sb": "mickey-gall",
+     "first": "2026-12-16"
+    },
+    "adam livingston|billy quarantillo": {
+     "a": "Billy Quarantillo",
+     "b": "Adam Livingston",
+     "sa": "billy-quarantillo",
+     "sb": "adam-livingston",
+     "first": "2026-12-16"
+    },
+    "mike davis|richie miranda": {
+     "a": "Mike Davis",
+     "b": "Richie Miranda",
+     "sa": "mike-davis",
+     "sb": "richie-miranda",
+     "first": "2026-12-16"
     }
    },
    "gone": {}
@@ -391,7 +477,6 @@
   }
  },
  "moves": {
-  "2027-02-06|benoit saint denis|quillan salkilld": "2026-11-29",
-  "2026-12-12|john yannis|malcolm wellmaker": "2026-12-08"
+  "2027-02-06|benoit saint denis|quillan salkilld": "2026-11-29"
  }
 }
