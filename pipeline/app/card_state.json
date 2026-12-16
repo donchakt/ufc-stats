@@ -86,18 +86,16 @@
      "sa": "steven-asplund",
      "sb": "gokhan-saricam",
      "first": null
-    }
-   },
-   "gone": {
+    },
     "karolina kowalkiewicz|sam hughes": {
      "a": "Sam Hughes",
      "b": "Karolina Kowalkiewicz",
      "sa": "sam-hughes",
      "sb": "karolina-kowalkiewicz",
-     "first": null,
-     "on": "2026-12-15"
+     "first": "2026-12-15"
     }
-   }
+   },
+   "gone": {}
   },
   "https://www.ufc.com/event/ufc-fight-night-january-23-2027": {
    "first": "2026-11-29",
@@ -343,6 +341,13 @@
      "sa": "cezary-oleksiejczuk",
      "sb": "ryan-loder",
      "first": "2026-12-09"
+    },
+    "manon fiorot|wang cong": {
+     "a": "Manon Fiorot",
+     "b": "Wang Cong",
+     "sa": "manon-fiorot",
+     "sb": "wang-cong",
+     "first": "2026-12-15"
     }
    },
    "gone": {}
@@ -363,6 +368,13 @@
      "sa": "jorge-masvidal",
      "sb": "mike-perry",
      "first": "2026-12-13"
+    },
+    "charles jourdain|rob font": {
+     "a": "Charles Jourdain",
+     "b": "Rob Font",
+     "sa": "charles-jourdain",
+     "sb": "rob-font",
+     "first": "2026-12-15"
     }
    },
    "gone": {}

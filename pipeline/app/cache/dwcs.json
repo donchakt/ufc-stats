@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-15 03:11 CST",
+ "asof": "2026-12-15 23:18 CST",
  "source": "https://en.wikipedia.org/wiki/Dana_White%27s_Contender_Series (season pages 1–10 and Brazil)",
  "fetched": 11,
  "failed": [],
@@ -7571,9 +7571,9 @@
    "season": 10,
    "a": "Igor Cavalcanti",
    "b": "Oscar Ravello",
-   "res_a": "W",
-   "res_b": "L",
-   "meth": "TKO (elbows and punches)",
+   "res_a": "NC",
+   "res_b": "NC",
+   "meth": "NC",
    "rd": 1,
    "tm": "1:38",
    "wc": "Middleweight"
