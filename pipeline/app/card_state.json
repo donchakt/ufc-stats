@@ -245,18 +245,16 @@
      "sa": "julien-leblanc",
      "sb": "vlasto-cepo",
      "first": null
-    }
-   },
-   "gone": {
+    },
     "gable steveson|terrance chatman": {
      "a": "Gable Steveson",
      "b": "Terrance Chatman",
      "sa": "gable-steveson",
      "sb": "terrance-chatman",
-     "first": "2026-12-06",
-     "on": "2026-12-16"
+     "first": "2026-12-17"
     }
-   }
+   },
+   "gone": {}
   },
   "https://www.ufc.com/event/ufc-fight-night-february-06-2027": {
    "first": "2026-11-29",
@@ -413,13 +411,6 @@
      "sb": "gregory-rodrigues",
      "first": "2026-12-16"
     },
-    "allen frye|anthony wint": {
-     "a": "Anthony Wint",
-     "b": "Allen Frye Jr.",
-     "sa": "anthony-wint",
-     "sb": "allen-frye-jr",
-     "first": "2026-12-16"
-    },
     "carli judice|maycee barber": {
      "a": "Maycee Barber",
      "b": "Carli Judice",
@@ -463,7 +454,16 @@
      "first": "2026-12-16"
     }
    },
-   "gone": {}
+   "gone": {
+    "allen frye|anthony wint": {
+     "a": "Anthony Wint",
+     "b": "Allen Frye Jr.",
+     "sa": "anthony-wint",
+     "sb": "allen-frye-jr",
+     "first": "2026-12-16",
+     "on": "2026-12-17"
+    }
+   }
   },
   "https://www.ufc.com/event/ufc-fight-night-february-27-2027": {
    "first": "2026-12-07",

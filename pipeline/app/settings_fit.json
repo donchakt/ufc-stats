@@ -1,6 +1,6 @@
 {
  "elo": {
-  "fitted": "2026-12-07T18:46:20",
+  "fitted": "2026-12-17T11:27:16",
   "train": "2018-2021",
   "test": "2022+",
   "previous": {
@@ -14,12 +14,12 @@
     "RHO": 0.0
    },
    "train_ll": 0.6791,
-   "test_ll": 0.6697,
-   "test_brier": 0.2385,
-   "test_acc": 0.5881,
+   "test_ll": 0.6699,
+   "test_brier": 0.2386,
+   "test_acc": 0.588,
    "c": 0.7342,
    "n_train": 1507,
-   "n_test": 2072
+   "n_test": 2081
   },
   "fit": {
    "settings": {
@@ -32,12 +32,12 @@
     "RHO": 0.1316
    },
    "train_ll": 0.6721,
-   "test_ll": 0.6693,
-   "test_brier": 0.2383,
-   "test_acc": 0.583,
+   "test_ll": 0.6695,
+   "test_brier": 0.2384,
+   "test_acc": 0.5829,
    "c": 1.5171,
    "n_train": 1507,
-   "n_test": 2072
+   "n_test": 2081
   },
   "production": {
    "K": 65.492,

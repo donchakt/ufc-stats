@@ -1,10 +1,10 @@
 {
- "fitted": "2026-12-07T18:47:30",
+ "fitted": "2026-12-17T11:29:06",
  "components": "winprob_hist_components.json",
- "n_all": 3579,
+ "n_all": 3588,
  "n_train": 1507,
- "n_test": 2072,
- "range": "2018-01-14..2026-12-05",
+ "n_test": 2081,
+ "range": "2018-01-14..2026-12-12",
  "train": "2018-2021",
  "test": "2022+",
  "version": 2,
@@ -37,11 +37,11 @@
   },
   "k_train": 0.5,
   "test": {
-   "n": 2072,
-   "logloss": 0.662,
-   "brier": 0.235,
-   "accuracy": 0.603,
-   "ties": 103
+   "n": 2081,
+   "logloss": 0.6623,
+   "brier": 0.2351,
+   "accuracy": 0.602,
+   "ties": 105
   },
   "train": {
    "n": 1507,
@@ -53,73 +53,73 @@
  },
  "train_fit": {
   "skill": {
-   "STR": 0.298,
-   "WRE": 0.183,
-   "GRA": 0.135,
-   "DEF": 0.384,
+   "STR": 0.307,
+   "WRE": 0.176,
+   "GRA": 0.138,
+   "DEF": 0.378,
    "CDU": 0.0
   },
   "blend": {
-   "RES": 0.51,
-   "SKILL": 0.274,
-   "RANK": 0.216
+   "RES": 0.515,
+   "SKILL": 0.273,
+   "RANK": 0.213
   },
   "settings": {
-   "RES_C": 1400.0,
-   "RES_S": 210.007,
-   "PEAK": 0.0,
+   "RES_C": 1400.033,
+   "RES_S": 224.94,
+   "PEAK": 0.003,
    "BMAX": 0.0,
-   "BQ": 3.638,
-   "RANK_1": 8.159,
+   "BQ": 2.505,
+   "RANK_1": 8.167,
    "RANK_15": 6.5,
-   "UCAP": 6.478,
-   "SHRINK_D": 1.206,
+   "UCAP": 6.434,
+   "SHRINK_D": 1.222,
    "Q0": 1600.0,
    "QT": 8.0,
    "RANK_C": 10.0
   },
-  "k_train": 0.911,
+  "k_train": 0.944,
   "test": {
-   "n": 2072,
-   "logloss": 0.6553,
-   "brier": 0.2318,
+   "n": 2081,
+   "logloss": 0.6567,
+   "brier": 0.2324,
    "accuracy": 0.614,
-   "ties": 134
+   "ties": 152
   },
   "train": {
    "n": 1507,
-   "logloss": 0.662,
-   "brier": 0.2349,
-   "accuracy": 0.604,
-   "ties": 106
+   "logloss": 0.6611,
+   "brier": 0.2345,
+   "accuracy": 0.605,
+   "ties": 93
   }
  },
  "test_logloss_diff": {
-  "mean": -0.0067,
+  "mean": -0.0056,
   "ci95": [
-   -0.0105,
-   -0.0027
+   -0.0096,
+   -0.0016
   ]
  },
  "production": {
   "skill": {
-   "STR": 0.371,
-   "WRE": 0.148,
-   "GRA": 0.181,
-   "DEF": 0.299,
+   "STR": 0.369,
+   "WRE": 0.151,
+   "GRA": 0.18,
+   "DEF": 0.3,
    "CDU": 0.0
   },
   "blend": {
-   "RES": 0.555,
-   "SKILL": 0.362,
-   "RANK": 0.083
+   "RES": 0.549,
+   "SKILL": 0.363,
+   "RANK": 0.088
   },
   "settings": {
    "RES_C": 1400.0,
-   "RES_S": 197.37,
+   "RES_S": 195.778,
    "PEAK": 0.0,
    "BMAX": 0.0,
-   "BQ": 3.579,
+   "BQ": 2.623,
    "RANK_1": 8.0,
    "RANK_15": 6.5,
    "UCAP": 6.5,
@@ -128,19 +128,19 @@
    "QT": 8.0,
    "RANK_C": 10.0
   },
-  "k": 0.958,
+  "k": 0.948,
   "all": {
-   "n": 3579,
-   "logloss": 0.6571,
-   "brier": 0.2326,
-   "accuracy": 0.617,
-   "ties": 246
+   "n": 3588,
+   "logloss": 0.6575,
+   "brier": 0.2328,
+   "accuracy": 0.615,
+   "ties": 257
   },
   "display": [
-   -4.295,
-   1.5456
+   -4.2524,
+   1.5384
   ]
  },
- "last_accepted_test_logloss": 0.6564,
+ "last_accepted_test_logloss": 0.6553,
  "accepted": true
 }
