@@ -135,9 +135,9 @@ def decide(T,five,p_mkt_a,ko_a=0,ko_b=0,n_fav=99):
     """T={canonical row:[a,b]} (1-10). p_mkt_a = no-vig P(a) 0-1. Returns dict(side,conf,tech,net,flags) for v0.4.4 with the market odds factor,
     the symmetric KO marker (+/-.25 age_dev) and every other analyst factor 0. Pipeline = pipeline44 (near-tie -> ratings leader, v04(conf02c(net)), U5 floor); no lock boost, no guards."""
     RE=ratings_edge(T,5 if five else 3); tech=RE['tech'] if RE['usable'] else 0.0; M=RE['M'] if RE['usable'] else 0.0
-    fav='a' if p_mkt_a>=.5 else 'b'; sg=1 if fav=='a' else -1; pf=max(p_mkt_a,1-p_mkt_a)
+    fav=('a' if p_mkt_a>=.5 else 'b') if p_mkt_a is not None else 'a'; sg=1 if fav=='a' else -1; pf=max(p_mkt_a,1-p_mkt_a) if p_mkt_a is not None else 0.5
     fav_ko,dog_ko=(ko_a,ko_b) if fav=='a' else (ko_b,ko_a)
-    tot=dict(technical=sg*tech,exploit=0,habits=0,age_dev=0.25*(dog_ko>0)-0.25*(fav_ko>0),injuries=0,fight_week=0,odds=odds_edge(100*pf))   # toward the favourite
+    tot=dict(technical=sg*tech,exploit=0,habits=0,age_dev=0.25*(dog_ko>0)-0.25*(fav_ko>0),injuries=0,fight_week=0,odds=0.0 if p_mkt_a is None else odds_edge(100*pf))   # toward the favourite (odds=0 pre-odds)
     net=round(sum(W[k]*tot[k] for k in W),4); c0=conf02c(net); fav_side=net>=0; flags=[]
     if abs(net)<NEAR_TIE-1e-9:
         nonodds=net-W['odds']*tot['odds']; ml=sg*M
@@ -147,7 +147,7 @@ def decide(T,five,p_mkt_a,ko_a=0,ko_b=0,n_fav=99):
         c=v04(c0) if (fav_side==(net>=0) and abs(net)>1e-9 and c0!=50) else 50; flags.append('near-tie')
     else: c=v04(c0)
     side=fav if fav_side else ('b' if fav=='a' else 'a'); m=100*(pf if fav_side else 1-pf)
-    if fav_side and n_fav<=3 and c<=m-5: c=min(92,max(c,hu(m))); flags.append('U5')
+    if p_mkt_a is not None and fav_side and n_fav<=3 and c<=m-5: c=min(92,max(c,hu(m))); flags.append('U5')
     return dict(side=side,conf=int(c),tech=tech,net=round(net,4),flags=flags)
 def nm(s):
     import unicodedata
@@ -182,23 +182,23 @@ class Flag:
         return None
     def compute(self,iso,a,b,sa,sb,p_mkt_a,five,ko_a,ko_b,n_a,n_b,rows_a=None,rows_b=None):
         """Returns dict(side,conf,src,asof) or None. src: 'card' | 'tables' | 'est'. rows_* = data-ratings rows from v05_model.proxy() (est only)."""
-        if p_mkt_a is None: return None
+        po=(p_mkt_a is None)
         hit=self.card_bout(iso,a,b)
         if hit:
             x,sw,c=hit; side=x['side']; side={'a':'b','b':'a'}[side] if sw else side
-            return dict(side=side,conf=int(x['conf']),src='card',asof=(c.get('scored_at') or '')[:10])
+            return dict(side=side,conf=int(x['conf']),src='card',asof=(c.get('scored_at') or '')[:10],**({'pre_odds':True} if po else {}))
         ta,tb=self.table(a,sa),self.table(b,sb)
-        fav_n=(n_a if p_mkt_a>=.5 else n_b)
+        fav_n=((n_a if p_mkt_a>=.5 else n_b) if not po else 99)
         if ta and tb:
             T={k:[ta['rows'][k],tb['rows'][k]] for k in ROWSET if k in ta['rows'] and k in tb['rows']}
             if ratings_edge(T,5 if five else 3)['usable']:
                 r=decide(T,five,p_mkt_a,ko_a,ko_b,fav_n if fav_n is not None else 99)
                 src='est' if ta.get('est') or tb.get('est') else 'tables'   # prebuild tables stay estimated
-                return dict(side=r['side'],conf=r['conf'],src=src,asof=max([x for x in (ta.get('asof'),tb.get('asof')) if x],default=None))
+                return dict(side=r['side'],conf=r['conf'],src=src,asof=max([x for x in (ta.get('asof'),tb.get('asof')) if x],default=None),**({'pre_odds':True} if po else {}))
         if rows_a and rows_b:
             T={DATA_NAMES[k]:[rows_a[k],rows_b[k]] for k in DATA_NAMES if k in rows_a and k in rows_b}
             r=decide(T,five,p_mkt_a,ko_a,ko_b,fav_n if fav_n is not None else 99)
-            return dict(side=r['side'],conf=r['conf'],src='est',asof=None)
+            return dict(side=r['side'],conf=r['conf'],src='est',asof=None,**({'pre_odds':True} if po else {}))
         return None
 def selftest():
     import sys; here=os.path.abspath(os.path.join(HERE,'..'))

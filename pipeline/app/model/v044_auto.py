@@ -152,15 +152,16 @@ def v044_bout(fav,dog,date,p_fav,five,Tf=None,Td=None):
     ko=.25*(fd['last_ko_loss'] or fd['ko_365'])-.25*(ff['last_ko_loss'] or ff['ko_365'])
     slip=.25*slip_rule(fd,MP['SLIPP'])-.25*slip_rule(ff,MP['SLIPP'])
     lay=.25*(fd['layoff']>=365)-.25*(ff['layoff']>=365)
-    tot=dict(technical=tech,exploit=0,habits=0,age_dev=age+ko+slip,injuries=0,fight_week=lay,odds=odds_edge(p_fav))
+    tot=dict(technical=tech,exploit=0,habits=0,age_dev=age+ko+slip,injuries=0,fight_week=lay,odds=0.0 if p_fav is None else odds_edge(p_fav))
     net=round(sum(VF.W[k]*tot[k] for k in VF.W),4); c0=VF.conf02c(net); net_fav=net>=0
     if abs(net)<VF.NEAR_TIE-1e-9:
         nonodds=net-VF.W['odds']*tot['odds']
         fav_side=(M>0) if M!=0 else ((nonodds>0) if abs(nonodds)>1e-9 else True)
         c=VF.v04(c0) if (fav_side==net_fav and abs(net)>1e-9 and c0!=50) else 50
     else: fav_side=net_fav; c=VF.v04(c0)
-    m=100*(p_fav if fav_side else 1-p_fav)
-    if fav_side and ff['n']<=3 and c<=m-5: c=min(92,max(c,VF.hu(m)))
+    if p_fav is not None:
+        m=100*(p_fav if fav_side else 1-p_fav)
+        if fav_side and ff['n']<=3 and c<=m-5: c=min(92,max(c,VF.hu(m)))
     p_dog=1-c/100 if fav_side else c/100
     return dict(p_dog=p_dog,fav_side=fav_side,conf=int(c),tech=tech,net=net,table=T,last_used=max([x for x in (ff['_last'],fd['_last']) if x],default=None))
 def _full(rec):   # every row has an analyst value or an analyst-null after review -> usable even for a debutant
@@ -168,20 +169,20 @@ def _full(rec):   # every row has an analyst value or an analyst-null after revi
 def compute(iso,a,b,p_mkt_a,five,OV=None):
     """a, b = UFCStats (mirror) names; p_mkt_a = no-vig P(a) 0-1.
     Returns dict(side, conf, src='auto', asof, tables=[rec_a, rec_b]) or dict(insufficient=reason, tables=...) or None (no market)."""
-    if p_mkt_a is None or p_mkt_a in (0,1): return None
+    if p_mkt_a in (0,1): return None
     if not a or not b: return dict(insufficient='no UFCStats record',tables=None)
     OV=load_overrides() if OV is None else OV
     ra,rb=table_record(a,iso,b,OV),table_record(b,iso,a,OV)
     bad=[(n,rec['thin']) for n,rec in ((a,ra),(b,rb)) if rec['thin'] and not _full(rec)]
     if bad: return dict(insufficient='; '.join(f"{n.split()[-1]}: {r}" for n,r in bad),tables=[ra,rb])
-    fav_a=p_mkt_a>=.5; pf=max(p_mkt_a,1-p_mkt_a)
+    po=(p_mkt_a is None); fav_a=True if po else (p_mkt_a>=.5); pf=None if po else max(p_mkt_a,1-p_mkt_a)
     va,vb=usable_values(ra),usable_values(rb)
     pure=not any(x['src'].startswith('analyst') for rec in (ra,rb) for x in rec['rows'].values()) and not ra['reviewed'] and not rb['reviewed']
     (fav,dog,Tf,Td)=(a,b,va,vb) if fav_a else (b,a,vb,va)
     r=v044_bout(fav,dog,iso,pf,bool(five),None if pure else Tf,None if pure else Td)
     side=('a' if fav_a else 'b') if r['fav_side'] else ('b' if fav_a else 'a')
     assert r['last_used'] is None or r['last_used']<iso, 'future fight used'
-    return dict(side=side,conf=r['conf'],src='auto',asof=iso,tech=r['tech'],net=r['net'],last_used=r['last_used'],tables=[ra,rb])
+    return dict(side=side,conf=r['conf'],src='auto',asof=iso,tech=r['tech'],net=r['net'],last_used=r['last_used'],tables=[ra,rb],**({'pre_odds':True} if po else {}))
 
 # ---------------- self-check (run by picks.py before any auto number is shown) ----------------
 KNOWN=[('2026-10-24','Petr Yan','Merab Dvalishvili',.42,.65),('2026-11-21','Kevin Vallejos','Aljamain Sterling',.456,.70),

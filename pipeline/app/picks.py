@@ -179,20 +179,34 @@ for e in D['events']:
             print('v044 tag failed',b['a'],b['b'],repr(ex)); r=None
         if r: v['v44']=dict(side=r['side'],conf=r['conf'],src=r['src'],dis=bool(r['side']!=v['side']),asof=r.get('asof'),**({'rev':r['rev']} if r.get('rev') else {})); n44+=1
         else: v.pop('v44',None)
-# auto tables for upcoming bouts that have no pick yet (no betting market): tables + fill-in list only. v0.4.4 itself needs the market (odds factor), so no number until odds exist.
-for e in (D['events'] if AUTO_OK else []):   # self-check failed -> no auto tables either
+# pre-odds v0.4.4 + auto tables for upcoming bouts that have no pick yet (no betting market):
+# scored with odds=0 (display-only in toolkit; never stored in picks.json or graded until real odds arrive).
+n44po=0
+for e in D['events']:
     ts=e.get('ts')
     if not ts or NT>=ts: continue
     for b in e['bouts']:
+        k=e['iso']+'|'+pair(b); v=P.get(k)
+        if v and v.get('side') and v.get('mkt_a') is not None: continue   # already handled in the odds loop above
         fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
-        ma,mb=fa.get('mirror'),fb.get('mirror')
-        if not ma or not mb: continue
-        got=AUTO_T.get(e['iso']) or {}
-        if VA.nm(ma) in got and VA.nm(mb) in got: continue
-        if FLG.table(b['a'],b.get('sa')) and FLG.table(b['b'],b.get('sb')): continue   # analyst tables exist -> they win
+        r=None
         try:
-            for x,y,an in ((ma,mb,b['a']),(mb,ma,b['b'])): AUTO_T.setdefault(e['iso'],{})[VA.nm(x)]=dict(VA.table_record(x,e['iso'],y,OVR),app_name=an)
-        except Exception as ex: AUTO_SKIP.append(f"{b['a']} vs {b['b']} tables: {ex!r}")
+            args=(e['iso'],b['a'],b['b'],b.get('sa'),b.get('sb'),None,five_of(e,b),ko_last(fa),ko_last(fb),fa.get('ufc'),fb.get('ufc'))
+            args=args[:-2]+tuple(99 if x is None else x for x in args[-2:])
+            r=FLG.compute(*args)
+            if r is None and not AUTO_OK: b['_v44i']='auto build failed its self-check this run'; n44i+=1
+            elif r is None:
+                try: ra_=VA.compute(e['iso'],fa.get('mirror'),fb.get('mirror'),None,five_of(e,b),OVR)
+                except Exception as ex: ra_=dict(insufficient='auto build failed this run',tables=None); AUTO_SKIP.append(f"{b['a']} vs {b['b']}: {ex!r}")
+                if ra_ and ra_.get('tables'):
+                    for rec in ra_['tables']: AUTO_T.setdefault(e['iso'],{})[VA.nm(rec['name'])]=dict(rec,app_name=b['a'] if rec is ra_['tables'][0] else b['b'])
+                if ra_ and ra_.get('insufficient'): b['_v44i']=ra_['insufficient']; r=None; n44i+=1
+                elif ra_:
+                    rv=all(t['reviewed'] for t in ra_['tables'])
+                    r=dict(side=ra_['side'],conf=ra_['conf'],src='tables' if rv else 'auto',asof=ra_['asof'],pre_odds=True); n44a+=1
+        except Exception as ex:
+            AUTO_SKIP.append(f"{b['a']} vs {b['b']} pre-odds: {ex!r}"); r=None
+        if r: b['_v44']=r; n44po+=1
 # auto tables file (audit + the analyst's fill-in list): only written when this run built them; a failed run keeps the last good file
 if AUTO_T or not AUTO_SKIP:
     _at=dict(generated=NOW.isoformat(timespec='seconds'),note='auto (stats-built) v0.4.4 tables, per-field source tags; overrides: v044_overrides.json (v044_override.py)',
@@ -200,7 +214,7 @@ if AUTO_T or not AUTO_SKIP:
     _tmp=HERE+'/v044_auto_tables.json.tmp'; json.dump(_at,open(_tmp,'w'),indent=0,ensure_ascii=False); json.load(open(_tmp)); os.replace(_tmp,HERE+'/v044_auto_tables.json')
 if AUTO_SKIP: print('auto v0.4.4 skipped (no number shown):',AUTO_SKIP)
 os.makedirs(HERE+'/cache',exist_ok=True); json.dump(dict(skipped=AUTO_SKIP,numbered=n44a,insufficient=n44i,selftest=AUTO_OK),open(HERE+'/cache/auto_v044_report.json','w'),indent=1)
-print(f'auto v0.4.4: {n44a} bouts numbered, {n44i} insufficient data')
+print(f'auto v0.4.4: {n44a} bouts numbered ({n44po} pre-odds total), {n44i} insufficient data')
 # ---------------- 2. grade ----------------
 def find_result(v):
     for r in D.get('results',[]):
@@ -340,7 +354,7 @@ for e in D['events']:
         b['_iso']=e['iso']
         try: b['tk']=TKM.build(b,v,F,FLG,TH,LIVEC,mine=next(({'side':('a' if same(m['pick'],b['a']) else 'b'),'conf':m.get('conf')} for m in MPL if pair_key(m)==e['iso']+'|'+pair(b)),None))
         except Exception as ex: print('toolkit failed',b['a'],b['b'],repr(ex))
-        b.pop('_iso',None)
+        b.pop('_iso',None); b.pop('_v44',None); b.pop('_v44i',None)
 live={e['url'] for e in D['events']}
 for u in [u for u in CSd['events'] if u not in live]: CSd['events'].pop(u)
 CSd['moves']={k:v for k,v in CSd['moves'].items() if k[:10]>=(NOW.date()-dt.timedelta(days=3)).isoformat()}

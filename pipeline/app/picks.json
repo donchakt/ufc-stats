@@ -627,7 +627,7 @@
    "mkt_a": 42.7,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T11:30:27-06:00",
+   "computed_at": "2026-12-17T16:58:21-06:00",
    "result": null,
    "est_a": 45.3,
    "flag": null,
@@ -672,7 +672,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T11:30:27-06:00",
+   "computed_at": "2026-12-17T16:58:21-06:00",
    "result": null,
    "est_a": 72.5,
    "flag": null,
@@ -717,7 +717,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T11:30:27-06:00",
+   "computed_at": "2026-12-17T16:58:21-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -729,7 +729,7 @@
     "b70": 0.3576,
     "flagb5": 0.3861,
     "flagb5h": 0.3942,
-    "hit_d": 0.1549,
+    "hit_d": 0.155,
     "vb": 0.394,
     "rb": 0.3959
    },
@@ -738,7 +738,7 @@
    "est_gapage": 40.5,
    "z_v05": -0.6414,
    "est_sd": 42.3,
-   "hit_d": 0.1549,
+   "hit_d": 0.155,
    "v44": {
     "side": "b",
     "conf": 80,
@@ -1389,7 +1389,7 @@
    "mkt_a": 55.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T11:30:27-06:00",
+   "computed_at": "2026-12-17T16:58:21-06:00",
    "result": null,
    "est_a": 49.6,
    "flag": null,
@@ -1401,7 +1401,7 @@
     "b70": 0.4734,
     "flagb5": 0.4594,
     "flagb5h": 0.4768,
-    "hit_d": 0.3186,
+    "hit_d": 0.3185,
     "vb": 0.5363,
     "rb": 0.5255
    },
@@ -1410,7 +1410,7 @@
    "est_gapage": 46.5,
    "z_v05": -0.5312,
    "est_sd": 46.5,
-   "hit_d": 0.3186,
+   "hit_d": 0.3185,
    "v44": {
     "side": "b",
     "conf": 50,
@@ -1450,7 +1450,7 @@
     "G2"
    ],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T11:30:27-06:00",
+   "computed_at": "2026-12-17T16:58:21-06:00",
    "result": null,
    "est_a": 37.4,
    "flag": null,
@@ -1509,7 +1509,7 @@
    "mkt_a": 48.4,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T11:30:27-06:00",
+   "computed_at": "2026-12-17T16:58:21-06:00",
    "result": null,
    "est_a": 31.3,
    "flag": "b",
@@ -1521,7 +1521,7 @@
     "b70": 0.4272,
     "flagb5": 0.4322,
     "flagb5h": 0.2347,
-    "hit_d": -4.1431,
+    "hit_d": -4.1429,
     "vb": 0.372,
     "rb": 0.4597
    },
@@ -1530,7 +1530,7 @@
    "est_gapage": 29.3,
    "z_v05": -0.4368,
    "est_sd": 29.1,
-   "hit_d": -4.1431,
+   "hit_d": -4.1429,
    "v44": {
     "side": "a",
     "conf": 70,
@@ -1604,7 +1604,7 @@
    "pending": 0
   }
  },
- "updated": "2026-12-17T11:30:27-06:00",
+ "updated": "2026-12-17T16:58:21-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,

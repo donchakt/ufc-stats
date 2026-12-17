@@ -40,11 +40,15 @@ def build(b,v,F,FLG,TH,live,mine=None):
     fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
     od=b.get('odds') or [None]*10; pm=od[9] if len(od)>9 and od[9] is not None else b.get('mkt')
     p50=b.get('p50'); tk=dict(m=None if pm is None else round(pm),s=None if p50 is None else round(p50),p=None,u=None,v=None,th=[thin(fa) if fa else 'debut',thin(fb) if fb else 'debut'])
+    v4=(v.get('v44') if v and v.get('side') else None) or b.get('_v44')
+    v4i=(v.get('v44i') if v and v.get('side') else None) or b.get('_v44i')
     if v and v.get('side'):
         tk['p']=round(100*v['p_a']); tk['u']=v.get('used')
-        v4=v.get('v44')
-        if v4: tk['v']=[v4['conf'] if v4['side']=='a' else 100-v4['conf'],{'est':0,'tables':1,'card':2,'auto':3}.get(v4['src'],0)]
-        if not v4 and v.get('v44i'): tk['vi']=['thin',v['v44i']]   # 'insufficient data' (debut etc.) - no number, never a guess
+    if v4:
+        tk['v']=[v4['conf'] if v4['side']=='a' else 100-v4['conf'],{'est':0,'tables':1,'card':2,'auto':3}.get(v4['src'],0)]
+        if v4.get('pre_odds'): tk['po']=1
+    elif v4i:
+        tk['vi']=['thin',v4i]   # 'insufficient data' (debut etc.) - no number, never a guess
     # agreement pattern + its past record
     if pm is not None and pm!=50 and v and v.get('side') and tk['v']:
         fav='a' if pm>50 else 'b'; v4s=v['v44']['side']
@@ -61,6 +65,7 @@ def build(b,v,F,FLG,TH,live,mine=None):
     N=FLG.D.get('notes') or {}
     if ta and tb:
         tk['ed']=[edges(ta['rows'],tb['rows']),edges(tb['rows'],ta['rows'])]; tk['est']=1 if (ta.get('est') or tb.get('est')) else 0
+        tk['tr']=[[LAB.get(r,r.title()),ta['rows'].get(r),tb['rows'].get(r),'',''] for r in LAB if r in ta['rows'] or r in tb['rows']]
     else:
         tk['tb']=0
         AT=(AUTO.get(b.get('_iso') or '') or {})
