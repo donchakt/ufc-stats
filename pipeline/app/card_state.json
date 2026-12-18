@@ -452,16 +452,18 @@
      "sa": "mike-davis",
      "sb": "richie-miranda",
      "first": "2026-12-16"
-    },
+    }
+   },
+   "gone": {
     "allen frye|anthony wint": {
      "a": "Anthony Wint",
      "b": "Allen Frye Jr.",
      "sa": "anthony-wint",
      "sb": "allen-frye-jr",
-     "first": "2026-12-17"
+     "first": "2026-12-17",
+     "on": "2026-12-18"
     }
-   },
-   "gone": {}
+   }
   },
   "https://www.ufc.com/event/ufc-fight-night-february-27-2027": {
    "first": "2026-12-07",
