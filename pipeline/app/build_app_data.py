@@ -290,6 +290,8 @@ for s in card_slugs+ranked+roster+['@'+n for n in nopage]:
     a['ufc']=len(allf)
     a['stats']=st
     a['last6']=[[f['date'].isoformat(),f['opp'],f['res'],short_m(f['meth']),f['rd'],f['tm'],short_ev(f['ev'])] for f in allf[:6]]
+    # Full UFC fight history (display only, fighter profile 'show more'): same rows as last6, every UFC fight. Models keep using last6.
+    a['hist']=[[f['date'].isoformat(),f['opp'],f['res'],short_m(f['meth']),f['rd'],f['tm'],short_ev(f['ev'])] for f in allf]
     if s in RANK:
         a['rank']=RK.rank_label(RANK[s],a.get('div'))
     a['card']=s in card_slugs

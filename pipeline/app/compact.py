@@ -1,5 +1,5 @@
 """Pack app-data.json into compact arrays for the Page and the HTML app.
-compact(page=True): card fighters keep 6 fights, other ranked fighters keep 3 (size limit); HTML keeps 6 for everyone."""
+compact(page=True): card fighters keep 6 fights, other ranked fighters keep 3 (size limit); HTML keeps every UFC fight (profile shows the last 6 + a 'show more' toggle)."""
 import json,os
 HERE=os.path.dirname(os.path.abspath(__file__))
 SK=['slpm','acc','sapm','def','tdavg','tdacc','tddef','subavg']
@@ -24,10 +24,14 @@ def compact(page=True):
     for s_ in slugs:
         for x in (F[s_].get('last6') or []):
             ev(x[6])
+    for s_ in slugs:   # older fights (full history) get their event names after the last6 ones, so existing indices stay put
+        for x in (F[s_].get('hist') or []):
+            ev(x[6])
     def disp_fights(f,keep):
         """UFC last6 plus DWCS bouts for the profile list. Watch / badges still use last6 only."""
         rows=[]
-        for x in (f.get('last6') or [])[:keep]:
+        src=(f.get('hist') or f.get('last6') or []) if not page else (f.get('last6') or [])   # HTML app: every UFC fight (profile shows 6 + 'show more')
+        for x in src[:keep]:
             rows.append((x[0],x,''))
         for x in (f.get('dwcs') or []):
             rows.append((x[0],x,'DWCS'))
@@ -37,7 +41,7 @@ def compact(page=True):
     rows=[]
     for s in slugs:
         f=F[s]; st=f.get('stats') or {}; r=f.get('rating')
-        keep=6 if (f['card'] or not page) else 3
+        keep=10**6 if not page else 6 if f['card'] else 3   # HTML app keeps every UFC fight; the Page keeps 6 / 3
         fights=';'.join('|'.join(str(v) for v in [x[0],x[1],x[2],x[3],x[4],x[5],ev(x[6])]+([] if page else [oix(x[1])])+([org] if org else [])) for _,x,org in disp_fights(f,keep))
         rows.append([s,f['name'],f.get('nick') or 0,f['div'].replace(' Division','').replace("Women's ","W ") or 0,f.get('rec') or 0,
             f.get('stance') or 0,num(f.get('ht')) or 0,num(f.get('reach')) or 0,f.get('dob') or f.get('age') or 0,f.get('rank') or 0,f['ufc'],

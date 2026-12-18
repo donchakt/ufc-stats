@@ -261,6 +261,15 @@ record['v44']=dict(**tally(dis,lambda v:v['v44']['side']),live=wl(dis),est=sum(1
                    pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result') and (v.get('v44') or {}).get('dis')))
 fl_=[v for v in cnt if v.get('flag') in ('a','b')]
 record['flag']=dict(**tally(fl_,lambda v:v['flag']),pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result') and v.get('flag') in ('a','b')))
+# Picks model + v0.4.4 flags (Dec 17, 2026, tdizzy pt570u): same counted fights as the picks model, but on every fight where
+# v0.4.4 disagrees with the pick (the '0.4.4 disagrees' flag) the v0.4.4 side is used instead. A v0.4.4 lean of exactly 50%
+# still names one side, so it counts as a flag and is followed like any other disagreement (e.g. Angela Hill 50% at UFC 335).
+# Fights where v0.4.4 agrees, or has no number, keep the picks model's pick.
+def plus_side(v): v44=v.get('v44') or {}; return v44['side'] if v44.get('dis') else v['side']
+pw=sum(1 for v in cnt if v['winner']==plus_side(v))
+record['plus44']=dict(w=pw,l=len(cnt)-pw,flips=len(dis),flip_w=sum(1 for v in dis if v['winner']==v['v44']['side']),
+                      tie50=sum(1 for v in dis if v['v44'].get('conf')==50),
+                      pending=sum(1 for v in P.values() if v.get('frozen_at') and not v.get('result') and v['ev_iso']>=START))
 # ---------------- 3b. tdizzy's own picks (my_picks.json), graded beside the models ----------------
 MPL=load(HERE+'/my_picks.json',{'picks':[]})['picks']; MG=ST.setdefault('mine',{})
 def side_name(v,s): return v['a'] if s=='a' else v['b']
