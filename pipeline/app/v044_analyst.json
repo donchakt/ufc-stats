@@ -410,6 +410,37 @@
     ]
    ]
   },
+  "allen-frye-jr": {
+   "hab": [
+    [
+     "Right-hand power: four right hands to the jaw put Harris down",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Presses opponents to the cage when losing striking exchanges, more to survive than to damage",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Fades late: output dropped each round vs Pat",
+     [
+      "stats"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "21-day medical suspension after the Harris fight (Oct 10, 2026) for an absorbed leg kick and head punches; routine, expired Oct…",
+     "low",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
   "amir-albazi": {
    "hab": [
     [
@@ -441,6 +472,29 @@
      ]
     ]
    ]
+  },
+  "anthony-wint": {
+   "hab": [
+    [
+     "Fast starter: finishes in the first round (last 5 wins all in R1; 0:34 DWCS, 0:23 vs Armand)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Uses feints, then commits to power punches or wrestling (feints before the Armand barrage; lots of feints vs Chatman)",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Chains takedowns: kept working after Chatman defended the first shot, hit a single leg at the fence",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": []
   },
   "arnold-allen": {
    "asof": "2026-10-20",
@@ -4364,6 +4418,29 @@
    },
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
+  "allen-frye-jr": {
+   "asof": "2026-12-17",
+   "name": "Allen Frye Jr.",
+   "rows": {
+    "body work": 6.0,
+    "cardio": 4.0,
+    "clinch": 7.0,
+    "composure": 5.0,
+    "durability": 6.0,
+    "fight iq": 5.0,
+    "footwork": 4.0,
+    "get-ups": 9.0,
+    "kicks": 7.0,
+    "leg-kick defence": 5.0,
+    "range": 7.0,
+    "striking defence": 3.0,
+    "striking offence": 7.0,
+    "subs offence": 4.0,
+    "top control": 6.0,
+    "wrestling offence": 4.0
+   },
+   "sec": "Analyst review — upcoming cards (2026-12-17)"
+  },
   "amir-albazi": {
    "asof": "2026-12-06",
    "name": "Amir Albazi",
@@ -4465,6 +4542,26 @@
     "td defence": 5.0,
     "top control": 5.0,
     "wrestling offence": 6.0
+   },
+   "sec": "Analyst review — upcoming cards (2026-12-17)"
+  },
+  "anthony-wint": {
+   "asof": "2026-12-17",
+   "name": "Anthony Wint",
+   "rows": {
+    "body work": 7.0,
+    "cardio": 5.0,
+    "durability": 6.0,
+    "fight iq": 6.0,
+    "get-ups": 7.0,
+    "kicks": 6.0,
+    "range": 6.0,
+    "striking defence": 8.0,
+    "striking offence": 7.0,
+    "subs offence": 8.0,
+    "td defence": 6.0,
+    "top control": 8.0,
+    "wrestling offence": 7.0
    },
    "sec": "Analyst review — upcoming cards (2026-12-17)"
   },
