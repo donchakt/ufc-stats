@@ -627,7 +627,7 @@
    "mkt_a": 42.7,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T16:58:21-06:00",
+   "computed_at": "2026-12-17T20:21:31-06:00",
    "result": null,
    "est_a": 45.3,
    "flag": null,
@@ -672,7 +672,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T16:58:21-06:00",
+   "computed_at": "2026-12-17T20:21:31-06:00",
    "result": null,
    "est_a": 72.5,
    "flag": null,
@@ -697,9 +697,9 @@
    "v44": {
     "side": "a",
     "conf": 85,
-    "src": "est",
+    "src": "tables",
     "dis": false,
-    "asof": "2026-12-06"
+    "asof": "2026-12-17"
    }
   },
   "2027-02-06|bogdan guskov|robert whittaker": {
@@ -717,7 +717,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T16:58:21-06:00",
+   "computed_at": "2026-12-17T20:21:31-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -742,9 +742,9 @@
    "v44": {
     "side": "b",
     "conf": 80,
-    "src": "est",
+    "src": "tables",
     "dis": false,
-    "asof": "2026-12-06"
+    "asof": "2026-12-17"
    }
   },
   "2026-12-05|anvarbek daniyalbekov|robert bryczek": {
@@ -1389,7 +1389,7 @@
    "mkt_a": 55.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T16:58:21-06:00",
+   "computed_at": "2026-12-17T20:21:31-06:00",
    "result": null,
    "est_a": 49.6,
    "flag": null,
@@ -1413,24 +1413,10 @@
    "hit_d": 0.3185,
    "v44": {
     "side": "b",
-    "conf": 50,
-    "src": "auto",
+    "conf": 83,
+    "src": "tables",
     "dis": false,
-    "asof": "2027-02-20",
-    "rev": [
-     [
-      12,
-      0,
-      7,
-      0
-     ],
-     [
-      12,
-      0,
-      7,
-      0
-     ]
-    ]
+    "asof": "2026-12-17"
    }
   },
   "2027-02-20|jorge masvidal|mike perry": {
@@ -1450,7 +1436,7 @@
     "G2"
    ],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T16:58:21-06:00",
+   "computed_at": "2026-12-17T20:21:31-06:00",
    "result": null,
    "est_a": 37.4,
    "flag": null,
@@ -1474,24 +1460,10 @@
    "hit_d": 0.338,
    "v44": {
     "side": "a",
-    "conf": 60,
-    "src": "auto",
+    "conf": 58,
+    "src": "tables",
     "dis": true,
-    "asof": "2027-02-20",
-    "rev": [
-     [
-      12,
-      0,
-      7,
-      0
-     ],
-     [
-      12,
-      0,
-      7,
-      0
-     ]
-    ]
+    "asof": "2026-12-17"
    }
   },
   "2027-01-16|steve garcia|yair rodriguez": {
@@ -1509,7 +1481,7 @@
    "mkt_a": 48.4,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-17T16:58:21-06:00",
+   "computed_at": "2026-12-17T20:21:31-06:00",
    "result": null,
    "est_a": 31.3,
    "flag": "b",
@@ -1604,7 +1576,7 @@
    "pending": 0
   }
  },
- "updated": "2026-12-17T16:58:21-06:00",
+ "updated": "2026-12-17T20:21:31-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,
