@@ -4261,30 +4261,31 @@
    "sec": "Analyst review — UFC 335 post-fight story review (2026-12-17)"
   },
   "alex-perez": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "Alex Perez",
    "rows": {
-    "body work": 5.0,
-    "cardio": 6.0,
-    "clinch": 6.0,
+    "body work": 6.0,
+    "cardio": 5.0,
+    "clinch": 7.0,
     "composure": 6.0,
     "durability": 5.0,
     "fight iq": 6.0,
     "footwork": 6.0,
     "get-ups": 6.0,
     "jab": 5.0,
-    "kicks": 5.0,
+    "kicks": 7.0,
+    "leg-kick defence": 5.0,
     "range": 4.0,
     "scrambles": 6.0,
     "striking defence": 6.0,
-    "striking offence": 7.0,
+    "striking offence": 6.0,
     "subs defence": 4.0,
-    "subs offence": 7.0,
+    "subs offence": 6.0,
     "td defence": 7.0,
     "top control": 6.0,
     "wrestling offence": 7.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "alexander-volkanovski": {
    "asof": "2026-12-06",
@@ -5375,30 +5376,31 @@
    "sec": "Analyst profile — prebuild (est.) 2026-12-06"
   },
   "carlos-prates": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "carlos-prates",
    "rows": {
     "body work": 8.0,
-    "cardio": 7.0,
-    "clinch": 7.0,
+    "cardio": 8.0,
+    "clinch": 5.0,
     "composure": 8.0,
-    "durability": 7.0,
+    "durability": 8.0,
     "fight iq": 7.0,
     "footwork": 7.0,
     "get-ups": 6.0,
     "jab": 7.0,
-    "kicks": 9.0,
+    "kicks": 8.0,
+    "leg-kick defence": 3.0,
     "range": 9.0,
     "scrambles": 6.0,
-    "striking defence": 5.0,
+    "striking defence": 6.0,
     "striking offence": 9.0,
     "subs defence": 6.0,
     "subs offence": 4.0,
-    "td defence": 6.0,
+    "td defence": 7.0,
     "top control": 4.0,
     "wrestling offence": 2.0
    },
-   "sec": "Scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "carlos-vera": {
    "asof": "2026-12-17",
@@ -5940,30 +5942,31 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "daniel-rodriguez": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "daniel-rodriguez",
    "rows": {
-    "body work": 6.0,
-    "cardio": 7.0,
+    "body work": 8.0,
+    "cardio": 8.0,
     "clinch": 4.0,
     "composure": 6.0,
-    "durability": 4.0,
+    "durability": 3.0,
     "fight iq": 6.0,
     "footwork": 5.0,
     "get-ups": 5.0,
     "jab": 6.0,
-    "kicks": 6.0,
+    "kicks": 7.0,
+    "leg-kick defence": 4.0,
     "range": 6.0,
     "scrambles": 5.0,
     "striking defence": 5.0,
     "striking offence": 8.0,
     "subs defence": 5.0,
     "subs offence": 4.0,
-    "td defence": 5.0,
+    "td defence": 6.0,
     "top control": 3.0,
     "wrestling offence": 2.0
    },
-   "sec": "Scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "daniel-santos": {
    "asof": "2026-12-06",
@@ -6550,11 +6553,11 @@
    "sec": "Analyst review — upcoming cards (2026-12-17)"
   },
   "gabriel-bonfim": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "gabriel-bonfim",
    "rows": {
-    "body work": 4.0,
-    "cardio": 7.0,
+    "body work": 6.0,
+    "cardio": 8.0,
     "clinch": 6.0,
     "composure": 7.0,
     "durability": 6.0,
@@ -6563,17 +6566,18 @@
     "get-ups": 6.0,
     "jab": 7.0,
     "kicks": 8.0,
+    "leg-kick defence": 5.0,
     "range": 6.0,
     "scrambles": 7.0,
     "striking defence": 8.0,
     "striking offence": 8.0,
     "subs defence": 7.0,
-    "subs offence": 9.0,
-    "td defence": 7.0,
+    "subs offence": 8.0,
+    "td defence": 8.0,
     "top control": 6.0,
     "wrestling offence": 7.0
    },
-   "sec": "Scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "gabriel-lorenco": {
    "asof": "2026-12-06",
@@ -7221,10 +7225,10 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "jamall-emmers": {
-   "asof": "2026-10-20",
+   "asof": "2026-12-19",
    "name": "jamall-emmers",
    "rows": {
-    "body work": 7.0,
+    "body work": 8.0,
     "cardio": 6.0,
     "clinch": 7.0,
     "composure": 6.0,
@@ -7233,7 +7237,8 @@
     "footwork": 6.0,
     "get-ups": 6.0,
     "jab": 6.0,
-    "kicks": 5.0,
+    "kicks": 6.0,
+    "leg-kick defence": 5.0,
     "range": 7.0,
     "scrambles": 6.0,
     "striking defence": 6.0,
@@ -7244,7 +7249,7 @@
     "top control": 7.0,
     "wrestling offence": 7.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "jaqueline-amorim": {
    "asof": "2026-12-17",
@@ -7534,12 +7539,12 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "joanderson-brito": {
-   "asof": "2026-10-20",
+   "asof": "2026-12-19",
    "name": "joanderson-brito",
    "rows": {
     "body work": 4.0,
-    "cardio": 5.0,
-    "clinch": 6.0,
+    "cardio": 6.0,
+    "clinch": 4.0,
     "composure": 6.0,
     "durability": 8.0,
     "fight iq": 6.0,
@@ -7547,17 +7552,18 @@
     "get-ups": 4.0,
     "jab": 3.0,
     "kicks": 7.0,
+    "leg-kick defence": 7.0,
     "range": 5.0,
     "scrambles": 7.0,
     "striking defence": 4.0,
-    "striking offence": 6.0,
+    "striking offence": 7.0,
     "subs defence": 7.0,
     "subs offence": 8.0,
     "td defence": 6.0,
     "top control": 7.0,
-    "wrestling offence": 7.0
+    "wrestling offence": 8.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "joaquin-buckley": {
    "asof": null,
@@ -7934,30 +7940,31 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "joshua-van": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "Joshua Van",
    "rows": {
-    "body work": 7.0,
-    "cardio": 9.0,
-    "clinch": 6.0,
+    "body work": 8.0,
+    "cardio": 10.0,
+    "clinch": 8.0,
     "composure": 9.0,
-    "durability": 7.0,
+    "durability": 8.0,
     "fight iq": 8.0,
     "footwork": 8.0,
     "get-ups": 9.0,
     "jab": 8.0,
     "kicks": 6.0,
+    "leg-kick defence": 4.0,
     "range": 7.0,
     "scrambles": 8.0,
     "striking defence": 6.0,
     "striking offence": 10.0,
-    "subs defence": 7.0,
+    "subs defence": 8.0,
     "subs offence": 4.0,
-    "td defence": 6.0,
+    "td defence": 7.0,
     "top control": 5.0,
     "wrestling offence": 2.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "josiane-nunes": {
    "asof": "2026-12-17",
@@ -8942,30 +8949,31 @@
    "sec": "Analyst review — UFC 335 post-fight story review (2026-12-17)"
   },
   "manel-kape": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "Manel Kape",
    "rows": {
-    "body work": 5.0,
+    "body work": 7.0,
     "cardio": 7.0,
-    "clinch": 5.0,
+    "clinch": 6.0,
     "composure": 8.0,
-    "durability": 7.0,
+    "durability": 8.0,
     "fight iq": 7.0,
     "footwork": 7.0,
     "get-ups": 6.0,
     "jab": 6.0,
     "kicks": 6.0,
+    "leg-kick defence": 5.0,
     "range": 7.0,
     "scrambles": 6.0,
     "striking defence": 7.0,
     "striking offence": 9.0,
     "subs defence": 7.0,
     "subs offence": 5.0,
-    "td defence": 7.0,
+    "td defence": 8.0,
     "top control": 6.0,
     "wrestling offence": 3.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "manolo-zecchini": {
    "asof": "2026-12-17",
@@ -9429,19 +9437,20 @@
    "sec": "Analyst review — upcoming cards (2026-12-17)"
   },
   "michael-morales": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "michael-morales",
    "rows": {
     "body work": 4.0,
-    "cardio": 6.0,
-    "clinch": 6.0,
+    "cardio": 7.0,
+    "clinch": 7.0,
     "composure": 8.0,
-    "durability": 7.0,
+    "durability": 8.0,
     "fight iq": 7.0,
     "footwork": 7.0,
     "get-ups": 6.0,
     "jab": 9.0,
-    "kicks": 5.0,
+    "kicks": 6.0,
+    "leg-kick defence": 6.0,
     "range": 9.0,
     "scrambles": 6.0,
     "striking defence": 7.0,
@@ -9450,9 +9459,9 @@
     "subs offence": 3.0,
     "td defence": 9.0,
     "top control": 6.0,
-    "wrestling offence": 5.0
+    "wrestling offence": 4.0
    },
-   "sec": "Scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "michelle-montague": {
    "asof": "2026-12-17",
@@ -9482,30 +9491,31 @@
    "sec": "Analyst review — UFC 335 post-fight story review (2026-12-17)"
   },
   "mickey-gall": {
-   "asof": "2026-12-06",
+   "asof": "2026-12-19",
    "name": "Mickey Gall",
    "rows": {
     "body work": 5.0,
     "cardio": 5.0,
-    "clinch": 3.0,
+    "clinch": 4.0,
     "composure": 5.0,
     "durability": 4.0,
-    "fight iq": 5.0,
+    "fight iq": 4.0,
     "footwork": 5.0,
-    "get-ups": 6.0,
-    "jab": 6.0,
-    "kicks": 5.0,
-    "range": 7.0,
+    "get-ups": 5.0,
+    "jab": 5.0,
+    "kicks": 3.0,
+    "leg-kick defence": 5.0,
+    "range": 5.0,
     "scrambles": 5.0,
     "striking defence": 4.0,
-    "striking offence": 6.0,
-    "subs defence": 5.0,
-    "subs offence": 8.0,
-    "td defence": 5.0,
+    "striking offence": 5.0,
+    "subs defence": 6.0,
+    "subs offence": 7.0,
+    "td defence": 4.0,
     "top control": 5.0,
-    "wrestling offence": 3.0
+    "wrestling offence": 4.0
    },
-   "sec": "Analyst profile — stats refresh 2026-12-06"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "mike-davis": {
    "asof": "2026-12-17",
@@ -9606,31 +9616,31 @@
    "sec": "Analyst profile — prebuild (est.) 2026-12-17"
   },
   "mitch-raposo": {
-   "asof": "2026-12-06",
+   "asof": "2026-12-19",
    "name": "Mitch Raposo",
    "rows": {
-    "body work": 4.0,
+    "body work": 6.0,
     "cardio": 7.0,
-    "clinch": 6.0,
+    "clinch": 4.0,
     "composure": 7.0,
-    "durability": 7.0,
+    "durability": 6.0,
     "fight iq": 6.0,
     "footwork": 5.0,
     "get-ups": 7.0,
     "jab": 4.0,
-    "kicks": 2.0,
+    "kicks": 3.0,
     "leg-kick defence": 3.0,
     "range": 4.0,
     "scrambles": 6.0,
     "striking defence": 6.0,
-    "striking offence": 4.0,
+    "striking offence": 5.0,
     "subs defence": 6.0,
     "subs offence": 4.0,
-    "td defence": 8.0,
+    "td defence": 7.0,
     "top control": 5.0,
     "wrestling offence": 6.0
    },
-   "sec": "Analyst profile — stats refresh 2026-12-06"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "modestas-bukauskas": {
    "asof": "2026-12-17",
@@ -9784,56 +9794,57 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "neil-magny": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "neil-magny",
    "rows": {
-    "body work": 5.0,
-    "cardio": 9.0,
-    "clinch": 7.0,
+    "body work": 6.0,
+    "cardio": 8.0,
+    "clinch": 8.0,
     "composure": 8.0,
     "durability": 5.0,
     "fight iq": 7.0,
     "footwork": 6.0,
     "get-ups": 7.0,
     "jab": 6.0,
-    "kicks": 5.0,
+    "kicks": 4.0,
+    "leg-kick defence": 5.0,
     "range": 8.0,
     "scrambles": 6.0,
     "striking defence": 6.0,
     "striking offence": 5.0,
     "subs defence": 4.0,
     "subs offence": 6.0,
-    "td defence": 4.0,
+    "td defence": 5.0,
     "top control": 6.0,
     "wrestling offence": 6.0
    },
-   "sec": "Scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "nick-klein": {
-   "asof": "2026-12-06",
+   "asof": "2026-12-19",
    "name": "Nick Klein",
    "rows": {
     "body work": 4.0,
-    "cardio": 4.0,
-    "clinch": 5.0,
-    "composure": 5.0,
-    "durability": 2.0,
-    "fight iq": 5.0,
+    "cardio": 3.0,
+    "clinch": 4.0,
+    "composure": 3.0,
+    "durability": 3.0,
+    "fight iq": 4.0,
     "footwork": 5.0,
     "get-ups": 4.0,
-    "jab": 6.0,
-    "kicks": 7.0,
-    "range": 7.0,
-    "scrambles": 5.0,
-    "striking defence": 2.0,
-    "striking offence": 2.0,
-    "subs defence": 1.0,
-    "subs offence": 6.0,
-    "td defence": 4.0,
+    "kicks": 6.0,
+    "leg-kick defence": 5.0,
+    "range": 5.0,
+    "scrambles": 4.0,
+    "striking defence": 3.0,
+    "striking offence": 4.0,
+    "subs defence": 4.0,
+    "subs offence": 5.0,
+    "td defence": 5.0,
     "top control": 6.0,
-    "wrestling offence": 9.0
+    "wrestling offence": 7.0
    },
-   "sec": "Analyst profile — stats refresh 2026-12-06"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "nicolle-caliari": {
    "asof": "2026-12-06",
@@ -10075,39 +10086,35 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "ollie-schmid": {
-   "asof": "2026-12-06",
+   "asof": "2026-12-19",
    "name": "Ollie Schmid",
    "rows": {
-    "body work": 5.0,
-    "cardio": 5.0,
-    "clinch": 4.0,
-    "composure": 5.0,
-    "durability": 3.0,
-    "fight iq": 5.0,
+    "body work": 7.0,
+    "cardio": 6.0,
+    "clinch": 5.0,
+    "composure": 6.0,
+    "durability": 4.0,
+    "fight iq": 6.0,
     "footwork": 6.0,
-    "get-ups": 5.0,
     "jab": 5.0,
     "kicks": 5.0,
-    "leg-kick defence": 2.0,
-    "range": 6.0,
-    "scrambles": 4.0,
-    "striking defence": 2.0,
+    "leg-kick defence": 3.0,
+    "range": 5.0,
+    "striking defence": 4.0,
     "striking offence": 6.0,
-    "subs defence": 5.0,
     "subs offence": 4.0,
-    "td defence": 5.0,
     "top control": 4.0,
     "wrestling offence": 4.0
    },
-   "sec": "Analyst profile — stats refresh 2026-12-06"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "pat-sabatini": {
-   "asof": "2026-10-20",
+   "asof": "2026-12-19",
    "name": "pat-sabatini",
    "rows": {
     "body work": 4.0,
     "cardio": 8.0,
-    "clinch": 7.0,
+    "clinch": 5.0,
     "composure": 7.0,
     "durability": 4.0,
     "fight iq": 7.0,
@@ -10115,17 +10122,18 @@
     "get-ups": 6.0,
     "jab": 3.0,
     "kicks": 3.0,
+    "leg-kick defence": 7.0,
     "range": 4.0,
     "scrambles": 7.0,
     "striking defence": 6.0,
-    "striking offence": 3.0,
+    "striking offence": 4.0,
     "subs defence": 8.0,
     "subs offence": 7.0,
     "td defence": 6.0,
     "top control": 10.0,
     "wrestling offence": 8.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "patricio-pitbull": {
    "asof": "2026-10-20",
@@ -10989,30 +10997,31 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "sean-brady": {
-   "asof": null,
+   "asof": "2026-12-19",
    "name": "sean-brady",
    "rows": {
     "body work": 3.0,
     "cardio": 9.0,
-    "clinch": 7.0,
+    "clinch": 5.0,
     "composure": 7.0,
     "durability": 5.0,
     "fight iq": 8.0,
     "footwork": 6.0,
     "get-ups": 6.0,
     "jab": 5.0,
-    "kicks": 5.0,
+    "kicks": 7.0,
+    "leg-kick defence": 6.0,
     "range": 4.0,
     "scrambles": 8.0,
     "striking defence": 6.0,
     "striking offence": 6.0,
     "subs defence": 9.0,
     "subs offence": 9.0,
-    "td defence": 8.0,
+    "td defence": 9.0,
     "top control": 10.0,
     "wrestling offence": 9.0
    },
-   "sec": "Scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "sean-clancy-jr": {
    "asof": "2026-12-17",
@@ -11330,19 +11339,20 @@
    "sec": "Skill scores (1-10)"
   },
   "steve-garcia": {
-   "asof": "2026-10-20",
+   "asof": "2026-12-19",
    "name": "steve-garcia",
    "rows": {
-    "body work": 6.0,
+    "body work": 7.0,
     "cardio": 6.0,
     "clinch": 5.0,
     "composure": 6.0,
-    "durability": 5.0,
+    "durability": 4.0,
     "fight iq": 6.0,
     "footwork": 7.0,
     "get-ups": 5.0,
     "jab": 7.0,
     "kicks": 6.0,
+    "leg-kick defence": 7.0,
     "range": 9.0,
     "scrambles": 5.0,
     "striking defence": 7.0,
@@ -11353,7 +11363,7 @@
     "top control": 6.0,
     "wrestling offence": 3.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "steven-asplund": {
    "asof": "2026-12-17",
@@ -11730,31 +11740,31 @@
    "sec": "Analyst profile — stats refresh 2026-12-06"
   },
   "thomas-petersen": {
-   "asof": "2026-12-06",
+   "asof": "2026-12-19",
    "name": "Thomas Petersen",
    "rows": {
-    "body work": 5.0,
+    "body work": 6.0,
     "cardio": 8.0,
-    "clinch": 6.0,
-    "composure": 5.0,
-    "durability": 4.0,
-    "fight iq": 5.0,
+    "clinch": 5.0,
+    "composure": 7.0,
+    "durability": 5.0,
+    "fight iq": 6.0,
     "footwork": 5.0,
     "get-ups": 6.0,
     "jab": 5.0,
-    "kicks": 1.0,
+    "kicks": 2.0,
     "leg-kick defence": 7.0,
     "range": 5.0,
     "scrambles": 5.0,
-    "striking defence": 4.0,
+    "striking defence": 5.0,
     "striking offence": 6.0,
     "subs defence": 4.0,
-    "subs offence": 4.0,
+    "subs offence": 3.0,
     "td defence": 8.0,
     "top control": 8.0,
-    "wrestling offence": 6.0
+    "wrestling offence": 7.0
    },
-   "sec": "Analyst profile — stats refresh 2026-12-06"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "tim-elliott": {
    "asof": null,
@@ -12191,10 +12201,10 @@
    "sec": "Analyst review — upcoming cards (2026-12-17)"
   },
   "yair-rodriguez": {
-   "asof": "2026-10-20",
+   "asof": "2026-12-19",
    "name": "yair-rodriguez",
    "rows": {
-    "body work": 7.0,
+    "body work": 8.0,
     "cardio": 7.0,
     "clinch": 5.0,
     "composure": 7.0,
@@ -12204,17 +12214,18 @@
     "get-ups": 5.0,
     "jab": 5.0,
     "kicks": 10.0,
+    "leg-kick defence": 6.0,
     "range": 9.0,
     "scrambles": 6.0,
     "striking defence": 6.0,
     "striking offence": 8.0,
     "subs defence": 6.0,
     "subs offence": 7.0,
-    "td defence": 5.0,
+    "td defence": 6.0,
     "top control": 4.0,
     "wrestling offence": 3.0
    },
-   "sec": "Skill scores (1-10)"
+   "sec": "Analyst review — full table audit (2026-12-19)"
   },
   "yana-santos": {
    "asof": "2026-12-06",
