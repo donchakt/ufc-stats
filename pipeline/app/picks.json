@@ -627,7 +627,7 @@
    "mkt_a": 42.7,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-20T06:55:59-06:00",
+   "computed_at": "2026-12-20T10:19:15-06:00",
    "result": null,
    "est_a": 45.3,
    "flag": null,
@@ -672,7 +672,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-20T06:55:59-06:00",
+   "computed_at": "2026-12-20T10:19:15-06:00",
    "result": null,
    "est_a": 72.5,
    "flag": null,
@@ -717,7 +717,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-20T06:55:59-06:00",
+   "computed_at": "2026-12-20T10:19:15-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -1389,7 +1389,7 @@
    "mkt_a": 55.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-20T06:55:59-06:00",
+   "computed_at": "2026-12-20T10:19:15-06:00",
    "result": null,
    "est_a": 49.6,
    "flag": null,
@@ -1436,7 +1436,7 @@
     "G2"
    ],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-20T06:55:59-06:00",
+   "computed_at": "2026-12-20T10:19:15-06:00",
    "result": null,
    "est_a": 37.4,
    "flag": null,
@@ -1481,7 +1481,7 @@
    "mkt_a": 48.4,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-20T06:55:59-06:00",
+   "computed_at": "2026-12-20T10:19:15-06:00",
    "result": null,
    "est_a": 31.3,
    "flag": "b",
@@ -1584,7 +1584,7 @@
    "pending": 0
   }
  },
- "updated": "2026-12-20T06:55:59-06:00",
+ "updated": "2026-12-20T10:19:15-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,
