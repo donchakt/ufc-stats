@@ -1,5 +1,5 @@
 {
- "fitted": "2026-12-17T11:29:06",
+ "fitted": "2026-12-21T14:33:52",
  "components": "winprob_hist_components.json",
  "n_all": 3588,
  "n_train": 1507,
@@ -53,51 +53,51 @@
  },
  "train_fit": {
   "skill": {
-   "STR": 0.307,
-   "WRE": 0.176,
-   "GRA": 0.138,
+   "STR": 0.295,
+   "WRE": 0.179,
+   "GRA": 0.148,
    "DEF": 0.378,
    "CDU": 0.0
   },
   "blend": {
-   "RES": 0.515,
-   "SKILL": 0.273,
+   "RES": 0.506,
+   "SKILL": 0.281,
    "RANK": 0.213
   },
   "settings": {
-   "RES_C": 1400.033,
-   "RES_S": 224.94,
-   "PEAK": 0.003,
+   "RES_C": 1400.0,
+   "RES_S": 225.169,
+   "PEAK": 0.0,
    "BMAX": 0.0,
-   "BQ": 2.505,
-   "RANK_1": 8.167,
+   "BQ": 30.0,
+   "RANK_1": 8.17,
    "RANK_15": 6.5,
-   "UCAP": 6.434,
-   "SHRINK_D": 1.222,
+   "UCAP": 6.39,
+   "SHRINK_D": 1.0,
    "Q0": 1600.0,
    "QT": 8.0,
    "RANK_C": 10.0
   },
-  "k_train": 0.944,
+  "k_train": 0.923,
   "test": {
    "n": 2081,
-   "logloss": 0.6567,
-   "brier": 0.2324,
-   "accuracy": 0.614,
-   "ties": 152
+   "logloss": 0.6568,
+   "brier": 0.2325,
+   "accuracy": 0.615,
+   "ties": 158
   },
   "train": {
    "n": 1507,
-   "logloss": 0.6611,
-   "brier": 0.2345,
-   "accuracy": 0.605,
-   "ties": 93
+   "logloss": 0.6621,
+   "brier": 0.235,
+   "accuracy": 0.602,
+   "ties": 97
   }
  },
  "test_logloss_diff": {
-  "mean": -0.0056,
+  "mean": -0.0054,
   "ci95": [
-   -0.0096,
+   -0.0094,
    -0.0016
   ]
  },
@@ -119,11 +119,11 @@
    "RES_S": 195.778,
    "PEAK": 0.0,
    "BMAX": 0.0,
-   "BQ": 2.623,
+   "BQ": 29.967,
    "RANK_1": 8.0,
    "RANK_15": 6.5,
    "UCAP": 6.5,
-   "SHRINK_D": 1.0,
+   "SHRINK_D": 1.005,
    "Q0": 1600.0,
    "QT": 8.0,
    "RANK_C": 10.0
@@ -141,6 +141,6 @@
    1.5384
   ]
  },
- "last_accepted_test_logloss": 0.6553,
+ "last_accepted_test_logloss": 0.6567,
  "accepted": true
 }

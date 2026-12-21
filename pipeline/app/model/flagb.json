@@ -48,8 +48,8 @@
    ]
   }
  },
- "fitted": "2026-12-17T11:30:05-06:00",
- "version": "flagb5h-2026-12-17",
+ "fitted": "2026-12-21T14:34:48-06:00",
+ "version": "flagb5h-2026-12-21",
  "flag_min_pts": 5,
  "history": [
   {
@@ -140,6 +140,49 @@
    ],
    "ll_candidate": 0.571,
    "ll_current": 0.5711,
+   "cd_on_expanding_refits": [
+    [
+     1.728,
+     -0.328
+    ],
+    [
+     2.277,
+     -0.257
+    ],
+    [
+     2.176,
+     -0.289
+    ]
+   ],
+   "gate": {
+    "heldout_ll": true,
+    "c_positive": true,
+    "d_negative": true,
+    "sign_stable": true,
+    "bounded": true,
+    "enough": true
+   },
+   "promoted": true
+  },
+  {
+   "at": "2026-12-21T14:34:48-06:00",
+   "n_fit": 2473,
+   "n_window": 269,
+   "window": "2025-12-13..2026-12-12",
+   "candidate": [
+    1.0738,
+    0.1768,
+    2.1762,
+    -0.2887
+   ],
+   "current": [
+    1.0738,
+    0.1768,
+    2.1762,
+    -0.2887
+   ],
+   "ll_candidate": 0.571,
+   "ll_current": 0.571,
    "cd_on_expanding_refits": [
     [
      1.728,
