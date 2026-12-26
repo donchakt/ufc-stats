@@ -1,16 +1,16 @@
 {
-"asof": "Dec 26, 2026 4:05 AM CST",
+"asof": "Dec 26, 2026 5:02 PM CST",
 "bouts": [
 {
 "mu": 43248,
 "event": "UFC",
 "url": "https://www.bestfightodds.com/events/ufc-4504",
 "n": 4,
-"p1": 0.4543,
+"p1": 0.4645,
 "f1": {
 "name": "Nassourdine Imavov",
 "slug": "nassourdine-imavov-10307",
-"med": 108,
+"med": 104,
 "best": 112,
 "book": "BetRivers",
 "nb": 4,
@@ -19,7 +19,7 @@
 "f2": {
 "name": "Sean Strickland",
 "slug": "sean-strickland-4733",
-"med": -136,
+"med": -131,
 "best": -120,
 "book": "FanDuel",
 "nb": 4,
