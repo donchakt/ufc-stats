@@ -180,6 +180,45 @@
    ],
    "inj": []
   },
+  "adama-diop": {
+   "hab": [
+    [
+     "Walks forward and swings; head-hunting: 48 of 51 DWCS sig strikes to the head",
+     [
+      "reports",
+      "stats"
+     ]
+    ],
+    [
+     "Falls back on wrestling and fence pressure when hurt or when striking stalls (DWCS R1-R2)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Loads up to finish, which left him open to Morel's spinning elbow counter (2023)",
+     [
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "History of a draining weight cut (arrived ~280 lb for Hexagone 10, 2023)",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Hurt early on DWCS (Sep 29 2026)",
+     null,
+     [
+      "footage"
+     ]
+    ]
+   ]
+  },
   "alessandro-costa": {
    "hab": [
     [
@@ -1393,6 +1432,38 @@
     ]
    ]
   },
+  "douglas-da-lapa": {
+   "hab": [
+    [
+     "Distance striker who chains punches and kicks, with heavy body investment: 98% of DWCS sig strikes at distance; 30 body strikes…",
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Gets hit and can be dropped when opponents counter: dropped by Cabral's hook in R1, wobbled late R1, stunned in R2",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Finishes with punches once he hurts someone: right hand/combination drop, then GnP",
+     [
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Absorbed heavy shots and a knockdown on DWCS (Oct 13 2026)",
+     null,
+     [
+      "footage"
+     ]
+    ]
+   ]
+  },
   "ethyn-ewing": {
    "hab": [
     [
@@ -1615,6 +1686,53 @@
     ]
    ]
   },
+  "ismail-naurdiev": {
+   "hab": [
+    [
+     "Leg kicks as the base weapon, especially early: 17/19 in R1 vs Vettori, 24 vs Bahadurzada",
+     [
+      "stats",
+      "footage"
+     ]
+    ],
+    [
+     "Turns opponents' forward charges into takedowns (Bahadurzada, Silva)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Late-round fade: output and takedown attempts drop in R3 (Vettori, Park)",
+     [
+      "stats",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Leg injury from kicks vs Al-Silawi (Apr 2021)",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Withdrew from EMC 6 (2020) with an injury",
+     null,
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Eye poke suffered vs Bahadurzada (2019)",
+     null,
+     [
+      "footage"
+     ]
+    ]
+   ]
+  },
   "jack-della-maddalena": {
    "hab": [
     [
@@ -1655,6 +1773,39 @@
     [
      "Pre-UFC 322 camp issues (his own words, not specified)",
      "low–med",
+     [
+      "reports"
+     ]
+    ]
+   ]
+  },
+  "jackson-mcvey": {
+   "hab": [
+    [
+     "Closes distance fast and fights in the clinch with elbows and knees (Reese, Dumas)",
+     [
+      "footage",
+      "stats"
+     ]
+    ],
+    [
+     "Body knees as a finishing weapon (Reese R1 knockdown to the knees, Schultz TKO)",
+     [
+      "footage"
+     ]
+    ],
+    [
+     "Front headlock/guillotine instinct from scrambles: regional guillotine wins, jumped a guillotine from his knees vs Reese and gave…",
+     [
+      "reports",
+      "footage"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Cut/swelling not reported after recent fights",
+     null,
      [
       "reports"
      ]
@@ -2467,6 +2618,46 @@
      null,
      [
       "stats"
+     ]
+    ]
+   ]
+  },
+  "lucas-armand": {
+   "hab": [
+    [
+     "Pressure/volume puncher regionally, marching forward; circles laterally at times",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Can be backed to the fence by regional opponents",
+     [
+      "reports"
+     ]
+    ],
+    [
+     "Froze under UFC-debut pressure vs Wint's fast start",
+     [
+      "footage",
+      "reports"
+     ]
+    ]
+   ],
+   "inj": [
+    [
+     "Knocked down and stopped in 23 seconds (Oct 3 2026)",
+     null,
+     [
+      "stats",
+      "reports"
+     ]
+    ],
+    [
+     "Cancelled bouts vs Lawrence Bonds (Mar 2026) and Rashad Coulter (Jul 2026)",
+     null,
+     [
+      "reports"
      ]
     ]
    ]
@@ -4134,6 +4325,25 @@
     "td defence": 6.0
    },
    "sec": "Analyst review — upcoming cards (2026-12-17)"
+  },
+  "adama-diop": {
+   "asof": "2026-12-27",
+   "name": "Adama Diop",
+   "rows": {
+    "body work": 3.0,
+    "cardio": 6.0,
+    "clinch": 6.0,
+    "composure": 6.0,
+    "durability": 5.0,
+    "fight iq": 5.0,
+    "footwork": 5.0,
+    "kicks": 3.0,
+    "striking defence": 4.0,
+    "striking offence": 5.0,
+    "top control": 5.0,
+    "wrestling offence": 6.0
+   },
+   "sec": "Analyst review — hand-scored table (2026-12-27)"
   },
   "akbar-abdullaev": {
    "asof": "2026-12-19",
@@ -6152,6 +6362,26 @@
    },
    "sec": "Analyst review — full table audit (2026-12-19)"
   },
+  "douglas-da-lapa": {
+   "asof": "2026-12-27",
+   "name": "Douglas da Lapa",
+   "rows": {
+    "body work": 7.0,
+    "cardio": 7.0,
+    "composure": 7.0,
+    "durability": 6.0,
+    "fight iq": 6.0,
+    "footwork": 6.0,
+    "get-ups": 6.0,
+    "kicks": 6.0,
+    "range": 7.0,
+    "striking defence": 4.0,
+    "striking offence": 8.0,
+    "subs defence": 6.0,
+    "td defence": 4.0
+   },
+   "sec": "Analyst review — hand-scored table (2026-12-27)"
+  },
   "eduarda-moura": {
    "asof": "2026-12-19",
    "name": "Eduarda Moura",
@@ -6912,6 +7142,33 @@
    },
    "sec": "Analyst review — full table audit (2026-12-19)"
   },
+  "ismail-naurdiev": {
+   "asof": "2026-12-27",
+   "name": "Ismail Naurdiev",
+   "rows": {
+    "body work": 7.0,
+    "cardio": 4.0,
+    "clinch": 6.0,
+    "composure": 6.0,
+    "durability": 7.0,
+    "fight iq": 5.0,
+    "footwork": 6.0,
+    "get-ups": 4.0,
+    "jab": 6.0,
+    "kicks": 8.0,
+    "leg-kick defence": 6.0,
+    "range": 6.0,
+    "scrambles": 6.0,
+    "striking defence": 7.0,
+    "striking offence": 7.0,
+    "subs defence": 6.0,
+    "subs offence": 5.0,
+    "td defence": 6.0,
+    "top control": 7.0,
+    "wrestling offence": 6.0
+   },
+   "sec": "Analyst review — hand-scored table (2026-12-27)"
+  },
   "israel-adesanya": {
    "asof": "2026-12-19",
    "name": "Israel Adesanya",
@@ -6992,6 +7249,33 @@
     "wrestling offence": 4.0
    },
    "sec": "Analyst review — full table audit (2026-12-19)"
+  },
+  "jackson-mcvey": {
+   "asof": "2026-12-27",
+   "name": "Jackson McVey",
+   "rows": {
+    "body work": 8.0,
+    "cardio": 6.0,
+    "clinch": 7.0,
+    "composure": 6.0,
+    "durability": 7.0,
+    "fight iq": 5.0,
+    "footwork": 5.0,
+    "get-ups": 4.0,
+    "jab": 5.0,
+    "kicks": 3.0,
+    "leg-kick defence": 4.0,
+    "range": 5.0,
+    "scrambles": 5.0,
+    "striking defence": 4.0,
+    "striking offence": 7.0,
+    "subs defence": 3.0,
+    "subs offence": 7.0,
+    "td defence": 2.0,
+    "top control": 6.0,
+    "wrestling offence": 4.0
+   },
+   "sec": "Analyst review — hand-scored table (2026-12-27)"
   },
   "jacob-malkoun": {
    "asof": "2026-12-19",
@@ -8562,6 +8846,24 @@
     "wrestling offence": 8.0
    },
    "sec": "Analyst review — full table audit (2026-12-19)"
+  },
+  "lucas-armand": {
+   "asof": "2026-12-27",
+   "name": "Lucas Armand",
+   "rows": {
+    "body work": 4.0,
+    "cardio": 6.0,
+    "clinch": 4.0,
+    "composure": 3.0,
+    "durability": 3.0,
+    "footwork": 4.0,
+    "jab": 5.0,
+    "kicks": 4.0,
+    "range": 4.0,
+    "striking defence": 2.0,
+    "striking offence": 5.0
+   },
+   "sec": "Analyst review — hand-scored table (2026-12-27)"
   },
   "lucas-fernando": {
    "asof": "2026-12-19",
