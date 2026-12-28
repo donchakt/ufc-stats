@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-27T11:30:07",
+"generated": "2026-12-28T15:45:42",
 "note": "UNVERIFIED automated headline matches - display only, never a model input",
 "flags": [
 {
@@ -24,6 +24,18 @@
 "date": "2026-12-08",
 "url": "https://bloodyelbow.com/2026/12/08/fans-criticize-khamzat-chimaevs-excuses-as-he-details-injuries-he-had-in-sean-strickland-loss/",
 "kw": "injuries",
+"rumour": false
+},
+{
+"key": "gilbert-urbina",
+"name": "Gilbert Urbina",
+"card": "2027-01-16",
+"h": "Gilbert Urbina withdraws from Robert Valentin bout at UFC Dallas",
+"s": "",
+"src": "Sherdog",
+"date": "2026-12-28",
+"url": "https://www.sherdog.com/news/news/Gilbert-Urbina-withdraws-from-Robert-Valentin-bout-at-UFC-Dallas-204133",
+"kw": "withdraws",
 "rumour": false
 }
 ]
