@@ -183,6 +183,13 @@
      "sa": "damian-piwowarczyk",
      "sb": "felipe-franco",
      "first": "2026-12-16"
+    },
+    "curtis blaydes|tyrell fortune": {
+     "a": "Curtis Blaydes",
+     "b": "Tyrell Fortune",
+     "sa": "curtis-blaydes",
+     "sb": "tyrell-fortune",
+     "first": "2026-12-29"
     }
    },
    "gone": {}
@@ -465,7 +472,15 @@
   },
   "https://www.ufc.com/event/ufc-fight-night-february-27-2027": {
    "first": "2026-12-07",
-   "bouts": {},
+   "bouts": {
+    "esteban ribovics|rafael fiziev": {
+     "a": "Rafael Fiziev",
+     "b": "Esteban Ribovics",
+     "sa": "rafael-fiziev",
+     "sb": "esteban-ribovics",
+     "first": "2026-12-29"
+    }
+   },
    "gone": {}
   },
   "https://www.ufc.com/event/ufc-fight-night-march-06-2027": {
