@@ -20,6 +20,8 @@
   tallied beside picks model / v0.4.4 / stats / market on the same fights -> record['mine'] (shown in the app's track-record panel only once one exists).
 * Late-news flags: replacement / withdrawn bouts (diff against card_state.json), reported missed weight / withdrawal headlines
   from the news feeds the pipeline already fetches, and line moves of 8+ points of no-vig implied probability since open.
+* Scenario pick (Dec 28, 2026, tdizzy pt629u; display + tracking only): scenario.py adds 4.4.4 (tk['c4']) and the 8-row checklist pick (tk['sc'])
+  to every upcoming bout and stores the pre-fight record in picks.json['scenario'].
 Writes picks.json (committed history) + card_state.json, and annotates app-data.json (bout 'pick'/'alerts', event 'gone',
 top-level 'record'). Usage: picks.py [--due]  (--due: exit 10 if a pick needs locking now, else 0; used by odds-only runs)."""
 import os,sys,json,re,math,datetime as dt
@@ -368,6 +370,12 @@ live={e['url'] for e in D['events']}
 for u in [u for u in CSd['events'] if u not in live]: CSd['events'].pop(u)
 CSd['moves']={k:v for k,v in CSd['moves'].items() if k[:10]>=(NOW.date()-dt.timedelta(days=3)).isoformat()}
 json.dump(CSd,open(CS,'w'),indent=1,ensure_ascii=False)
+# ---------------- 5. Scenario pick + 4.4.4 (Dec 28, 2026, tdizzy pt629u): display + tracking only; never changes a pick ----------------
+try:
+    import scenario as SCN
+    SCN.run(D,P,ST,FLG,NOW,NT,pair,AUTO_OK,OVR)
+    json.dump(ST,open(PF,'w'),indent=1,ensure_ascii=False)   # picks.json['scenario'] = pre-fight scenario record (frozen once the card starts)
+except Exception as ex: print('scenario pick failed (app shows no scenario pick this run):',repr(ex))
 D['record']=record; json.dump(D,open(AD,'w'),default=str,ensure_ascii=False)
 na=sum(len(b.get('alerts',[])) for e in D['events'] for b in e['bouts'])
 print(f"picks: scored {nscored}, locked {nlocked}, graded {ngraded}; v0.4.4 tagged {n44} ({sum(1 for v in P.values() if (v.get('v44') or {}).get('dis') and NT<v.get('ev_ts',0))} disagree); record {record['w']}-{record['l']} (from {START}), pending {record['pending']}; {na} late-news flags")

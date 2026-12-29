@@ -627,7 +627,7 @@
    "mkt_a": 42.7,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-28T15:49:18-06:00",
+   "computed_at": "2026-12-28T22:45:40-06:00",
    "result": null,
    "est_a": 45.3,
    "flag": null,
@@ -672,7 +672,7 @@
    "mkt_a": 73.1,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-28T15:49:18-06:00",
+   "computed_at": "2026-12-28T22:45:40-06:00",
    "result": null,
    "est_a": 72.5,
    "flag": null,
@@ -717,7 +717,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-28T15:49:18-06:00",
+   "computed_at": "2026-12-28T22:45:40-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -729,7 +729,7 @@
     "b70": 0.3576,
     "flagb5": 0.3861,
     "flagb5h": 0.3942,
-    "hit_d": 0.1549,
+    "hit_d": 0.155,
     "vb": 0.394,
     "rb": 0.3959
    },
@@ -738,7 +738,7 @@
    "est_gapage": 40.5,
    "z_v05": -0.6414,
    "est_sd": 42.3,
-   "hit_d": 0.1549,
+   "hit_d": 0.155,
    "v44": {
     "side": "b",
     "conf": 80,
@@ -1389,7 +1389,7 @@
    "mkt_a": 53.0,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-28T15:49:18-06:00",
+   "computed_at": "2026-12-28T22:45:40-06:00",
    "result": null,
    "est_a": 49.6,
    "flag": null,
@@ -1401,7 +1401,7 @@
     "b70": 0.4548,
     "flagb5": 0.4369,
     "flagb5h": 0.4542,
-    "hit_d": 0.3186,
+    "hit_d": 0.3185,
     "vb": 0.5139,
     "rb": 0.5032
    },
@@ -1410,7 +1410,7 @@
    "est_gapage": 46.5,
    "z_v05": -0.5312,
    "est_sd": 46.5,
-   "hit_d": 0.3186,
+   "hit_d": 0.3185,
    "v44": {
     "side": "b",
     "conf": 85,
@@ -1436,7 +1436,7 @@
     "G2"
    ],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-28T15:49:18-06:00",
+   "computed_at": "2026-12-28T22:45:40-06:00",
    "result": null,
    "est_a": 37.4,
    "flag": null,
@@ -1481,7 +1481,7 @@
    "mkt_a": 47.2,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-28T15:49:18-06:00",
+   "computed_at": "2026-12-28T22:45:40-06:00",
    "result": null,
    "est_a": 31.3,
    "flag": "b",
@@ -1493,7 +1493,7 @@
     "b70": 0.4168,
     "flagb5": 0.4259,
     "flagb5h": 0.2302,
-    "hit_d": -4.1431,
+    "hit_d": -4.1429,
     "vb": 0.3659,
     "rb": 0.4471
    },
@@ -1502,7 +1502,7 @@
    "est_gapage": 29.3,
    "z_v05": -0.4368,
    "est_sd": 29.1,
-   "hit_d": -4.1431,
+   "hit_d": -4.1429,
    "v44": {
     "side": "a",
     "conf": 75,
@@ -1584,7 +1584,7 @@
    "pending": 0
   }
  },
- "updated": "2026-12-28T15:49:18-06:00",
+ "updated": "2026-12-28T22:45:40-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,
@@ -1612,5 +1612,1863 @@
    "seen": "2026-12-11"
   }
  },
- "mine": {}
+ "mine": {},
+ "scenario": {
+  "2027-01-16|steve garcia|yair rodriguez": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Yair Rodriguez",
+   "b": "Steve Garcia",
+   "sc": {
+    "st": "ok",
+    "row": 6,
+    "s": "a",
+    "rec": "3–0 (100%)",
+    "fav": "b",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 31.3,
+     "p": "b",
+     "m": 47.2,
+     "n": [
+      16,
+      11
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 70,
+    "f": [
+     "G2"
+    ],
+    "la": 644,
+    "lb": 216
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|daniel rodriguez|roberto soldic": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Daniel Rodriguez",
+   "b": "Roberto Soldić",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 16.6,
+     "p": null,
+     "m": null,
+     "n": [
+      15,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 75,
+    "f": [],
+    "la": 168,
+    "lb": 105
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|chidi njokuani|ignacio bahamondes": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Chidi Njokuani",
+   "b": "Ignacio Bahamondes",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 38.5,
+     "p": null,
+     "m": null,
+     "n": [
+      11,
+      11
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 58,
+    "f": [],
+    "la": 154,
+    "lb": 126
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|chris curtis|geoff neal": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Geoff Neal",
+   "b": "Chris Curtis",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 57.8,
+     "p": null,
+     "m": null,
+     "n": [
+      14,
+      12
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 63,
+    "f": [],
+    "la": 329,
+    "lb": 308
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|diego ferreira|marquel mederos": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Diego Ferreira",
+   "b": "MarQuel Mederos",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 34.4,
+     "p": null,
+     "m": null,
+     "n": [
+      18,
+      5
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 60,
+    "f": [],
+    "la": 161,
+    "lb": 147
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|magomed zaynukov|piero guaylupo": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Magomed Zaynukov",
+   "b": "Piero Guaylupo",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 61.9,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 70,
+    "f": [],
+    "la": 175,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|gokhan saricam|steven asplund": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Steven Asplund",
+   "b": "Gokhan Saricam",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 57.4,
+     "p": null,
+     "m": null,
+     "n": [
+      3,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 161,
+    "lb": 273
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|gilbert urbina|robert valentin": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Gilbert Urbina",
+   "b": "Robert Valentin",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 61.3,
+     "p": null,
+     "m": null,
+     "n": [
+      5,
+      5
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 53,
+    "f": [],
+    "la": 168,
+    "lb": 168
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|louie sutherland|ryan spann": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Ryan Spann",
+   "b": "Louie Sutherland",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 46.8,
+     "p": null,
+     "m": null,
+     "n": [
+      17,
+      4
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 55,
+    "f": [],
+    "la": 133,
+    "lb": 161
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|alden coria|michael aljarouj": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Alden Coria",
+   "b": "Michael Aljarouj",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 64.5,
+     "p": null,
+     "m": null,
+     "n": [
+      4,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 105,
+    "lb": 133
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|elisha ellison|kennedy nzechukwu": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Kennedy Nzechukwu",
+   "b": "Elisha Ellison",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 78.7,
+     "p": null,
+     "m": null,
+     "n": [
+      16,
+      2
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 147,
+    "lb": 189
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|karolina kowalkiewicz|sam hughes": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "Sam Hughes",
+   "b": "Karolina Kowalkiewicz",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 77.8,
+     "p": null,
+     "m": null,
+     "n": [
+      12,
+      19
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 60,
+    "f": [],
+    "la": 308,
+    "lb": 462
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-16|john garza|toshiomi kazama": {
+   "ev": "UFC Fight Night: Rodriguez vs Garcia",
+   "iso": "2027-01-16",
+   "a": "John Garza",
+   "b": "Toshiomi Kazama",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 79.6,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      4
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 189,
+    "lb": 525
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|gabriel bonfim|sean brady": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Sean Brady",
+   "b": "Gabriel Bonfim",
+   "sc": {
+    "st": "ok",
+    "row": 5,
+    "s": "b",
+    "rec": "1–0 (100%)",
+    "fav": "b",
+    "in": {
+     "v": "a",
+     "c": "b",
+     "s": 45.3,
+     "p": "b",
+     "m": 42.7,
+     "n": [
+      11,
+      8
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 65,
+    "f": [
+     "chin"
+    ],
+    "la": 259,
+    "lb": 231
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|pat sabatini|vinicius oliveira": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Pat Sabatini",
+   "b": "Vinicius Oliveira",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 45.9,
+     "p": null,
+     "m": null,
+     "n": [
+      11,
+      6
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 85,
+    "f": [],
+    "la": 259,
+    "lb": 217
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|daniil donchenko|neil magny": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Neil Magny",
+   "b": "Daniil Donchenko",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 16.2,
+     "p": null,
+     "m": null,
+     "n": [
+      38,
+      4
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 65,
+    "f": [],
+    "la": 161,
+    "lb": 140
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|azamat bekoev|eric mcconico": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Azamat Bekoev",
+   "b": "Eric McConico",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 60.2,
+     "p": null,
+     "m": null,
+     "n": [
+      4,
+      5
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 58,
+    "f": [],
+    "la": 294,
+    "lb": 161
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|ezra elliot|yadier del valle": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Yadier del Valle",
+   "b": "Ezra Elliot",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 50.7,
+     "p": null,
+     "m": null,
+     "n": [
+      4,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 63,
+    "f": [],
+    "la": 168,
+    "lb": 189
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|damian piwowarczyk|felipe franco": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Damian Piwowarczyk",
+   "b": "Felipe Franco",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 38.8,
+     "p": null,
+     "m": null,
+     "n": [
+      0,
+      3
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 73,
+    "f": [],
+    "la": null,
+    "lb": 105
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|nick klein|trent miller": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Trent Miller",
+   "b": "Nick Klein",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 55.8,
+     "p": null,
+     "m": null,
+     "n": [
+      0,
+      3
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 78,
+    "f": [],
+    "la": null,
+    "lb": 84
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|ramon taveras|roman puga": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Ramon Taveras",
+   "b": "Roman Puga",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 44.6,
+     "p": null,
+     "m": null,
+     "n": [
+      3,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 55,
+    "f": [],
+    "la": 483,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|jamall emmers|ramiro jimenez": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Jamall Emmers",
+   "b": "Ramiro Jimenez",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 51.7,
+     "p": null,
+     "m": null,
+     "n": [
+      10,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 50,
+    "f": [],
+    "la": 154,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|anna melisano|marina spasic": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Anna Melisano",
+   "b": "Marina Spasić",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 45.7,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 53,
+    "f": [],
+    "la": 189,
+    "lb": 175
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|christopher alvidrez|ty miller": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Ty Miller",
+   "b": "Christopher Alvidrez",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 74.5,
+     "p": null,
+     "m": null,
+     "n": [
+      2,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 60,
+    "f": [],
+    "la": 168,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-23|melissa mullins|smilla sundell": {
+   "ev": "UFC Fight Night: Bonfim vs Brady",
+   "iso": "2027-01-23",
+   "a": "Smilla Sundell",
+   "b": "Melissa Mullins",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 55.0,
+     "p": null,
+     "m": null,
+     "n": [
+      0,
+      5
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": null,
+    "lb": 217
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|joshua van|manel kape": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Joshua Van",
+   "b": "Manel Kape",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 62.5,
+     "p": null,
+     "m": null,
+     "n": [
+      12,
+      11
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 83,
+    "f": [],
+    "la": 133,
+    "lb": 224
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|carlos prates|michael morales": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Carlos Prates",
+   "b": "Michael Morales",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 35.5,
+     "p": null,
+     "m": null,
+     "n": [
+      8,
+      7
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 55,
+    "f": [],
+    "la": 273,
+    "lb": 441
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|gable steveson|terrance chatman": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Gable Steveson",
+   "b": "Terrance Chatman",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 52.9,
+     "p": null,
+     "m": null,
+     "n": [
+      2,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 75,
+    "f": [],
+    "la": 133,
+    "lb": 161
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|lance gibson|michael johnson": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Lance Gibson Jr.",
+   "b": "Michael Johnson",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 70.7,
+     "p": null,
+     "m": null,
+     "n": [
+      2,
+      32
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 53,
+    "f": [],
+    "la": 308,
+    "lb": 329
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|marc andre barriault|tresean gore": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Marc-Andre Barriault",
+   "b": "Tresean Gore",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 38.6,
+     "p": null,
+     "m": null,
+     "n": [
+      18,
+      8
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 105,
+    "lb": 168
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|louis lee scott|serhiy sidey": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Serhiy Sidey",
+   "b": "Louis Lee Scott",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 56.5,
+     "p": null,
+     "m": null,
+     "n": [
+      3,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 58,
+    "f": [],
+    "la": 637,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|jose montanha|tanner boser": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Tanner Boser",
+   "b": "José Montanha",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 41.1,
+     "p": null,
+     "m": null,
+     "n": [
+      12,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 63,
+    "f": [],
+    "la": 105,
+    "lb": 175
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|cam nelson|sean clancy": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Cam Nelson",
+   "b": "Sean Clancy Jr.",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 60.8,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 53,
+    "f": [],
+    "la": 154,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-01-30|julien leblanc|vlasto cepo": {
+   "ev": "UFC 336: Van vs Kape",
+   "iso": "2027-01-30",
+   "a": "Julien Leblanc",
+   "b": "Vlasto Čepo",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 49.9,
+     "p": null,
+     "m": null,
+     "n": [
+      2,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 70,
+    "f": [],
+    "la": 105,
+    "lb": 182
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|benoit saint denis|quillan salkilld": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Quillan Salkilld",
+   "b": "Benoît Saint Denis",
+   "sc": {
+    "st": "ok",
+    "row": 2,
+    "s": "a",
+    "rec": "25–5 (83%)",
+    "fav": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 72.5,
+     "p": "a",
+     "m": 73.1,
+     "n": [
+      6,
+      13
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 182,
+    "lb": 210
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|bogdan guskov|robert whittaker": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Bogdan Guskov",
+   "b": "Robert Whittaker",
+   "sc": {
+    "st": "ok",
+    "row": 6,
+    "s": "a",
+    "rec": "3–0 (100%)",
+    "fav": "b",
+    "in": {
+     "v": "b",
+     "c": "a",
+     "s": 38.6,
+     "p": "b",
+     "m": 43.3,
+     "n": [
+      7,
+      25
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 80,
+    "f": [
+     "kick"
+    ],
+    "la": 196,
+    "lb": 210
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|jimmy crute|modestas bukauskas": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Modestas Bukauskas",
+   "b": "Jimmy Crute",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 43.9,
+     "p": null,
+     "m": null,
+     "n": [
+      14,
+      12
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 70,
+    "f": [
+     "G2"
+    ],
+    "la": 154,
+    "lb": 497
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|josiane nunes|nina milosevic": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Nina Milošević",
+   "b": "Josiane Nunes",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 80.5,
+     "p": null,
+     "m": null,
+     "n": [
+      2,
+      6
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 55,
+    "f": [],
+    "la": 91,
+    "lb": 693
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|ben johnston|preston la grange": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Ben Johnston",
+   "b": "Preston La Grange",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 38.3,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 80,
+    "f": [],
+    "la": 280,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|jonathan micallef|sam patterson": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Jonathan Micallef",
+   "b": "Sam Patterson",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 37.8,
+     "p": null,
+     "m": null,
+     "n": [
+      3,
+      7
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 53,
+    "f": [],
+    "la": 280,
+    "lb": 196
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|joosang yoo|marwan rahiki": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Marwan Rahiki",
+   "b": "JooSang Yoo",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 60.3,
+     "p": null,
+     "m": null,
+     "n": [
+      3,
+      3
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 147,
+    "lb": 140
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-06|joanderson brito|kaan ofli": {
+   "ev": "UFC Fight Night: Salkilld vs Saint Denis",
+   "iso": "2027-02-06",
+   "a": "Kaan Ofli",
+   "b": "Joanderson Brito",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 34.0,
+     "p": null,
+     "m": null,
+     "n": [
+      5,
+      11
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 85,
+    "f": [],
+    "la": 224,
+    "lb": 140
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|bo nickal|joe pyfer": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Joe Pyfer",
+   "b": "Bo Nickal",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 35.2,
+     "p": null,
+     "m": null,
+     "n": [
+      8,
+      7
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 75,
+    "f": [],
+    "la": 322,
+    "lb": 244
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|carlos vera|cody garbrandt": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Cody Garbrandt",
+   "b": "Carlos Vera",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 56.8,
+     "p": null,
+     "m": null,
+     "n": [
+      18,
+      2
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 70,
+    "f": [
+     "G2"
+    ],
+    "la": 217,
+    "lb": 700
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|manon fiorot|wang cong": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Manon Fiorot",
+   "b": "Wang Cong",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 49.2,
+     "p": null,
+     "m": null,
+     "n": [
+      10,
+      7
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 55,
+    "f": [],
+    "la": 154,
+    "lb": 133
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|jovan leka|thomas petersen": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Jovan Leka",
+   "b": "Thomas Petersen",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 48.1,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      8
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 53,
+    "f": [],
+    "la": 196,
+    "lb": 98
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|manolo zecchini|taner trembley": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Taner Trembley",
+   "b": "Manolo Zecchini",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 63.1,
+     "p": null,
+     "m": null,
+     "n": [
+      0,
+      2
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": null,
+    "lb": 315
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|alex perez|mitch raposo": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Mitch Raposo",
+   "b": "Alex Perez",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 56.1,
+     "p": null,
+     "m": null,
+     "n": [
+      5,
+      16
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 60,
+    "f": [],
+    "la": 98,
+    "lb": 168
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|ollie schmid|sean king": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Sean King III",
+   "b": "Ollie Schmid",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 66.0,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      2
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 154,
+    "lb": 98
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-13|cezary oleksiejczuk|ryan loder": {
+   "ev": "UFC Fight Night: Pyfer vs Nickal",
+   "iso": "2027-02-13",
+   "a": "Cezary Oleksiejczuk",
+   "b": "Ryan Loder",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 70.6,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      3
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 58,
+    "f": [],
+    "la": 427,
+    "lb": 448
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|nassourdine imavov|sean strickland": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Sean Strickland",
+   "b": "Nassourdine Imavov",
+   "sc": {
+    "st": "ok",
+    "row": 3,
+    "s": "b",
+    "rec": "6–1 (86%)",
+    "fav": "a",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 49.6,
+     "p": "b",
+     "m": 53.0,
+     "n": [
+      25,
+      12
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 70,
+    "f": [
+     "G2"
+    ],
+    "la": 287,
+    "lb": 532
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|jorge masvidal|mike perry": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Jorge Masvidal",
+   "b": "Mike Perry",
+   "sc": {
+    "st": "ok",
+    "row": 6,
+    "s": "a",
+    "rec": "3–0 (100%)",
+    "fav": "b",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 37.4,
+     "p": "b",
+     "m": 38.0,
+     "n": [
+      22,
+      15
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 58,
+    "f": [],
+    "la": 1414,
+    "lb": 2142
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|caio borralho|gregory rodrigues": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Caio Borralho",
+   "b": "Gregory Rodrigues",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 55.4,
+     "p": null,
+     "m": null,
+     "n": [
+      10,
+      14
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 98,
+    "lb": 182
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|allen frye|anthony wint": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Anthony Wint",
+   "b": "Allen Frye Jr.",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 60.3,
+     "p": null,
+     "m": null,
+     "n": [
+      2,
+      2
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 140,
+    "lb": 133
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|charles jourdain|rob font": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Charles Jourdain",
+   "b": "Rob Font",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 62.4,
+     "p": null,
+     "m": null,
+     "n": [
+      18,
+      21
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 55,
+    "f": [],
+    "la": 154,
+    "lb": 350
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|carli judice|maycee barber": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Maycee Barber",
+   "b": "Carli Judice",
+   "sc": {
+    "st": "odds",
+    "c4": "b",
+    "v": "b",
+    "in": {
+     "v": "b",
+     "c": "b",
+     "s": 42.5,
+     "p": null,
+     "m": null,
+     "n": [
+      13,
+      5
+     ]
+    }
+   },
+   "c4": {
+    "s": "b",
+    "c": 63,
+    "f": [],
+    "la": 329,
+    "lb": 182
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|brunno ferreira|ryan gandra": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Ryan Gandra",
+   "b": "Brunno Ferreira",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 63.8,
+     "p": null,
+     "m": null,
+     "n": [
+      3,
+      11
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 154,
+    "lb": 154
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|jessica andrade|tina black": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Jéssica Andrade",
+   "b": "Tina Black",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 34.7,
+     "p": null,
+     "m": null,
+     "n": [
+      30,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 70,
+    "f": [
+     "G2"
+    ],
+    "la": 553,
+    "lb": 147
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|luis hernandez|mickey gall": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Luis Hernandez",
+   "b": "Mickey Gall",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 71.1,
+     "p": null,
+     "m": null,
+     "n": [
+      1,
+      14
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 147,
+    "lb": 112
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|adam livingston|billy quarantillo": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Billy Quarantillo",
+   "b": "Adam Livingston",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 30.1,
+     "p": null,
+     "m": null,
+     "n": [
+      12,
+      0
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 53,
+    "f": [],
+    "la": 196,
+    "lb": null
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  },
+  "2027-02-20|mike davis|richie miranda": {
+   "ev": "UFC 337: Strickland vs Imavov 2",
+   "iso": "2027-02-20",
+   "a": "Mike Davis",
+   "b": "Richie Miranda",
+   "sc": {
+    "st": "odds",
+    "c4": "a",
+    "v": "a",
+    "in": {
+     "v": "a",
+     "c": "a",
+     "s": 60.4,
+     "p": null,
+     "m": null,
+     "n": [
+      8,
+      1
+     ]
+    }
+   },
+   "c4": {
+    "s": "a",
+    "c": 85,
+    "f": [],
+    "la": 210,
+    "lb": 196
+   },
+   "updated_at": "2026-12-28T22:45:40-06:00"
+  }
+ }
 }
