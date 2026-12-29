@@ -40,6 +40,8 @@ def build(b,v,F,FLG,TH,live,mine=None):
     fa,fb=F.get(b.get('sa')) or {},F.get(b.get('sb')) or {}
     od=b.get('odds') or [None]*10; pm=od[9] if len(od)>9 and od[9] is not None else b.get('mkt')
     p50=b.get('p50'); tk=dict(m=None if pm is None else round(pm),s=None if p50 is None else round(p50),p=None,u=None,v=None,th=[thin(fa) if fa else 'debut',thin(fb) if fb else 'debut'])
+    if p50 is None and b.get('p50_debut') is not None:   # debut bout: show the r50 number kept apart for display (stats50_step.py), tagged 'debut' in the app
+        tk['s']=round(b['p50_debut']); tk['sd']=1
     v4=(v.get('v44') if v and v.get('side') else None) or b.get('_v44')
     v4i=(v.get('v44i') if v and v.get('side') else None) or b.get('_v44i')
     if v and v.get('side'):
