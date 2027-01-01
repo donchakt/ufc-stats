@@ -18,9 +18,9 @@ MIRROR = os.path.join(HERE, '..', 'sources', 'featherweight', 'ufcstats-mirror')
 
 ROWS = {
  1: ("No clear favourite (even odds)", "Stats", "1\u20130 (100%)"),
- 2: ("No model picks the underdog", "The favourite", "25\u20135 (83%)"),
+ 2: ("No model picks the underdog", "The favourite", "23\u20136 (79%)"),
  3: ("v0.4.4, 4.4.4 & Stats all pick the underdog", "The underdog", "6\u20131 (86%)"),
- 4: ("A fighter has fewer than 3 UFC fights", "Stats", "5\u20130 (100%)"),
+ 4: ("A fighter has fewer than 3 UFC fights", "Stats", "4\u20132 (67%)"),
  5: ("Only v0.4.4 picks the underdog", "The favourite", "1\u20130 (100%)"),
  6: ("4.4.4 picks the underdog, Stats doesn't", "The underdog", "3\u20130 (100%)"),
  7: ("Only Stats picks the underdog", "The favourite", "2\u20130 (100%)"),
