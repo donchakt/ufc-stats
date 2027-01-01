@@ -1,5 +1,5 @@
 {
-"asof": "Dec 30, 2026 11:02 AM CST",
+"asof": "Jan 1, 2027 10:05 AM CST",
 "bouts": [
 {
 "mu": 43248,
@@ -31,13 +31,13 @@
 "event": "UFC Sydney",
 "url": "https://www.bestfightodds.com/events/ufc-sydney-4436",
 "n": 5,
-"p1": 0.2687,
+"p1": 0.2665,
 "f1": {
 "name": "Benoit Saint-Denis",
 "slug": "benoit-saint-denis-10992",
-"med": 250,
+"med": 255,
 "best": 255,
-"book": "BetRivers",
+"book": "FanDuel",
 "nb": 5,
 "open": 169
 },
@@ -45,8 +45,8 @@
 "name": "Quillan Salkilld",
 "slug": "quillan-salkilld-16405",
 "med": -345,
-"best": -280,
-"book": "FanDuel",
+"best": -333,
+"book": "BetWay",
 "nb": 5,
 "open": -200
 }

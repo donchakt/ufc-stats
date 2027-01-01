@@ -627,7 +627,7 @@
    "mkt_a": 42.7,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-31T19:05:38-06:00",
+   "computed_at": "2027-01-01T10:06:06-06:00",
    "result": null,
    "est_a": 45.3,
    "flag": null,
@@ -667,26 +667,26 @@
    "sb": "benoit-saint-denis",
    "side": "a",
    "pick": "Quillan Salkilld",
-   "conf": 71,
-   "p_a": 0.7122,
-   "mkt_a": 73.1,
+   "conf": 72,
+   "p_a": 0.7155,
+   "mkt_a": 73.4,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-31T19:05:38-06:00",
+   "computed_at": "2027-01-01T10:06:06-06:00",
    "result": null,
    "est_a": 72.5,
    "flag": null,
-   "flag_gap": -0.6,
+   "flag_gap": -0.9,
    "z": 0.9694,
    "five": 1,
    "five_src": "main-event",
    "shadow": {
-    "b70": 0.8149,
-    "flagb5": 0.7271,
-    "flagb5h": 0.7271,
+    "b70": 0.8169,
+    "flagb5": 0.7303,
+    "flagb5h": 0.7303,
     "hit_d": 0.0,
-    "vb": 0.77,
-    "rb": 0.7847
+    "vb": 0.7729,
+    "rb": 0.7874
    },
    "used": "flagr50",
    "p50": 72.5,
@@ -717,7 +717,7 @@
    "mkt_a": 43.3,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-31T19:05:38-06:00",
+   "computed_at": "2027-01-01T10:06:06-06:00",
    "result": null,
    "est_a": 38.6,
    "flag": null,
@@ -1389,7 +1389,7 @@
    "mkt_a": 51.9,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-31T19:05:38-06:00",
+   "computed_at": "2027-01-01T10:06:06-06:00",
    "result": null,
    "est_a": 49.6,
    "flag": null,
@@ -1436,7 +1436,7 @@
     "G2"
    ],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-31T19:05:38-06:00",
+   "computed_at": "2027-01-01T10:06:06-06:00",
    "result": null,
    "est_a": 37.4,
    "flag": null,
@@ -1481,7 +1481,7 @@
    "mkt_a": 47.2,
    "guards": [],
    "model": "flagr50-2026-12-02 + stats50",
-   "computed_at": "2026-12-31T19:05:38-06:00",
+   "computed_at": "2027-01-01T10:06:06-06:00",
    "result": null,
    "est_a": 31.2,
    "flag": "b",
@@ -1584,7 +1584,7 @@
    "pending": 0
   }
  },
- "updated": "2026-12-31T19:05:38-06:00",
+ "updated": "2027-01-01T10:06:06-06:00",
  "rounds": {
   "2026-12-05|israel adesanya|shara magomedov": {
    "five": 1,
@@ -1646,7 +1646,7 @@
     "la": 644,
     "lb": 216
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|daniel rodriguez|roberto soldic": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1676,7 +1676,7 @@
     "la": 168,
     "lb": 105
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|chidi njokuani|ignacio bahamondes": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1706,7 +1706,7 @@
     "la": 154,
     "lb": 126
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|chris curtis|geoff neal": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1736,7 +1736,7 @@
     "la": 329,
     "lb": 308
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|diego ferreira|marquel mederos": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1766,7 +1766,7 @@
     "la": 161,
     "lb": 147
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|magomed zaynukov|piero guaylupo": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1796,7 +1796,7 @@
     "la": 175,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|gokhan saricam|steven asplund": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1826,7 +1826,7 @@
     "la": 161,
     "lb": 273
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|gilbert urbina|robert valentin": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1856,7 +1856,7 @@
     "la": 168,
     "lb": 168
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|louie sutherland|ryan spann": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1886,7 +1886,7 @@
     "la": 133,
     "lb": 161
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|alden coria|michael aljarouj": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1916,7 +1916,7 @@
     "la": 105,
     "lb": 133
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|elisha ellison|kennedy nzechukwu": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1946,7 +1946,7 @@
     "la": 147,
     "lb": 189
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|karolina kowalkiewicz|sam hughes": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -1976,7 +1976,7 @@
     "la": 308,
     "lb": 462
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-16|john garza|toshiomi kazama": {
    "ev": "UFC Fight Night: Rodriguez vs Garcia",
@@ -2006,7 +2006,7 @@
     "la": 189,
     "lb": 525
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|gabriel bonfim|sean brady": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2040,7 +2040,7 @@
     "la": 259,
     "lb": 231
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|pat sabatini|vinicius oliveira": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2070,7 +2070,7 @@
     "la": 259,
     "lb": 217
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|daniil donchenko|neil magny": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2100,7 +2100,7 @@
     "la": 161,
     "lb": 140
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|azamat bekoev|eric mcconico": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2130,7 +2130,7 @@
     "la": 294,
     "lb": 161
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|ezra elliot|yadier del valle": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2160,7 +2160,7 @@
     "la": 168,
     "lb": 189
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|damian piwowarczyk|felipe franco": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2190,7 +2190,7 @@
     "la": null,
     "lb": 105
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|nick klein|trent miller": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2220,7 +2220,7 @@
     "la": null,
     "lb": 84
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|ramon taveras|roman puga": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2250,7 +2250,7 @@
     "la": 483,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|jamall emmers|ramiro jimenez": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2280,7 +2280,7 @@
     "la": 154,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|anna melisano|marina spasic": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2310,7 +2310,7 @@
     "la": 189,
     "lb": 175
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|christopher alvidrez|ty miller": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2340,7 +2340,7 @@
     "la": 168,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|melissa mullins|smilla sundell": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -2370,7 +2370,7 @@
     "la": null,
     "lb": 217
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|joshua van|manel kape": {
    "ev": "UFC 336: Van vs Kape",
@@ -2400,7 +2400,7 @@
     "la": 133,
     "lb": 224
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|carlos prates|michael morales": {
    "ev": "UFC 336: Van vs Kape",
@@ -2430,7 +2430,7 @@
     "la": 273,
     "lb": 441
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|gable steveson|terrance chatman": {
    "ev": "UFC 336: Van vs Kape",
@@ -2460,7 +2460,7 @@
     "la": 133,
     "lb": 161
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|lance gibson|michael johnson": {
    "ev": "UFC 336: Van vs Kape",
@@ -2490,7 +2490,7 @@
     "la": 308,
     "lb": 329
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|marc andre barriault|tresean gore": {
    "ev": "UFC 336: Van vs Kape",
@@ -2520,7 +2520,7 @@
     "la": 105,
     "lb": 168
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|louis lee scott|serhiy sidey": {
    "ev": "UFC 336: Van vs Kape",
@@ -2550,7 +2550,7 @@
     "la": 637,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|jose montanha|tanner boser": {
    "ev": "UFC 336: Van vs Kape",
@@ -2580,7 +2580,7 @@
     "la": 105,
     "lb": 175
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|cam nelson|sean clancy": {
    "ev": "UFC 336: Van vs Kape",
@@ -2610,7 +2610,7 @@
     "la": 154,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-30|julien leblanc|vlasto cepo": {
    "ev": "UFC 336: Van vs Kape",
@@ -2640,7 +2640,7 @@
     "la": 105,
     "lb": 182
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|benoit saint denis|quillan salkilld": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2658,7 +2658,7 @@
      "c": "a",
      "s": 72.5,
      "p": "a",
-     "m": 73.1,
+     "m": 73.4,
      "n": [
       6,
       13
@@ -2672,7 +2672,7 @@
     "la": 182,
     "lb": 210
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|bogdan guskov|robert whittaker": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2706,7 +2706,7 @@
     "la": 196,
     "lb": 210
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|jimmy crute|modestas bukauskas": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2738,7 +2738,7 @@
     "la": 154,
     "lb": 497
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|josiane nunes|nina milosevic": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2768,7 +2768,7 @@
     "la": 91,
     "lb": 693
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|ben johnston|preston la grange": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2798,7 +2798,7 @@
     "la": 280,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|jonathan micallef|sam patterson": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2828,7 +2828,7 @@
     "la": 280,
     "lb": 196
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|joosang yoo|marwan rahiki": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2858,7 +2858,7 @@
     "la": 147,
     "lb": 140
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-06|joanderson brito|kaan ofli": {
    "ev": "UFC Fight Night: Salkilld vs Saint Denis",
@@ -2888,7 +2888,7 @@
     "la": 224,
     "lb": 140
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|bo nickal|joe pyfer": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -2918,7 +2918,7 @@
     "la": 322,
     "lb": 244
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|carlos vera|cody garbrandt": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -2950,7 +2950,7 @@
     "la": 217,
     "lb": 700
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|manon fiorot|wang cong": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -2980,7 +2980,7 @@
     "la": 154,
     "lb": 133
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|jovan leka|thomas petersen": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -3010,7 +3010,7 @@
     "la": 196,
     "lb": 98
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|manolo zecchini|taner trembley": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -3040,7 +3040,7 @@
     "la": null,
     "lb": 315
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|alex perez|mitch raposo": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -3070,7 +3070,7 @@
     "la": 98,
     "lb": 168
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|ollie schmid|sean king": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -3100,7 +3100,7 @@
     "la": 154,
     "lb": 98
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-13|cezary oleksiejczuk|ryan loder": {
    "ev": "UFC Fight Night: Pyfer vs Nickal",
@@ -3130,7 +3130,7 @@
     "la": 427,
     "lb": 448
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|nassourdine imavov|sean strickland": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3164,7 +3164,7 @@
     "la": 287,
     "lb": 532
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|jorge masvidal|mike perry": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3196,7 +3196,7 @@
     "la": 1414,
     "lb": 2142
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|caio borralho|gregory rodrigues": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3226,7 +3226,7 @@
     "la": 98,
     "lb": 182
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|allen frye|anthony wint": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3256,7 +3256,7 @@
     "la": 140,
     "lb": 133
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|charles jourdain|rob font": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3286,7 +3286,7 @@
     "la": 154,
     "lb": 350
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|carli judice|maycee barber": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3316,7 +3316,7 @@
     "la": 329,
     "lb": 182
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|brunno ferreira|ryan gandra": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3346,7 +3346,7 @@
     "la": 154,
     "lb": 154
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|jessica andrade|tina black": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3378,7 +3378,7 @@
     "la": 553,
     "lb": 147
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|luis hernandez|mickey gall": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3408,7 +3408,7 @@
     "la": 147,
     "lb": 112
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|adam livingston|billy quarantillo": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3438,7 +3438,7 @@
     "la": 196,
     "lb": null
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-20|mike davis|richie miranda": {
    "ev": "UFC 337: Strickland vs Imavov 2",
@@ -3468,7 +3468,7 @@
     "la": 210,
     "lb": 196
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-01-23|curtis blaydes|tyrell fortune": {
    "ev": "UFC Fight Night: Bonfim vs Brady",
@@ -3498,7 +3498,7 @@
     "la": 133,
     "lb": 182
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   },
   "2027-02-27|esteban ribovics|rafael fiziev": {
    "ev": "UFC Fight Night: Fiziev vs Ribovics",
@@ -3528,7 +3528,7 @@
     "la": 245,
     "lb": 147
    },
-   "updated_at": "2026-12-31T19:05:38-06:00"
+   "updated_at": "2027-01-01T10:06:06-06:00"
   }
  }
 }
